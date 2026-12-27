@@ -1,9 +1,12 @@
 ﻿# MakuTweakerF
 
-Форк MakuTweaker для Windows з повною українською локалізацією.
-Оригінальний проєкт: **Mark Adderly** — https://github.com/MarkAdderly/MakuTweaker
-Автор MakuTweakerF: **Edytor Studio** — https://github.com/AmakerGame/MakuTweakerF
-Ліцензія: MIT, Copyright (c) 2026 Edytor Studio.
+A fork of MakuTweaker for Windows with full Ukrainian localization.
+
+Original project: **Mark Adderly** — https://github.com/MarkAdderly/MakuTweaker
+
+Author of MakuTweakerF: **Edytor Studio** — https://github.com/AmakerGame/MakuTweakerF
+
+License: MIT, Copyright (c) 2026 Edytor Studio.
 
 <details open>
 <summary><b>Українська (Ukrainian)</b></summary>
