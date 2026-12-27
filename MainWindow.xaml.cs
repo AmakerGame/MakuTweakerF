@@ -669,6 +669,16 @@ namespace MakuTweakerNew
             }
         }
 
+        public void ResetPageCache()
+        {
+            try
+            {
+                while (MainFrame.CanGoBack)
+                    MainFrame.RemoveBackEntry();
+            }
+            catch { }
+        }
+
         public void LoadLang(string lang)
         {
             try

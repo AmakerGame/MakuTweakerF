@@ -214,6 +214,7 @@ namespace MakuTweakerNew
             Settings.Default.Save();
 
             mw.LoadLang(Settings.Default.lang);
+            mw.ResetPageCache();
             LoadLang();
         }
 

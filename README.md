@@ -1,4 +1,36 @@
-# MakuTweaker
+﻿# MakuTweakerF
+
+Форк MakuTweaker для Windows з повною українською локалізацією.
+Оригінальний проєкт: **Mark Adderly** — https://github.com/MarkAdderly/MakuTweaker
+Автор MakuTweakerF: **Edytor Studio** — https://github.com/AmakerGame/MakuTweakerF
+Ліцензія: MIT, Copyright (c) 2026 Edytor Studio.
+
+<details open>
+<summary><b>Українська (Ukrainian)</b></summary>
+
+## MakuTweakerF [UK]
+Найзручніший та найкорисніший твікер для Windows.
+
+У цій програмі можна гнучко налаштувати та персоналізувати систему, керувати процесами й переглядати детальну інформацію про комплектуючі ПК.
+Також доступні швидке налаштування Windows, керування встановленням системних компонентів і видалення системного сміття.
+Доступні теми оформлення на базі **MicaWPF** для повної інтеграції з дизайном Windows 11.
+
+<p align="center">
+  <img src="previewimg/uk/1.png" width="32%"> <img src="previewimg/uk/2.png" width="32%"> <img src="previewimg/uk/3.png" width="32%">
+  <img src="previewimg/uk/4.png" width="32%"> <img src="previewimg/uk/5.png" width="32%"> <img src="previewimg/uk/6.png" width="32%">
+</p>
+
+### Технічні подробиці
+* Проєкт розроблено у Visual Studio 2022.
+* Працює на платформі .NET 8.0.
+* Відкритий вихідний код для спільноти.
+* Для коректної роботи в IDE потрібні права адміністратора.
+* Щоб конструктор форм коректно відображав елементи, проєкт потрібно **зібрати** перед першим відкриттям форм.
+
+### Обмеження версії
+У цій версії вихідного коду сторінка «Активація Windows» відсутня з юридичних причин.
+</details>
+
 
 <details open>
 <summary><b>Русский (Russian)</b></summary>
