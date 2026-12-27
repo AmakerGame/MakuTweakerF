@@ -50,7 +50,11 @@
                 "e8b": "Opravit",
                 "driveslabel": "Skrýt písmena disků v sekci 'Tento počítač'",
                 "choose": "Vybrat",
-                "showall": "Zobrazit všechna"
+                "showall": "Zobrazit všechna",
+                "quickfreq": "Skrýt často používané složky v Rychlém přístupu",
+                "checkboxes": "K výběru položek použijte zaškrtávací políčka",
+                "recdocs": "Zakázat historii posledních dokumentů",
+                "confirmdel": "Při mazání souborů zobrazit dialogové okno s potvrzením"
             },
             "status": {
                 "hdInfo1": "Vyberte písmena disků, která chcete skrýt.",
@@ -88,7 +92,9 @@
                 "wu6b": "Zablokovat",
                 "wu6u": "Odemknout",
                 "status": "Probíhá čištění mezipaměti služby Windows Update... To může chvíli trvat.",
-                "statusdis": "Probíhá změna stavu služby Windows Update... To může chvíli trvat."
+                "statusdis": "Probíhá změna stavu služby Windows Update... To může chvíli trvat.",
+                "wu7": "Zakázat odesílání volitelných diagnostických dat",
+                "wu8": "Zablokujte stahování komponent OEM ve Windows Update"
             }
         },
         "uwp": {
@@ -121,8 +127,12 @@
                 "suredialogT1": "Vybrali jste smazání",
                 "suredialogT2": "pomocí MakuTweakeru.",
                 "suredialogT3": "Musíte pochopit, že tuto aplikaci nelze vrátit do systému,\na práce spojená s těmito komponentami může být nestabilní.",
-                "suredialogT4": "Pro pokračování zadejte do textového pole ILOVEMAKUTWEAKER a klikněte na OK.",
-                "suredialogNS": "Zrušit"
+                "suredialogT4": "Chcete-li pokračovat, zadejte do textového pole DELETE a stiskněte OK.",
+                "suredialogNS": "Zrušit",
+                "selectall": "Vyberte vše",
+                "removexbox": "Odeberte také všechny součásti Xbox",
+                "u38": "Poznámkový blok",
+                "u39": "Kalkulačka"
             },
             "status": {
                 "noapps": "Nevybrali jste žádné aplikace k odstranění.",
@@ -198,7 +208,10 @@
                 "oldbootloader": "Povolit starý zavaděč systému",
                 "advancedboot": "Pokročilé možnosti při každém spuštění systému",
                 "swap": "Vypnout stránkovací soubor",
-                "ttl": "Povolit obcházení limitů sdílení internetu (TTL 65)"
+                "ttl": "Povolit obcházení limitů sdílení internetu (TTL 65)",
+                "hags": "Povolit hardwarově akcelerované plánování GPU (HAGS)",
+                "sitebantitle": "Blokovat konkrétní webové stránky a domény",
+                "sitebanopen": "Otevřít"
             }
         },
         "sr": {
@@ -220,7 +233,20 @@
                 "smartscreen": "Vypnout funkci Smart Screen",
                 "chkdsk": "Nastavit časový limit pro Chkdsk na 1 minutu",
                 "reportbutton": "Zpráva",
-                "telemetry": "Vypnout veškerou telemetrii a sledování v systému"
+                "telemetry": "Vypnout veškerou telemetrii a sledování v systému",
+                "shadercache": "Vyčistit mezipaměť shaderu GPU (NVIDIA, AMD, Intel, Direct3D)",
+                "longpaths": "Odstraňte limit délky cesty 255 znaků",
+                "transfer": "Přesuňte uživatelská data na jiný disk",
+                "transferinfo": "Plocha, Dokumenty, Obrázky, Videa a Stažené soubory budou přesunuty do vybrané složky.",
+                "choosefolder": "Vyberte složku",
+                "movedata": "Přesunout data",
+                "totalprogress": "Celkový pokrok",
+                "categoryprogress": "Aktuální kategorie",
+                "notarget": "Nejprve vyberte cílovou složku.",
+                "pipcache": "Vymazat mezipaměť pipu",
+                "status": "Mazání mezipaměti... Může to chvíli trvat.",
+                "recyclebinlabel": "Vyprázdněte koš",
+                "thumbcachelabel": "Vyčistěte mezipaměť miniatur"
             },
             "status": {
                 "uacwarn": "Při zapnutí možnosti \"Vypnout Řízení uživatelských účtů (UAC)\", přestane ve Windows 11 fungovat přetahování (Drag-and-Drop) na hlavním panelu. MakuTweaker za tento problém nenese odpovědnost. Opravdu chcete pokračovat?"
@@ -233,7 +259,9 @@
                 "minb": "Min. výkon",
                 "maxb": "Max. výkon",
                 "info": "Pomocí MakuTweaker můžete prodloužit výdrž baterie notebooku programovým omezením úrovně výkonu procesoru.\nU stolních počítačů to pomáhá snížit zahřívání, spotřebu energie a hluk ventilátorů, čímž se chod systému stává tišším a stabilnějším.\nČím nižší procento nastavíte, tím nižší bude výkon,\nale tím delší bude výdrž baterie.\nPo odpojení notebooku od nabíjení budete možná muset limit resetovat.",
-                "flyout": "Limit výkonu procesoru je nastaven na "
+                "flyout": "Limit výkonu procesoru je nastaven na ",
+                "sleeptimeout": "Zakázat časový limit spánku a obrazovky",
+                "ultperf": "Povolte plán napájení \"Ultimate Performance\"."
             }
         },
         "per": {
@@ -306,7 +334,50 @@
                 "modeln": "Model",
                 "allvram": "Celková videopaměť",
                 "devicemanu": "Výrobce zařízení",
-                "tooltip": "Stiskněte F5 nebo Ctrl+S pro uložení obsahu stránky do souboru TXT."
+                "tooltip": "Stiskněte F5 nebo Ctrl+S pro uložení obsahu stránky do souboru TXT.",
+                "gpubench": "Benchmark GPU",
+                "gpubenchrun": "Spuštění benchmarku GPU: 3 výpočty + 3 testy paměti…",
+                "gpubenchfail": "Test GPU se nezdařil",
+                "png": "Exportujte specifikace jako PNG",
+                "smart": "S.M.A.R.T.",
+                "smartunavail": "S.M.A.R.T. data pro tento disk nejsou k dispozici",
+                "exporttitle": "Exportujte specifikace PC jako obrázek",
+                "exportdesc": "Obrázek je nakreslen přes rozmazanou kopii tapety na plochu.",
+                "ratio": "Poměr stran",
+                "ratio169": "16:9 (1920×1080)",
+                "ratio11": "1:1 (1080×1080)",
+                "include": "Co zahrnout",
+                "copyonly": "Pouze zkopírujte obrázek do schránky (neukládejte soubor)",
+                "cancel": "Zrušit",
+                "export": "Exportovat",
+                "cat_all": "Všech 5 kategorií",
+                "cat_cpu": "Pouze procesor",
+                "cat_ram": "Pouze paměť",
+                "cat_mb": "Pouze základní deska",
+                "cat_gpu": "Pouze grafika / video",
+                "cat_storage": "Pouze skladování",
+                "allstorage": "Celková kapacita úložiště",
+                "loading": "Načítání informací o specifikacích vašeho PC… Toto nezabere více než minutu.",
+                "freespace": "Zdarma:",
+                "gputype": "Typ video paměti:",
+                "ratingtitle": "Specifikace Hodnocení",
+                "ratingrate": "Celkové skóre",
+                "systemdisk": "Systémový disk:",
+                "testdisk": "Test rychlosti disku",
+                "testdiskloading": "Probíhá test rychlosti disku... Pokud je disk pomalý, může to chvíli trvat.",
+                "testdiskstop": "Zastavit test",
+                "driverversion": "Verze ovladače:",
+                "driverdate": "Datum řidiče:",
+                "disktype": "Typ pohonu:",
+                "ramstickspeed": "rychlost:",
+                "displtitle": "Monitor",
+                "resolution": "rozlišení:",
+                "refreshrate": "Obnovovací frekvence:",
+                "monitormodel": "Model monitoru:",
+                "dispnoname": "Vestavěný displej",
+                "save": "Uložte úplnou zprávu o specifikacích počítače do souboru TXT",
+                "save_done": "Zpráva o specifikacích PC byla úspěšně vytvořena!",
+                "clipboard": "Zkopírujte krátkou zprávu o specifikacích PC do schránky\n\nFormát:\nCPU (jádra/vlákna)\nRAM (kapacita a typ DDR)\nHlavní GPU (množství VRAM)\nModel zařízení / základní deska"
             }
         },
         "pmgr": {
@@ -341,7 +412,25 @@
                 "from300mb": "od 300 МБ",
                 "from500mb": "od 500 МБ",
                 "from1000mb": "od 1 GB",
-                "from2000mb": "od 2 GB"
+                "from2000mb": "od 2 GB",
+                "suspend": "Pozastavit proces",
+                "resume": "Obnovit proces",
+                "columns": "Sloupce",
+                "columnstitle": "Procesní sloupce",
+                "col_cpu": "Využití CPU (%)",
+                "col_mem": "Paměť",
+                "col_disk": "Aktivita disku",
+                "col_net": "Síťová aktivita",
+                "col_pid": "PID",
+                "col_gpu": "Využití GPU",
+                "col_vram": "Video paměť",
+                "monitoring": "Sledování zdrojů",
+                "backtoprocess": "Řízení procesů",
+                "updspeed": "Obnovovací frekvence informací:",
+                "showsysproc": "Zobrazit systémové a neukončitelné procesy",
+                "milisec": "paní",
+                "search": "Hledání procesu",
+                "loading": "Načítání procesů…"
             }
         },
         "myan": {
@@ -352,7 +441,9 @@
                 "howitworks": "Jak to funguje?",
                 "banyandex": "Zablokovat Yandex",
                 "clear": "Vyčistit",
-                "makutnah": "Neblokuj mě!"
+                "makutnah": "Neblokuj mě!",
+                "siteban": "Pomocí MakuTweaker můžete zablokovat přístup ke konkrétním webovým stránkám a celým doménám pomocí mechanismu hostitelů zabudovaného ve Windows. Uveďte je jeden na řádek a program automaticky použije omezení. Chcete-li web nebo doménu odblokovat, odeberte je ze seznamu a uložte změny.",
+                "sitebandone": "Seznam blokovaných webových stránek byl úspěšně aktualizován."
             }
         },
         "ab": {
@@ -375,7 +466,12 @@
                 "cfg_error": "Při ukládání souboru došlo k chybě.",
                 "cfg_error1": "Při čtení souboru došlo k chybě.",
                 "credL": "Verze:\nIdea a vývoj:\nIkona programu:\nZvláštní poděkování:",
-                "atop": "Oficiální web"
+                "atop": "Oficiální web",
+                "showhiddentabs": "Zobrazit skryté karty",
+                "disabletelemetry": "Zakázat shromažďování Analytics",
+                "telemetryabt": "Aby byl program co nejužitečnější a nejpohodlnější, MakuTweaker shromažďuje malé množství technických dat: které karty a vylepšení používáte nejčastěji, a také výsledky testů CPU, pokud je spouštíte v MakuTweaker Benchmark. Tyto statistiky nám pomáhají pochopit, které funkce potřebují vylepšení nebo opravy a kterým je věnována malá pozornost.\n\nHluboce si vážíme vašeho soukromí. MakuTweaker nikdy neshromažďuje vaše osobní údaje ani žádné informace nesouvisející s provozem programu. Jednoduše chceme lépe porozumět potřebám našich uživatelů, abychom mohli projekt rozvíjet správným směrem.\n\nPokud data sdílet nechcete, jednoduše zaškrtněte políčko. V takovém případě MakuTweaker přestane shromažďovat statistiky a nebude odesílat žádné požadavky. Vaše soukromí zůstává zcela pod vaší kontrolou.",
+                "specialthanks": "Zvláštní poděkování",
+                "specialthankstext": "MarkAdderly (Mark Adderly) — for the idea, the original MakuTweaker program, and for making its source code open.\n\nBruh_SomeBody - pro vývoj systému monitorování zdrojů na stránce \"Správce úloh\".\n\nMegicalAmongus – pro vylepšení a vylepšení funkce deaktivace služby Windows Update.\n\nMrNikitori - pro ikonu aplikace.\nMassgrave - pro aktivační skripty Windows a Office.\nLave_alpha - za pomoc s implementací analytického systému.\n\nPoužité knihovny:"
             }
         },
         "tooltips": {
@@ -402,7 +498,149 @@
                 "bing": "V moderních verzích systémů Windows 10 a Windows 11 nabízí systém při zadávání textu do vyhledávání v nabídce \"Start\" výsledky z Bingu. Pokud tuto funkci vypnete, bude se na pravé straně místo toho zobrazovat informace o nalezeném souboru.",
                 "MakuTweakerProcessMGR": "Karta \"Správa procesů\" - je tu nejlepší alternativou ke Správci úloh systému Windows.\n\nPřístup je maximálně uživatelsky přívětivý: systémové procesy, které stejně nelze ukončit, jsou skryté. Zobrazují se pouze ty procesy, které uživatel skutečně spustil sám.\n\nVšechny procesy jsou automaticky řazeny od nejvyšší spotřeby po nejnižší. Lze také nastavit minimální práh spotřeby paměti pro zobrazení procesů - od 50 megabajtů do 2 gigabajtů. To je užitečné pro odfiltrování seznamu a ponechání pouze \"těch nejnáročnějších\" procesů - jako jsou střižny videí, virtuální stroje nebo hry.\n\nHlavní předností správy procesů v MakuTweakeru je zaškrtávací políčko \"Zobrazit pouze zamrzlé procesy\" dole v okně. Pokud je okno ve Windows označeno jako neodpovídající a zbělá, můžete si zapnout zobrazení pouze těchto oken, abyste rychle našli proces, který zamrzl, a ukončili jej.\n\nKromě toho můžete kliknutím pravým tlačítkem na proces otevřít kontextovou nabídku. V něm lze, na rozdíl od standardního Správce úloh, okamžitě otevřít \"Umístění souboru\" daného procesu. A při volbě \"Ukončit proces\" - se automaticky ukončí celý strom procesů.\n\nSystém počítání spotřeby operační paměti v MakuTweakeru se liší od toho ve Správci úloh - V MakuTweakeru jsou hodnoty realističtější.\nJe to tím, že program zohledňuje skutečně využívané systémové prostředky a také nadbytečnou paměť rezervovanou aplikacemi, kterou Správce úloh skrývá. Díky tomu lze například zjistit skutečnou spotřebu programů pro střih videa, které si rezervují operační paměť pro náhledy klipů. To platí pro jakékoli programy.",
                 "MakuTweakerProcessMGR1": "Klikněte na tlačítko pro rozbalení okna nápovědy.",
-                "ttl": "Někteří mobilní operátoři, zejména v Rusku (např. MTS, Beeline, MegaFon, Tele2, Yota), často blokují sdílení neomezeného internetu ze smartphonu do PC nebo za něj vyžadují dodatečný poplatek. Sledují to pomocí parametru TTL,\nkterý je ve Windows standardně nastaven na 128, zatímco u telefonů na 64.\nPevné nastavení hodnoty TTL na 65 způsobí, že po průchodu telefonem se hodnota sníží o 1 a operátor obdrží standardní \"smartphonový\" paket s hodnotou 64. Uvidí tak, že síť je údajně sdílena do jiného smartphonu, nikoli do počítače, což vás může ušetřit nečekaných poplatků.\n\nMakuTweaker absolutně nezaručuje, že toto řešení bude fungovat.\nO jeho přidání požádali uživatelé MakuTweakeru z Ruska."
+                "ttl": "Někteří mobilní operátoři, zejména v Rusku (např. MTS, Beeline, MegaFon, Tele2, Yota), často blokují sdílení neomezeného internetu ze smartphonu do PC nebo za něj vyžadují dodatečný poplatek. Sledují to pomocí parametru TTL,\nkterý je ve Windows standardně nastaven na 128, zatímco u telefonů na 64.\nPevné nastavení hodnoty TTL na 65 způsobí, že po průchodu telefonem se hodnota sníží o 1 a operátor obdrží standardní \"smartphonový\" paket s hodnotou 64. Uvidí tak, že síť je údajně sdílena do jiného smartphonu, nikoli do počítače, což vás může ušetřit nečekaných poplatků.\n\nMakuTweaker absolutně nezaručuje, že toto řešení bude fungovat.\nO jeho přidání požádali uživatelé MakuTweakeru z Ruska.",
+                "hags": "Hardwarově akcelerované plánování GPU umožňuje GPU spravovat vlastní paměť a plánování. Vyžaduje restart a podporovaný GPU a ovladač.",
+                "ultperf": "Povolí skrytý plán napájení „Ultimate Performance“. Deaktivuje většinu funkcí pro úsporu energie CPU, díky čemuž bude systém citlivější a rychlejší. To však také zvyšuje spotřebu energie a tvorbu tepla. Nejlépe se hodí pro stolní počítače. U notebooků může výrazně snížit výdrž baterie."
+            }
+        },
+        "apps": {
+            "main": {
+                "label": "Správa aplikací",
+                "search": "Vyhledávejte aplikace a vydavatele",
+                "uninstall": "Odinstalovat",
+                "openloc": "Otevřete umístění souboru",
+                "hidepublisher": "Skrýt všechny aplikace tohoto vydavatele",
+                "clearhidden": "Zobrazit všechny vydavatele",
+                "showsystem": "Zobrazit systémové součásti a položky služeb společnosti Microsoft",
+                "dblclick": "Odinstalujte dvojitým kliknutím",
+                "export": "Export do TXT",
+                "refresh": "Obnovit",
+                "loading": "Načítání nainstalovaných aplikací…",
+                "shown": "Počet zobrazených aplikací: {1} celkem",
+                "exported": "Exportováno {0} aplikací do {1}",
+                "notfound": "Odinstalační program nebyl nalezen nebo jej nelze spustit.",
+                "errorcode": "Odinstalační program skončil s chybou (kód {0}).",
+                "cleanupq": "Aplikace již mohla být odstraněna. Odebrat tuto položku ze seznamu MakuTweaker a registru Windows?",
+                "removed": "Odebrán zbylý záznam: {0}",
+                "removefail": "Položku registru nelze odstranit. Spusťte MakuTweaker jako správce.",
+                "uninstalled": "Odinstalováno: {0}",
+                "locationna": "Umístění souboru není pro tuto aplikaci k dispozici.",
+                "hiddenpub_none": "Skrytí vydavatelé: žádní",
+                "hiddenpub": "Skrytí vydavatelé ({0}): {1}",
+                "sort_az": "Jméno (A–Z)",
+                "sort_za": "Jméno (Z–A)",
+                "sort_new": "Nejnovější nainstalované jako první",
+                "sort_old": "Nejstarší nainstalovaný jako první",
+                "col_name": "Aplikace",
+                "col_publisher": "Vydavatel",
+                "col_date": "Datum instalace",
+                "col_version": "Verze"
+            }
+        },
+        "startup": {
+            "main": {
+                "label": "Automatické spuštění",
+                "search": "Hledat položky při spuštění",
+                "sortname": "Seřadit podle názvu",
+                "sortstatus": "Seřadit podle stavu",
+                "add": "Přidat aplikaci",
+                "refresh": "Obnovit",
+                "delete": "Smazat od spuštění",
+                "openloc": "Otevřete umístění souboru",
+                "enabled": "Povoleno",
+                "disabled": "Zakázáno",
+                "loading": "Shromažďování položek při spuštění…",
+                "status": "Počáteční položky: {0}",
+                "added": "Přidáno do spuštění: {0}",
+                "addshortcut": "Přidán zástupce pro spuštění: {0}",
+                "locationna": "Umístění souboru pro tuto položku není k dispozici.",
+                "srcd_store": "Microsoft Store",
+                "srcd_folder": "Uživatelská složka",
+                "srcd_allfolder": "Složka Všichni uživatelé",
+                "srcd_useronce": "Uživatel (jednou)",
+                "srcd_allonce": "Všichni uživatelé (jednou)",
+                "srcd_all": "Všichni uživatelé",
+                "srcd_all32": "Všichni uživatelé (32bitová verze)"
+            }
+        },
+        "wininfo": {
+            "main": {
+                "copyhint": "Kliknutím na kartu zkopírujete její hodnotu. Podržte Ctrl a klikněte na několik karet, poté je zkopírujte stisknutím Ctrl+C.",
+                "label": "Informace o systému Windows",
+                "status_on": "Povoleno",
+                "status_off": "Zakázáno",
+                "name": "Operační systém",
+                "version": "Verze",
+                "edition": "vydání",
+                "build": "Stavět",
+                "install_date": "Datum instalace",
+                "activation": "Stav aktivace",
+                "locale_header": "Místní nastavení",
+                "isolation_header": "Virtualizace a izolace",
+                "protection_header": "Ochranné komponenty",
+                "language": "Systémový jazyk",
+                "region": "Region",
+                "timezone": "Časové pásmo",
+                "activated": "Aktivováno",
+                "not_activated": "Neaktivováno",
+                "unknown": "Neznámý",
+                "not_supported": "Není podporováno",
+                "present": "Přítomný",
+                "working": "Práce",
+                "status_off_or_not_found": "Nenalezeno / Zakázáno",
+                "on_enforced": "Povoleno (vynuceno)",
+                "on_audit": "Režim auditu (audit)",
+                "on_not_working": "Povoleno (ale nefunguje)",
+                "on_realtime": "Povoleno (v reálném čase)",
+                "coreisol": "Izolace jádra",
+                "uac": "Řízení uživatelských účtů (UAC)",
+                "uac_off_no_prompt": "(Bez nadmořské výšky) Vypnuto",
+                "uac_medium": "Střední (úroveň {0})"
+            }
+        },
+        "monitoring": {
+            "main": {
+                "CPU": "CPU",
+                "GPU": "GPU",
+                "RAM": "RAM",
+                "Network": "Síť",
+                "Disk": "Pohony",
+                "fetching": "Detekce...",
+                "allnetwork": "Všechny síťové adaptéry",
+                "alldrives": "Všechny disky",
+                "other": "Jiné",
+                "unknown": "Neznámý",
+                "sdc": "SD karta",
+                "show": "Zobrazit",
+                "hide": "Skrýt",
+                "cpuusage": "Využití CPU",
+                "cpufreq": "Frekvence",
+                "proccount": "Procesy",
+                "uptime": "Doba provozuschopnosti",
+                "gpuusage": "Využití GPU",
+                "gpumem": "Využití paměti GPU",
+                "gpucod": "Použití kodéru",
+                "ram": "Využití paměti",
+                "rampafi": "Soubor stránky",
+                "netload": "Stáhnout",
+                "netusage": "Nahrát",
+                "ipv4": "Adresa IPv4",
+                "ipad": "Externí IP",
+                "mac": "MAC adresa",
+                "diskusage": "Aktivita disku",
+                "readspeed": "Rychlost čtení",
+                "writespeed": "Rychlost zápisu",
+                "capacity": "Kapacita",
+                "freespace": "Volný prostor",
+                "typedisk": "Typ disku",
+                "totalwrites": "Celkový počet zápisů",
+                "totalreads": "Celkový počet přečtení",
+                "state": "Stav",
+                "cpu_all": "Celkový graf",
+                "cpu_cores": "Základní graf",
+                "cpu_threads": "Závitový graf",
+                "temp": "Teplota",
+                "tdp": "TDP"
             }
         }
     }

@@ -38,6 +38,21 @@ namespace MakuTweakerNew
             checkReg();
             LoadLang();
             isLoaded = true;
+            _ = LoadBcdAsync();
+        }
+
+        private bool _bcdLoading = true;
+        private async Task LoadBcdAsync()
+        {
+            try
+            {
+                var (bcdCurrent, bcdGlobal) = await Task.Run(() =>
+                    (GetCmdOutput("bcdedit", "/enum {current}"), GetCmdOutput("bcdedit", "/enum {globalsettings}")));
+                oldbootloader.IsOn = bcdCurrent.Contains("bootmenupolicy") && bcdCurrent.Contains("legacy");
+                advancedboot.IsOn = Regex.IsMatch(bcdGlobal, @"advancedoptions\s+yes", RegexOptions.IgnoreCase);
+            }
+            catch { }
+            finally { _bcdLoading = false; }
         }
 
         private string GetCmdOutput(string command, string arguments)
@@ -84,6 +99,8 @@ namespace MakuTweakerNew
             oldbootloader.Header = adv["main"]["oldbootloader"];
             advancedboot.Header = adv["main"]["advancedboot"];
             swap.Header = adv["main"]["swap"];
+            hags.Header = adv["main"]["hags"] ?? "Enable Hardware-Accelerated GPU Scheduling (HAGS)";
+            sys_tooltip_hags.Content = tooltips["main"]["hags"] ?? "Hardware-accelerated GPU scheduling lets the GPU manage its own memory and scheduling. Requires a reboot and a supported GPU/driver.";
             vbs.Header = adv["main"]["vbs"];
             ttl.Header = adv["main"]["ttl"];
 
@@ -110,17 +127,15 @@ namespace MakuTweakerNew
             swap,
             vbs,
             ttl,
-            disindex
+            disindex,
+            hags
         };
         private void checkReg()
         {
             vbs.IsOn = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Control\DeviceGuard")?.GetValue("EnableVirtualizationBasedSecurity")?.Equals(0) ?? false;
             ttl.IsOn = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters")?.GetValue("DefaultTTL")?.Equals(65) ?? false;
-            string bcdCurrent = GetCmdOutput("bcdedit", "/enum {current}");
-            oldbootloader.IsOn = bcdCurrent.Contains("bootmenupolicy") && bcdCurrent.Contains("legacy");
-            string bcdGlobal = GetCmdOutput("bcdedit", "/enum {globalsettings}");
-            advancedboot.IsOn = Regex.IsMatch(bcdGlobal, @"advancedoptions\s+yes", RegexOptions.IgnoreCase);
             disindex.IsOn = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Services\WSearch")?.GetValue("Start")?.Equals(4) ?? false;
+            hags.IsOn = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Control\GraphicsDrivers")?.GetValue("HwSchMode")?.Equals(2) ?? false;
             var pagingFiles = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management")?.GetValue("PagingFiles") as string[];
             swap.IsOn = pagingFiles == null || pagingFiles.Length == 0 || (pagingFiles.Length == 1 && string.IsNullOrWhiteSpace(pagingFiles[0]));
         }
@@ -172,7 +187,7 @@ private void vbs_Toggled(object sender, RoutedEventArgs e)
 
         private void oldbootloader_Toggled(object sender, RoutedEventArgs e)
         {
-            if (isLoaded)
+            if (isLoaded && !_bcdLoading)
             {
                 Process.Start("cmd.exe", "/c \"bcdedit /set \"{current}\" bootmenupolicy " + (oldbootloader.IsOn ? "legacy" : "standard") + "\"");
             }
@@ -180,7 +195,7 @@ private void vbs_Toggled(object sender, RoutedEventArgs e)
 
         private void advancedboot_Toggled(object sender, RoutedEventArgs e)
         {
-            if (isLoaded)
+            if (isLoaded && !_bcdLoading)
             {
                 Process.Start("cmd.exe", "/c \"bcdedit /set \"{globalsettings}\" advancedoptions " + (advancedboot.IsOn ? "true" : "false") + "\"");
             }
@@ -347,6 +362,18 @@ private void vbs_Toggled(object sender, RoutedEventArgs e)
                 }
                 catch { }
             }
+        }
+
+        private void hags_Toggled(object sender, RoutedEventArgs e)
+        {
+            if (!isLoaded) return;
+            try
+            {
+                Registry.LocalMachine.CreateSubKey(@"SYSTEM\CurrentControlSet\Control\GraphicsDrivers")
+                    .SetValue("HwSchMode", hags.IsOn ? 2 : 1, RegistryValueKind.DWord);
+                mw.RebootNotify(1);
+            }
+            catch { }
         }
 
         private void siteBan_Click(object sender, RoutedEventArgs e)

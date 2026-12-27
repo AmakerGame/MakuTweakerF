@@ -50,7 +50,11 @@
                 "e8b": "Korjaa",
                 "driveslabel": "Piilota asemakirjaimet \"Tämä tietokone\" -osiossa",
                 "choose": "Valitse",
-                "showall": "Näytä kaikki kirjaimet"
+                "showall": "Näytä kaikki kirjaimet",
+                "quickfreq": "Piilota usein käytetyt kansiot pikakäytössä",
+                "checkboxes": "Käytä valintaruutuja kohteiden valitsemiseen",
+                "recdocs": "Poista Viimeaikaisten asiakirjojen historia käytöstä",
+                "confirmdel": "Näytä vahvistusikkuna, kun poistat tiedostoja"
             },
             "status": {
                 "hdInfo1": "Valitse asemakirjaimet, jotka haluat piilottaa.",
@@ -88,7 +92,9 @@
                 "wu6b": "Estä",
                 "wu6u": "Avaa lukitus",
                 "status": "Tyhjennetään Windows Update -välimuistia... Tämä voi kestää jonkin aikaa.",
-                "statusdis": "Muutetaan Windows Update -tilaa... Tämä voi kestää jonkin aikaa."
+                "statusdis": "Muutetaan Windows Update -tilaa... Tämä voi kestää jonkin aikaa.",
+                "wu7": "Poista valinnaisten diagnostisten tietojen lähettäminen käytöstä",
+                "wu8": "Estä OEM-komponenttien lataus Windows Updatessa"
             }
         },
         "uwp": {
@@ -121,8 +127,12 @@
                 "suredialogT1": "Valitsit poistettavaksi",
                 "suredialogT2": "MakuTweakerilla.",
                 "suredialogT3": "Sinun tulee ymmärtää, ettei tätä sovellusta voi palauttaa järjestelmään,\nja näihin komponentteihin liittyvät toiminnot voivat muuttua epävakaiksi.",
-                "suredialogT4": "Jatkaaksesi kirjoita ILOVEMAKUTWEAKER tekstikenttään ja paina OK.",
-                "suredialogNS": "Peruuta"
+                "suredialogT4": "Jatka kirjoittamalla tekstiruutuun DELETE ja painamalla OK.",
+                "suredialogNS": "Peruuta",
+                "selectall": "Valitse kaikki",
+                "removexbox": "Poista myös kaikki Xbox-komponentit",
+                "u38": "Muistilehtiö",
+                "u39": "Laskin"
             },
             "status": {
                 "noapps": "Et valinnut sovelluksia poistettavaksi.",
@@ -198,7 +208,10 @@
                 "oldbootloader": "Ota käyttöön vanha järjestelmän käynnistyslataaja",
                 "advancedboot": "Lisäasetukset jokaisella käynnistyksellä",
                 "swap": "Poista sivutustiedosto käytöstä",
-                "ttl": "Ota käyttöön internetin jakamisen rajoitusten ohitus (TTL 65)"
+                "ttl": "Ota käyttöön internetin jakamisen rajoitusten ohitus (TTL 65)",
+                "hags": "Ota käyttöön Hardware Accelerated GPU Scheduling (HAGS)",
+                "sitebantitle": "Estä tietyt verkkosivustot ja verkkotunnukset",
+                "sitebanopen": "Avaa"
             }
         },
         "sr": {
@@ -220,7 +233,20 @@
                 "smartscreen": "Poista SmartScreen käytöstä",
                 "chkdsk": "Aseta Chkdsk-aikakatkaisuksi 1 minuutti",
                 "reportbutton": "Raportti",
-                "telemetry": "Poista kaikki telemetria ja seuranta järjestelmästä"
+                "telemetry": "Poista kaikki telemetria ja seuranta järjestelmästä",
+                "shadercache": "Puhdista GPU Shader -välimuisti (NVIDIA, AMD, Intel, Direct3D)",
+                "longpaths": "Poista 255 merkin polun pituusrajoitus",
+                "transfer": "Siirrä käyttäjätiedot toiselle asemalle",
+                "transferinfo": "Työpöytä, asiakirjat, kuvat, videot ja ladattavat tiedostot siirretään valittuun kansioon.",
+                "choosefolder": "Valitse kansio",
+                "movedata": "Siirrä tietoja",
+                "totalprogress": "Kokonaiskehitys",
+                "categoryprogress": "Nykyinen luokka",
+                "notarget": "Valitse ensin kohdekansio.",
+                "pipcache": "Tyhjennä pip-välimuisti",
+                "status": "Tyhjennetään välimuistia... Tämä voi kestää jonkin aikaa.",
+                "recyclebinlabel": "Tyhjennä roskakori",
+                "thumbcachelabel": "Puhdista pikkukuvavälimuisti"
             },
             "status": {
                 "uacwarn": "Kun \"Poista käyttäjätilien valvonta (UAC)\" on käytössä, Windows 11:n tehtäväpalkin raahaaminen (Drag-and-Drop) lakkaa toimimasta. MakuTweaker ei liity tähän ongelmaan. Haluatko varmasti jatkaa?"
@@ -233,7 +259,9 @@
                 "minb": "Min. suorituskyky",
                 "maxb": "Maks. suorituskyky",
                 "info": "MakuTweakerilla voit pidentää kannettavan akun kestoa rajoittamalla prosessorin tehotasoa ohjelmallisesti.\nPöytäkoneilla tämä auttaa vähentämään lämpöä, virrankulutusta ja tuulettimien melua, tehden järjestelmästä hiljaisemman ja vakaamman.\nMitä pienemmän prosenttiosuuden asetat, sitä alhaisempi suorituskyky on, mutta akun kesto pitenee.\nSaattaa olla, että kannettavan irrottamisen jälkeen laturista rajoitus on asetettava uudelleen.",
-                "flyout": "Prosessorin suorituskykyraja asetettu arvoon "
+                "flyout": "Prosessorin suorituskykyraja asetettu arvoon ",
+                "sleeptimeout": "Poista lepotilan ja näytön aikakatkaisu käytöstä",
+                "ultperf": "Ota käyttöön \"Ultimate Performance\" -virtasuunnitelma"
             }
         },
         "per": {
@@ -306,7 +334,50 @@
                 "modeln": "Malli",
                 "allvram": "Videomuistin kokonaismäärä",
                 "devicemanu": "Laitteen valmistaja",
-                "tooltip": "Paina F5 tai Ctrl+S tallentaaksesi sivun sisällön TXT-tiedostoksi."
+                "tooltip": "Paina F5 tai Ctrl+S tallentaaksesi sivun sisällön TXT-tiedostoksi.",
+                "gpubench": "GPU-vertailu",
+                "gpubenchrun": "Suoritetaan GPU-vertailu: 3 laskentaa + 3 muistitestiä…",
+                "gpubenchfail": "GPU-vertailu epäonnistui",
+                "png": "Vie tiedot PNG-muodossa",
+                "smart": "S.M.A.R.T.",
+                "smartunavail": "S.M.A.R.T. tietoja ei ole saatavilla tälle asemalle",
+                "exporttitle": "Vie PC:n tekniset tiedot kuvana",
+                "exportdesc": "Kuva piirretään työpöydän taustakuvan sumean kopion päälle.",
+                "ratio": "Kuvasuhde",
+                "ratio169": "16:9 (1920×1080)",
+                "ratio11": "1:1 (1080×1080)",
+                "include": "Mitä sisällyttää",
+                "copyonly": "Kopioi vain kuva leikepöydälle (älä tallenna tiedostoa)",
+                "cancel": "Peruuta",
+                "export": "Vie",
+                "cat_all": "Kaikki 5 kategoriaa",
+                "cat_cpu": "Vain prosessori",
+                "cat_ram": "Vain muisti",
+                "cat_mb": "Vain emolevy",
+                "cat_gpu": "Vain grafiikka / video",
+                "cat_storage": "Vain säilytys",
+                "allstorage": "Kokonaistallennuskapasiteetti",
+                "loading": "Haetaan tietoja tietokoneesi teknisistä tiedoista… Tämä kestää enintään minuutin.",
+                "freespace": "Ilmainen:",
+                "gputype": "Videomuistin tyyppi:",
+                "ratingtitle": "Specification Rating",
+                "ratingrate": "Kokonaispisteet",
+                "systemdisk": "Järjestelmäasema:",
+                "testdisk": "Levyn nopeustesti",
+                "testdiskloading": "Suoritetaan levyn nopeustestiä... Jos asema on hidas, tämä voi kestää jonkin aikaa.",
+                "testdiskstop": "Lopeta testi",
+                "driverversion": "Ajurin versio:",
+                "driverdate": "Kuljettajan päivämäärä:",
+                "disktype": "Aseman tyyppi:",
+                "ramstickspeed": "Nopeus:",
+                "displtitle": "Monitor",
+                "resolution": "Resoluutio:",
+                "refreshrate": "Päivitystaajuus:",
+                "monitormodel": "Näytön malli:",
+                "dispnoname": "Sisäänrakennettu näyttö",
+                "save": "Tallenna täydellinen PC-määritysraportti TXT-tiedostoon",
+                "save_done": "PC-määritysraportti luotiin onnistuneesti!",
+                "clipboard": "Kopioi lyhyt PC-määritysraportti leikepöydälle\n\nMuoto:\nCPU (ytimet/säikeet)\nRAM (kapasiteetti ja DDR-tyyppi)\nMain GPU (VRAM-määrä)\nLaitteen malli / emolevy"
             }
         },
         "pmgr": {
@@ -341,7 +412,25 @@
                 "from300mb": "yli 300 MB",
                 "from500mb": "yli 500 MB",
                 "from1000mb": "yli 1 GB",
-                "from2000mb": "yli 2 GB"
+                "from2000mb": "yli 2 GB",
+                "suspend": "Keskeytä prosessi",
+                "resume": "Jatka prosessia",
+                "columns": "Sarakkeet",
+                "columnstitle": "Käsittele sarakkeita",
+                "col_cpu": "prosessorin käyttö (%)",
+                "col_mem": "Muisti",
+                "col_disk": "Levyn toiminta",
+                "col_net": "Verkkotoiminta",
+                "col_pid": "PID",
+                "col_gpu": "GPU:n käyttö",
+                "col_vram": "Videomuisti",
+                "monitoring": "Resurssien seuranta",
+                "backtoprocess": "Prosessinhallinta",
+                "updspeed": "Tietojen päivitystaajuus:",
+                "showsysproc": "Näytä järjestelmä ja ei-päätettävissä olevat prosessit",
+                "milisec": "ms.",
+                "search": "Prosessihaku",
+                "loading": "Ladataan prosesseja…"
             }
         },
         "myan": {
@@ -352,7 +441,9 @@
                 "howitworks": "Miten tämä toimii?",
                 "banyandex": "Estä Yandex",
                 "clear": "Tyhjennä",
-                "makutnah": "Älä estä minua!"
+                "makutnah": "Älä estä minua!",
+                "siteban": "MakuTweakerin avulla voit estää pääsyn tietyille verkkosivustoille ja kokonaisille verkkotunnuksille käyttämällä Windowsin sisäänrakennettua isäntämekanismia. Listaa ne yksi kullekin riville, niin ohjelma ottaa rajoitukset käyttöön automaattisesti. Voit poistaa verkkosivuston tai verkkotunnuksen eston poistamalla sen luettelosta ja tallentamalla muutokset.",
+                "sitebandone": "Estettyjen verkkosivustojen luettelo on päivitetty onnistuneesti."
             }
         },
         "ab": {
@@ -375,7 +466,12 @@
                 "cfg_error": "Virhe tallennettaessa tiedostoa.",
                 "cfg_error1": "Virhe luettaessa tiedostoa.",
                 "credL": "Versio:\nIdea ja kehitys:\nOhjelman kuvake:\nErityiskiitokset:",
-                "atop": "Virallinen sivusto"
+                "atop": "Virallinen sivusto",
+                "showhiddentabs": "Näytä piilotetut välilehdet",
+                "disabletelemetry": "Poista Analytics-kokoelma käytöstä",
+                "telemetryabt": "Jotta ohjelma olisi mahdollisimman hyödyllinen ja kätevä, MakuTweaker kerää pienen määrän teknisiä tietoja: mitä välilehtiä ja säätöjä käytät useimmin, sekä suorittimen testien tulokset, jos suoritat ne MakuTweaker Benchmarkissa. Nämä tilastot auttavat meitä ymmärtämään, mitkä ominaisuudet kaipaavat parannuksia tai korjauksia ja mitkä eivät saa juurikaan huomiota.\n\nArvostamme syvästi yksityisyyttäsi. MakuTweaker ei koskaan kerää henkilötietojasi tai muita tietoja, jotka eivät liity ohjelman toimintaan. Haluamme vain ymmärtää paremmin käyttäjiemme tarpeita, jotta voimme kehittää projektia oikeaan suuntaan.\n\nJos et halua jakaa tietoja, valitse valintaruutu. Siinä tapauksessa MakuTweaker lopettaa tilastojen keräämisen eikä lähetä pyyntöjä. Yksityisyytesi on täysin hallinnassasi.",
+                "specialthanks": "Erityinen kiitos",
+                "specialthankstext": "MarkAdderly (Mark Adderly) — for the idea, the original MakuTweaker program, and for making its source code open.\n\nBruh_SomeBody - Resource Monitoring -järjestelmän kehittämiseen \"Task Manager\" -sivulla.\n\nMegicalAmongus - Windows Updaten estoominaisuuden parantamiseen ja parantamiseen.\n\nMrNikitori - sovelluskuvakkeelle.\nMassgrave - Windowsin ja Officen aktivointiskripteille.\nLave_alpha - apua analytiikkajärjestelmän käyttöönotossa.\n\nKäytetyt kirjastot:"
             }
         },
         "tooltips": {
@@ -402,7 +498,149 @@
                 "bing": "Nykyaikaisissa Windows 10 ja 11 -versioissa, kun kirjoitat tekstiä Käynnistä-valikon hakuun, järjestelmä tarjoaa tuloksia Bingistä. Jos poistat tämän toiminnon käytöstä, oikealla näytetään tietoja löydetystä tiedostosta.",
                 "MakuTweakerProcessMGR": "Prosessien hallinta -välilehti on paras vastine Windowsin Tehtävienhallinnalle.\n\nLähestymistapa on mahdollisimman käyttäjäystävällinen: järjestelmäprosessit, joita ei joka tapauksessa voi lopettaa, on piilotettu. Vain ne prosessit näytetään, jotka käyttäjä on itse käynnistänyt.\n\nKaikki prosessit lajitellaan automaattisesti suurimmasta kulutuksesta pienimpään. Voit myös asettaa vähimmäiskynnyksen muistinkulutukselle prosessien näyttämiseksi - 50 megatavusta 2 gigatavuun. Tämä on kätevää listan suodattamiseksi ja vain \"raskaimpien\" prosessien jättämiseksi - esimerkiksi editointiohjelmat, virtuaalikoneet tai pelit.\n\nMakuTweakerin prosessien hallinnan pääominaisuus on alareunassa oleva valintaruutu \"Näytä vain jumiutuneet prosessit\". Jos Windowsissa ikkuna on merkitty jumiutuneeksi ja valkoiseksi, voit ottaa käyttöön vain tällaisten ikkunoiden näyttämisen löytääksesi nopeasti jumiutuneen prosessin ja lopettaaksesi sen.\n\nLisäksi klikkaamalla prosessia hiiren oikealla painikkeella voit avata kontekstivalikon. Siinä, toisin kuin Tehtävienhallinnassa, voit avata suoraan prosessin \"Tiedoston sijainnin\". Ja painamalla \"Lopeta prosessi\" - koko prosessipuu lopetetaan välittömästi.\n\nRAM-muistin kulutuksen laskentajärjestelmä MakuTweakerissa eroaa Tehtävienhallinnasta - MakuTweakerissa arvot ovat realistisempia.\nOhjelma ottaa huomioon käytetyt järjestelmäresurssit sekä sovellusten varaaman ylimääräisen muistin, jonka Tehtävienhallinta piilottaa. Tämän ansiosta voit esimerkiksi selvittää editointiohjelmien todellisen kulutuksen, jotka varaavat RAM-muistia videoiden esikatselua varten. Tämä pätee kaikkiin ohjelmiin.",
                 "MakuTweakerProcessMGR1": "Paina painiketta avataksesi ohjeikkunan.",
-                "ttl": "Venäjän mobiilioperaattorit (esim. MTS, Beeline, MegaFon, Tele2, Yota) estävät usein rajoittamattoman internetin jakamisen älypuhelimesta PC:lle tai vaativat siitä lisämaksun. He seuraavat tätä TTL-parametrin perusteella, joka on Windowsissa oletuksena 128 ja puhelimissa 64.\nTTL:n lukitseminen arvoon 65 johtaa siihen, että puhelimen läpi kulkiessa arvo pienenee 1:llä, ja operaattori saa tavallisen \"älypuhelinpaketin\" arvolla 64. He näkevät, että verkkoa jaetaan muka toiselle älypuhelimelle, ei tietokoneelle, joten tämä voi pelastaa ylimääräisiltä laskuilta.\n\nMakuTweaker ei takaa, että tämä toimii.\nVenäjällä tämä rekisteriparametri on yleistymässä.\nVenäläiset MakuTweaker-käyttäjät pyysivät sen lisäämistä."
+                "ttl": "Venäjän mobiilioperaattorit (esim. MTS, Beeline, MegaFon, Tele2, Yota) estävät usein rajoittamattoman internetin jakamisen älypuhelimesta PC:lle tai vaativat siitä lisämaksun. He seuraavat tätä TTL-parametrin perusteella, joka on Windowsissa oletuksena 128 ja puhelimissa 64.\nTTL:n lukitseminen arvoon 65 johtaa siihen, että puhelimen läpi kulkiessa arvo pienenee 1:llä, ja operaattori saa tavallisen \"älypuhelinpaketin\" arvolla 64. He näkevät, että verkkoa jaetaan muka toiselle älypuhelimelle, ei tietokoneelle, joten tämä voi pelastaa ylimääräisiltä laskuilta.\n\nMakuTweaker ei takaa, että tämä toimii.\nVenäjällä tämä rekisteriparametri on yleistymässä.\nVenäläiset MakuTweaker-käyttäjät pyysivät sen lisäämistä.",
+                "hags": "Laitteistokiihdytetyn grafiikkasuorittimen ajoituksen avulla GPU voi hallita omaa muistiaan ja aikataulutustaan. Vaatii uudelleenkäynnistyksen ja tuetun GPU:n ja ohjaimen.",
+                "ultperf": "Ottaa käyttöön piilotetun \"Ultimate Performance\" -tehosuunnitelman. Se poistaa käytöstä useimmat suorittimen virransäästöominaisuudet, mikä tekee järjestelmästä reagoivamman ja nopeamman. Tämä lisää kuitenkin myös sähkönkulutusta ja lämmöntuotantoa. Sopii parhaiten pöytätietokoneisiin. Kannettavissa tietokoneissa se voi lyhentää merkittävästi akun käyttöikää."
+            }
+        },
+        "apps": {
+            "main": {
+                "label": "Sovellusten hallinta",
+                "search": "Hae sovelluksia ja julkaisijoita",
+                "uninstall": "Poista asennus",
+                "openloc": "Avaa tiedoston sijainti",
+                "hidepublisher": "Piilota kaikki tämän julkaisijan sovellukset",
+                "clearhidden": "Näytä kaikki julkaisijat",
+                "showsystem": "Näytä järjestelmäkomponentit ja Microsoft-palvelumerkinnät",
+                "dblclick": "Poista asennus kaksoisnapsauttamalla",
+                "export": "Vie TXT:hen",
+                "refresh": "Päivitä",
+                "loading": "Ladataan asennettuja sovelluksia…",
+                "shown": "{0} sovellusta näytetään, {1} asennettu yhteensä",
+                "exported": "{0} sovellusta vietiin kohteeseen {1}",
+                "notfound": "Asennuksen poistoohjelmaa ei löytynyt tai sitä ei voitu käynnistää.",
+                "errorcode": "Asennuksen poisto suoritti virheen (koodi {0}).",
+                "cleanupq": "Sovellus on ehkä jo poistettu. Poistetaanko tämä merkintä MakuTweaker-luettelosta ja Windowsin rekisteristä?",
+                "removed": "Poistettu jäljellä oleva merkintä: {0}",
+                "removefail": "Rekisterimerkintää ei voitu poistaa. Suorita MakuTweaker järjestelmänvalvojana.",
+                "uninstalled": "Poistettu: {0}",
+                "locationna": "Tiedoston sijainti ei ole käytettävissä tälle sovellukselle.",
+                "hiddenpub_none": "Piilotetut julkaisijat: ei yhtään",
+                "hiddenpub": "Piilotetut julkaisijat ({0}): {1}",
+                "sort_az": "Nimi (A–Z)",
+                "sort_za": "Nimi (Z–A)",
+                "sort_new": "Uusin asennettu ensin",
+                "sort_old": "Vanhin asennettu ensin",
+                "col_name": "Sovellus",
+                "col_publisher": "Kustantaja",
+                "col_date": "Asennuspäivämäärä",
+                "col_version": "Versio"
+            }
+        },
+        "startup": {
+            "main": {
+                "label": "Automaattinen käynnistys",
+                "search": "Etsi aloituskohteita",
+                "sortname": "Lajittele nimen mukaan",
+                "sortstatus": "Lajittele tilan mukaan",
+                "add": "Lisää sovellus",
+                "refresh": "Päivitä",
+                "delete": "Poista käynnistyksestä",
+                "openloc": "Avaa tiedoston sijainti",
+                "enabled": "Käytössä",
+                "disabled": "Ei käytössä",
+                "loading": "Kerätään aloituskohteita…",
+                "status": "{0} aloituskohdetta",
+                "added": "Lisätty käynnistykseen: {0}",
+                "addshortcut": "Lisätty käynnistyksen pikakuvake: {0}",
+                "locationna": "Tiedoston sijainti ei ole käytettävissä tälle kohteelle.",
+                "srcd_store": "Microsoft Store",
+                "srcd_folder": "Käyttäjäkansio",
+                "srcd_allfolder": "Kaikki käyttäjät -kansio",
+                "srcd_useronce": "Käyttäjä (kerran)",
+                "srcd_allonce": "Kaikki käyttäjät (kerran)",
+                "srcd_all": "Kaikki käyttäjät",
+                "srcd_all32": "Kaikki käyttäjät (32-bittinen)"
+            }
+        },
+        "wininfo": {
+            "main": {
+                "copyhint": "Napsauta korttia kopioidaksesi sen arvon. Pidä Ctrl-näppäintä painettuna ja napsauta useita kortteja ja kopioi ne sitten yhteen painamalla Ctrl+C.",
+                "label": "Windowsin tiedot",
+                "status_on": "Käytössä",
+                "status_off": "Ei käytössä",
+                "name": "Käyttöjärjestelmä",
+                "version": "Versio",
+                "edition": "painos",
+                "build": "Rakenna",
+                "install_date": "Asennuspäivämäärä",
+                "activation": "Aktivoinnin tila",
+                "locale_header": "Alueelliset asetukset",
+                "isolation_header": "Virtualisointi ja eristäminen",
+                "protection_header": "Suojauskomponentit",
+                "language": "Järjestelmän kieli",
+                "region": "Alue",
+                "timezone": "Aikavyöhyke",
+                "activated": "Aktivoitu",
+                "not_activated": "Ei aktivoitu",
+                "unknown": "Tuntematon",
+                "not_supported": "Ei tuettu",
+                "present": "läsnä",
+                "working": "Työskentely",
+                "status_off_or_not_found": "Ei löydy/pois käytöstä",
+                "on_enforced": "Käytössä (Pakotettu)",
+                "on_audit": "Tarkastustila (tarkastus)",
+                "on_not_working": "Käytössä (mutta ei toimi)",
+                "on_realtime": "Käytössä (reaaliaikainen)",
+                "coreisol": "Ytimen eristäminen",
+                "uac": "Käyttäjätilien valvonta (UAC)",
+                "uac_off_no_prompt": "(Ei korkeutta) Ei käytössä",
+                "uac_medium": "Keskitaso (taso {0})"
+            }
+        },
+        "monitoring": {
+            "main": {
+                "CPU": "CPU",
+                "GPU": "GPU",
+                "RAM": "RAM",
+                "Network": "Verkko",
+                "Disk": "Asemat",
+                "fetching": "Havaitaan...",
+                "allnetwork": "Kaikki verkkosovittimet",
+                "alldrives": "Kaikki asemat",
+                "other": "muu",
+                "unknown": "Tuntematon",
+                "sdc": "SD-kortti",
+                "show": "Näytä",
+                "hide": "Piilota",
+                "cpuusage": "CPU:n käyttö",
+                "cpufreq": "Taajuus",
+                "proccount": "Prosessit",
+                "uptime": "Päällä",
+                "gpuusage": "GPU:n käyttö",
+                "gpumem": "GPU-muistin käyttö",
+                "gpucod": "Enkooderin käyttö",
+                "ram": "Muistin käyttö",
+                "rampafi": "Sivun tiedosto",
+                "netload": "Lataa",
+                "netusage": "Lataa",
+                "ipv4": "IPv4-osoite",
+                "ipad": "Ulkoinen IP",
+                "mac": "MAC-osoite",
+                "diskusage": "Levyn toiminta",
+                "readspeed": "Lukunopeus",
+                "writespeed": "Kirjoitusnopeus",
+                "capacity": "Kapasiteetti",
+                "freespace": "Vapaa tila",
+                "typedisk": "Levyn tyyppi",
+                "totalwrites": "Kirjoituksia yhteensä",
+                "totalreads": "Lukemat yhteensä",
+                "state": "Tila",
+                "cpu_all": "Kokonaiskaavio",
+                "cpu_cores": "Ydinkaavio",
+                "cpu_threads": "Säiekaavio",
+                "temp": "Lämpötila",
+                "tdp": "TDP"
             }
         }
     }

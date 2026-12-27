@@ -13,6 +13,20 @@ namespace MakuTweakerNew
         private static Mutex _mutex = null;
         protected override void OnStartup(StartupEventArgs e)
         {
+            string[] args = e.Args ?? Array.Empty<string>();
+            if (CliCommands.TryHandle(args, out bool openApps))
+            {
+                Application.Current.Shutdown();
+                return;
+            }
+
+            MigrateSettings();
+
+            if (openApps && args.Length > 1)
+            {
+                e.Args[0] = "/app";
+            }
+
             const string appName = "MakuTweaker_SingleInstance_Mutex";
             bool createdNew;
 
@@ -26,6 +40,29 @@ namespace MakuTweakerNew
 
             Environment.SetEnvironmentVariable("LHM_NO_RING0", "1");
             base.OnStartup(e);
+        }
+
+        /// <summary>Переносит настройки пользователя при обновлении программы.</summary>
+        private static void MigrateSettings()
+        {
+            try
+            {
+                string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MakuTweaker");
+                string marker = Path.Combine(dir, "settings.version");
+                const string current = "5.9.0";
+                Directory.CreateDirectory(dir);
+                if (!File.Exists(marker) || File.ReadAllText(marker).Trim() != current)
+                {
+                    try
+                    {
+                        Settings.Default.Upgrade();
+                        Settings.Default.Save();
+                    }
+                    catch { }
+                    File.WriteAllText(marker, current);
+                }
+            }
+            catch { }
         }
 
         private readonly string logFolder = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
@@ -58,10 +95,12 @@ namespace MakuTweakerNew
         {
             if (ex == null) return;
 
-            Exception logException = ex.InnerException ?? ex;
+            Exception logException = ex;
+            while (logException.InnerException != null) logException = logException.InnerException;
+            string innerChain = ex.ToString();
 
-            string errorDetails = $"MakuTweaker 5.8.5 Crash [{DateTime.Now:yyyy-MM-dd HH:mm:ss}]\n{errorType}\n\n" +
-                                  GetExceptionDetails(logException);
+            string errorDetails = $"MakuTweaker 5.9.0 Crash [{DateTime.Now:yyyy-MM-dd HH:mm:ss}]\n{errorType}\n\n" +
+                                  GetExceptionDetails(logException) + "\n\n[Full Exception Chain]\n" + innerChain;
 
             try
             {

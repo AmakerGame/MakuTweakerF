@@ -60,7 +60,10 @@ namespace MakuTweakerNew
                 if (line.Contains(StartTag)) { isInsideBlock = true; continue; }
                 if (line.Contains(EndTag)) break;
                 if (isInsideBlock && line.StartsWith("127.0.0.1 "))
-                    result.Add(line.Replace("127.0.0.1 ", "").Trim());
+                {
+                    string d = line.Replace("127.0.0.1 ", "").Trim();
+                    if (!result.Contains(d)) result.Add(d);
+                }
             }
             return string.Join(Environment.NewLine, result);
         }
@@ -88,12 +91,10 @@ namespace MakuTweakerNew
             bool success = UpdateHostsFile(domains);
             if (success)
             {
+                SystemHelpers.FlushDns();
                 iNKORE.UI.WPF.Modern.Controls.MessageBox.Show(main["sitebandone"], "MakuTweaker", MessageBoxButton.OK, MessageBoxImage.Information);
                 this.Close();
             }
-
-            UpdateHostsFile(domains);
-            this.Close();
         }
 
         private bool UpdateHostsFile(List<string> domains)
@@ -111,15 +112,35 @@ namespace MakuTweakerNew
                 if (domains.Any())
                 {
                     lines.Add(StartTag);
-                    foreach (var d in domains) lines.Add($"127.0.0.1 {d}");
+                    foreach (var d in domains)
+                    {
+                        lines.Add($"127.0.0.1 {d}");
+                        lines.Add($"::1 {d}");
+                    }
                     lines.Add(EndTag);
                 }
+
+                if (!System.IO.File.Exists(_hostsPath)) System.IO.File.WriteAllText(_hostsPath, "");
+
+                string backup = _hostsPath + ".makutw.bak";
+                try { System.IO.File.Copy(_hostsPath, backup, true); } catch { }
 
                 var attrs = System.IO.File.GetAttributes(_hostsPath);
                 if ((attrs & FileAttributes.ReadOnly) == FileAttributes.ReadOnly)
                     System.IO.File.SetAttributes(_hostsPath, attrs & ~FileAttributes.ReadOnly);
 
-                System.IO.File.WriteAllLines(_hostsPath, lines);
+                // Безопасная запись: сначала во временный файл, потом атомарная замена
+                string temp = _hostsPath + ".makutw.tmp";
+                System.IO.File.WriteAllLines(temp, lines, new System.Text.UTF8Encoding(false));
+                try
+                {
+                    System.IO.File.Replace(temp, _hostsPath, null);
+                }
+                catch
+                {
+                    System.IO.File.WriteAllLines(_hostsPath, lines, new System.Text.UTF8Encoding(false));
+                    try { System.IO.File.Delete(temp); } catch { }
+                }
                 return true;
             }
             catch (Exception ex)

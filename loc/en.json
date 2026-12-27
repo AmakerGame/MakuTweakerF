@@ -77,7 +77,9 @@
                 "wu6b": "Block",
                 "wu6u": "Unlock",
                 "status": "Clearing Windows Update Cache... This may take some time.",
-                "statusdis": "Changing Windows Update State... This may take some time."
+                "statusdis": "Changing Windows Update State... This may take some time.",
+                "wu7": "Disable sending optional diagnostic data",
+                "wu8": "Block OEM component download in Windows Update"
             }
         },
         "uwp": {
@@ -111,8 +113,10 @@
                 "suredialogT1": "You have chosen to uninstall",
                 "suredialogT2": "using MakuTweaker.",
                 "suredialogT3": "You should be aware that this application can no longer be restored to the system,\nand work related to these components may not be correct.",
-                "suredialogT4": "To continue, type ILOVEMAKUTWEAKER in the textbox, and click OK.",
-                "suredialogNS": "Cancel"
+                "suredialogT4": "To continue, type DELETE in the text box and press OK.",
+                "suredialogNS": "Cancel",
+                "selectall": "Select all",
+                "removexbox": "Also remove all Xbox components"
             },
             "status": {
                 "noapps": "You have not selected any applications.",
@@ -190,7 +194,8 @@
                 "oldbootloader": "Enable Old OS Bootloader",
                 "advancedboot": "Additional Options on Each Boot",
                 "swap": "Disable Virtual Memory Page File",
-                "ttl": "Enable Internet Sharing Restriction Bypass (TTL 65)"
+                "ttl": "Enable Internet Sharing Restriction Bypass (TTL 65)",
+                "hags": "Enable Hardware-Accelerated GPU Scheduling (HAGS)"
             }
         },
         "sr": {
@@ -215,7 +220,16 @@
                 "smartscreen": "Disable Smart Screen",
                 "chkdsk": "Set Chkdsk Timeout to 1 Minute",
                 "reportbutton": "Report",
-                "telemetry": "Disable All Telemetry and tracking in the system"
+                "telemetry": "Disable All Telemetry and tracking in the system",
+                "shadercache": "Clean GPU shader cache (NVIDIA, AMD, Intel, Direct3D)",
+                "longpaths": "Remove the 255 character path length limit",
+                "transfer": "Move user data to another drive",
+                "transferinfo": "Desktop, Documents, Pictures, Videos and Downloads will be moved to the selected folder.",
+                "choosefolder": "Choose folder",
+                "movedata": "Move data",
+                "totalprogress": "Total progress",
+                "categoryprogress": "Current category",
+                "notarget": "Choose a target folder first."
             },
             "status": {
                 "uacwarn": "When the \"Disable User Account Control\" option is enabled, Drag-and-Drop on the taskbar stops working in Windows 11. MakuTweaker is not related to this issue. Are you sure you want to continue?"
@@ -323,7 +337,28 @@
                 "dispnoname": "Built-in Display",
                 "save": "Save full PC specifications report to TXT file",
                 "save_done": "PC specifications report was successfully created!",
-                "clipboard": "Copy short PC specifications report to clipboard\n\nFormat:\nCPU (Cores/Threads)\nRAM (Capacity and DDR type)\nMain GPU (VRAM amount)\nDevice Model / Motherboard"
+                "clipboard": "Copy short PC specifications report to clipboard\n\nFormat:\nCPU (Cores/Threads)\nRAM (Capacity and DDR type)\nMain GPU (VRAM amount)\nDevice Model / Motherboard",
+                "gpubench": "GPU Benchmark",
+                "gpubenchrun": "Running GPU benchmark: 3 compute + 3 memory tests…",
+                "gpubenchfail": "GPU benchmark failed",
+                "png": "Export specifications as PNG",
+                "smart": "S.M.A.R.T.",
+                "smartunavail": "S.M.A.R.T. data is not available for this drive",
+                "exporttitle": "Export PC specifications as image",
+                "exportdesc": "The image is drawn over a blurred copy of your desktop wallpaper.",
+                "ratio": "Aspect ratio",
+                "ratio169": "16:9 (1920×1080)",
+                "ratio11": "1:1 (1080×1080)",
+                "include": "What to include",
+                "copyonly": "Only copy the picture to the clipboard (do not save a file)",
+                "cancel": "Cancel",
+                "export": "Export",
+                "cat_all": "All 5 categories",
+                "cat_cpu": "Processor only",
+                "cat_ram": "Memory only",
+                "cat_mb": "Motherboard only",
+                "cat_gpu": "Graphics / Video only",
+                "cat_storage": "Storage only"
             }
         },
         "wininfo": {
@@ -357,7 +392,8 @@
                 "coreisol": "Core Isolation",
                 "uac": "User Account Control (UAC)",
                 "uac_off_no_prompt": "(No Elevation) Disabled",
-                "uac_medium": "Medium (Level {0})"
+                "uac_medium": "Medium (Level {0})",
+                "copyhint": "Click a card to copy its value. Hold Ctrl and click several cards, then press Ctrl+C to copy them together."
             }
         },
         "pmgr": {
@@ -397,7 +433,19 @@
                 "from300mb": "From 300 MB",
                 "from500mb": "From 500 MB",
                 "from1000mb": "From 1 GB",
-                "from2000mb": "From 2 GB"
+                "from2000mb": "From 2 GB",
+                "suspend": "Suspend process",
+                "resume": "Resume process",
+                "columns": "Columns",
+                "columnstitle": "Process columns",
+                "col_cpu": "CPU usage (%)",
+                "col_mem": "Memory",
+                "col_disk": "Disk activity",
+                "col_net": "Network activity",
+                "col_pid": "PID",
+                "col_gpu": "GPU usage",
+                "col_vram": "Video memory",
+                "loading": "Loading processes…"
             }
         },
         "monitoring": {
@@ -482,7 +530,7 @@
                 "telemetryabt": "To make the program as useful and convenient as possible, MakuTweaker collects a small amount of technical data: which tabs and tweaks you use most often, as well as the results of your CPU tests if you run them in MakuTweaker Benchmark. These statistics help us understand which features need improvement or fixes and which ones receive little attention.\n\nWe deeply value your privacy. MakuTweaker never collects your personal data or any information unrelated to the operation of the program. We simply want to better understand the needs of our users so we can develop the project in the right direction.\n\nIf you do not want to share data, simply check the box. In that case, MakuTweaker will stop collecting statistics and will not send any requests. Your privacy remains completely under your control.",
                 "credL": "Version:\nIdea and Development:",
                 "specialthanks": "Special Thanks",
-                "specialthankstext": "Bruh_SomeBody - for developing the Resource Monitoring system on the \"Task Manager\" page.\n\nMegicalAmongus - for improving and enhancing the Windows Update disabling feature.\n\nMrNikitori - for the application icon.\nMassgrave - for the Windows and Office activation scripts.\nLave_alpha - for assistance with implementing the analytics system.\n\nLibraries used:",
+                "specialthankstext": "MarkAdderly (Mark Adderly) — for the idea, the original MakuTweaker program, and for making its source code open.\n\nBruh_SomeBody - for developing the Resource Monitoring system on the \"Task Manager\" page.\n\nMegicalAmongus - for improving and enhancing the Windows Update disabling feature.\n\nMrNikitori - for the application icon.\nMassgrave - for the Windows and Office activation scripts.\nLave_alpha - for assistance with implementing the analytics system.\n\nLibraries used:",
                 "atop": "Official Website"
             }
         },
@@ -511,8 +559,69 @@
                 "MakuTweakerProcessMGR": "The \"Process Management\" tab is the best alternative to the Windows Task Manager.\n\nThe implementation is very simple and user-friendly: system processes that cannot be terminated anyway are hidden. Only the processes that the user actually started themselves are displayed.\n\nAll processes are automatically sorted from highest to lowest RAM usage. You can also set a minimum threshold for displaying processes - from 50 MB to 2 GB. This is convenient for filtering the list and leaving only the \"heaviest\" processes - for example video editing software, virtual machines, or games.\n\nThe main feature of process management in MakuTweaker is the checkbox at the bottom called \"Show only frozen processes\". If a window in Windows is marked as not responding and turns white, you can enable this option to display only such windows, quickly find the frozen process, and terminate it.\n\nYou can also right-click a process to open the context menu. Unlike the Task Manager, it allows you to immediately open the process \"File location\". And when you click \"End process\", the entire process tree is terminated instantly.\n\nThe RAM usage calculation system in MakuTweaker differs from the Task Manager -\nin MakuTweaker the values are more realistic.\nThis is because the program accounts for system resources being used as well as extra memory reserved by applications that the Task Manager hides. Thanks to this, for example, you can see the actual memory usage of video editing programs that reserve RAM for preview rendering. This applies to any applications.",
                 "MakuTweakerProcessMGR1": "Click the button to expand the help window.",
                 "ultperf": "Enables the hidden \"Ultimate Performance\" power plan. It disables most CPU power-saving features, making the system more responsive and faster. However, this also increases power consumption and heat generation. Best suited for desktop PCs. On laptops, it may significantly reduce battery life.",
-                "ttl": "Some mobile carriers, particularly in Russia (e.g., MTS, Beeline, MegaFon, Tele2, Yota) often block or charge an additional fee for sharing unlimited internet from a smartphone to a PC. They track this using the TTL parameter,\nwhich defaults to 128 on Windows and 64 on phones.\nFixing the TTL at 65 means that when passing through the phone, the value will decrease by 1, and the carrier will receive a standard \"smartphone\" packet with a value of 64. They will see that the network is supposedly being shared with another smartphone rather than a computer, so this can save you from unexpected charges.\n\nMakuTweaker makes absolutely no guarantee that this will work.\nIt was requested by MakuTweaker users from Russia."
+                "ttl": "Some mobile carriers, particularly in Russia (e.g., MTS, Beeline, MegaFon, Tele2, Yota) often block or charge an additional fee for sharing unlimited internet from a smartphone to a PC. They track this using the TTL parameter,\nwhich defaults to 128 on Windows and 64 on phones.\nFixing the TTL at 65 means that when passing through the phone, the value will decrease by 1, and the carrier will receive a standard \"smartphone\" packet with a value of 64. They will see that the network is supposedly being shared with another smartphone rather than a computer, so this can save you from unexpected charges.\n\nMakuTweaker makes absolutely no guarantee that this will work.\nIt was requested by MakuTweaker users from Russia.",
+                "hags": "Hardware-accelerated GPU scheduling lets the GPU manage its own memory and scheduling. Requires a reboot and a supported GPU and driver."
+            }
+        },
+        "apps": {
+            "main": {
+                "label": "Application Management",
+                "search": "Search applications and publishers",
+                "uninstall": "Uninstall",
+                "openloc": "Open file location",
+                "hidepublisher": "Hide all apps of this publisher",
+                "clearhidden": "Show all publishers",
+                "showsystem": "Show system components and Microsoft service entries",
+                "dblclick": "Uninstall on double click",
+                "export": "Export to TXT",
+                "refresh": "Refresh",
+                "loading": "Loading installed applications…",
+                "shown": "{0} applications shown, {1} installed in total",
+                "exported": "Exported {0} applications to {1}",
+                "notfound": "The uninstaller was not found or could not be started.",
+                "errorcode": "The uninstaller finished with an error (code {0}).",
+                "cleanupq": "The application may have already been removed. Remove this entry from the MakuTweaker list and the Windows registry?",
+                "removed": "Removed leftover entry: {0}",
+                "removefail": "Could not remove the registry entry. Run MakuTweaker as administrator.",
+                "uninstalled": "Uninstalled: {0}",
+                "locationna": "File location is not available for this application.",
+                "hiddenpub_none": "Hidden publishers: none",
+                "hiddenpub": "Hidden publishers ({0}): {1}",
+                "sort_az": "Name (A–Z)",
+                "sort_za": "Name (Z–A)",
+                "sort_new": "Newest installed first",
+                "sort_old": "Oldest installed first",
+                "col_name": "Application",
+                "col_publisher": "Publisher",
+                "col_date": "Install date",
+                "col_version": "Version"
+            }
+        },
+        "startup": {
+            "main": {
+                "label": "Autostart",
+                "search": "Search startup items",
+                "sortname": "Sort by name",
+                "sortstatus": "Sort by status",
+                "add": "Add application",
+                "refresh": "Refresh",
+                "delete": "Delete from startup",
+                "openloc": "Open file location",
+                "enabled": "Enabled",
+                "disabled": "Disabled",
+                "loading": "Collecting startup items…",
+                "status": "{0} startup items",
+                "added": "Added to startup: {0}",
+                "addshortcut": "Added shortcut to startup: {0}",
+                "locationna": "File location is not available for this item.",
+                "srcd_store": "Microsoft Store",
+                "srcd_folder": "User folder",
+                "srcd_allfolder": "All users folder",
+                "srcd_useronce": "User (once)",
+                "srcd_allonce": "All users (once)",
+                "srcd_all": "All users",
+                "srcd_all32": "All users (32-bit)"
             }
         }
-        }
     }
+}

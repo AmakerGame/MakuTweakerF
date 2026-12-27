@@ -50,7 +50,11 @@
                 "e8b": "Labot",
                 "driveslabel": "Paslēpt disku burtus sadaļā 'Šis dators'",
                 "choose": "Izvēlēties",
-                "showall": "Rādīt visus burtus"
+                "showall": "Rādīt visus burtus",
+                "quickfreq": "Ātrās piekļuves sadaļā paslēpiet bieži izmantotās mapes",
+                "checkboxes": "Izmantojiet izvēles rūtiņas, lai atlasītu vienumus",
+                "recdocs": "Atspējot jaunāko dokumentu vēsturi",
+                "confirmdel": "Dzēšot failus, parādiet apstiprinājuma dialoglodziņu"
             },
             "status": {
                 "hdInfo1": "Izvēlieties disku burtus, kurus vēlaties paslēpt.",
@@ -88,7 +92,9 @@
                 "wu6b": "Bloķēt",
                 "wu6u": "Atbloķēt",
                 "status": "Notiek Windows Update kešatmiņas tīrīšana... Tas var aizņemt kādu laiku.",
-                "statusdis": "Notiek Windows Update stāvokļa mainīšana... Tas var aizņemt kādu laiku."
+                "statusdis": "Notiek Windows Update stāvokļa mainīšana... Tas var aizņemt kādu laiku.",
+                "wu7": "Atspējot papildu diagnostikas datu sūtīšanu",
+                "wu8": "Bloķējiet OEM komponentu lejupielādi pakalpojumā Windows Update"
             }
         },
         "uwp": {
@@ -121,8 +127,12 @@
                 "suredialogT1": "Jūs izvēlējāties noņemt",
                 "suredialogT2": "izmantojot MakuTweaker.",
                 "suredialogT3": "Jums jāsaprot, ka šo lietotni sistēmā vairs nevarēs atgriezt,\nun darbs, kas saistīts ar šiem komponentiem, var kļūt nestabils.",
-                "suredialogT4": "Lai turpinātu, ievadiet ILOVEMAKUTWEAKER teksta laukā un nospiediet OK.",
-                "suredialogNS": "Atcelt"
+                "suredialogT4": "Lai turpinātu, tekstlodziņā ierakstiet DELETE un nospiediet OK.",
+                "suredialogNS": "Atcelt",
+                "selectall": "Atlasiet visu",
+                "removexbox": "Noņemiet arī visus Xbox komponentus",
+                "u38": "Notepad",
+                "u39": "Kalkulators"
             },
             "status": {
                 "noapps": "Jūs neizvēlējāties lietotnes noņemšanai.",
@@ -198,7 +208,10 @@
                 "oldbootloader": "Ieslēgt veco sistēmas ielādētāju",
                 "advancedboot": "Papildu parametri katrā sistēmas ielādē",
                 "swap": "Atspējot virtuālās atmiņas failu (swap)",
-                "ttl": "Ieslēgt interneta koplietošanas ierobežojumu apiešanu (TTL 65)"
+                "ttl": "Ieslēgt interneta koplietošanas ierobežojumu apiešanu (TTL 65)",
+                "hags": "Iespējot aparatūras paātrināto GPU plānošanu (HAGS)",
+                "sitebantitle": "Bloķējiet noteiktas vietnes un domēnus",
+                "sitebanopen": "Atvērt"
             }
         },
         "sr": {
@@ -220,7 +233,20 @@
                 "smartscreen": "Atspējot Smart Screen",
                 "chkdsk": "Iestatīt Chkdsk taimautu uz 1 minūti",
                 "reportbutton": "Atskaite",
-                "telemetry": "Atspējot visu telemetriju un izsekošanu sistēmā"
+                "telemetry": "Atspējot visu telemetriju un izsekošanu sistēmā",
+                "shadercache": "Notīriet GPU ēnotāja kešatmiņu (NVIDIA, AMD, Intel, Direct3D)",
+                "longpaths": "Noņemiet 255 rakstzīmju ceļa garuma ierobežojumu",
+                "transfer": "Pārvietojiet lietotāja datus uz citu disku",
+                "transferinfo": "Darbvirsma, dokumenti, attēli, videoklipi un lejupielādes tiks pārvietoti uz atlasīto mapi.",
+                "choosefolder": "Izvēlieties mapi",
+                "movedata": "Pārvietot datus",
+                "totalprogress": "Kopējais progress",
+                "categoryprogress": "Pašreizējā kategorija",
+                "notarget": "Vispirms izvēlieties mērķa mapi.",
+                "pipcache": "Notīrīt pip kešatmiņu",
+                "status": "Notiek kešatmiņas notīrīšana... Tas var aizņemt kādu laiku.",
+                "recyclebinlabel": "Iztukšojiet atkritni",
+                "thumbcachelabel": "Notīriet sīktēlu kešatmiņu"
             },
             "status": {
                 "uacwarn": "Ieslēdzot opciju \"Atspējot lietotāja konta kontroli (UAC)\", Windows 11 pārstāj darboties vilkšana (Drag-and-Drop) uz uzdevumjoslas. MakuTweaker nav saistīts ar šo problēmu. Vai tiešām vēlaties turpināt?"
@@ -233,7 +259,9 @@
                 "minb": "Min. veiktspēja",
                 "maxb": "Maks. veiktspēja",
                 "info": "Ar MakuTweaker palīdzību varat palielināt klēpjdatora darbības laiku, programmatiski ierobežojot procesora jaudas līmeni.\nGalddatoriem tas palīdz samazināt uzkaršanu, enerģijas patēriņu un ventilatoru troksni, padarot sistēmas darbību klusāku un stabilāku.\nJo mazāku procentu uzstādīsiet, jo zemāka būs veiktspēja, bet ilgāks darbības laiks no akumulatora.\nIespējams, pēc klēpjdatora atvienošanas no lādētāja, limits būs jāuzstāda no jauna.",
-                "flyout": "Procesora veiktspējas limits uzstādīts uz "
+                "flyout": "Procesora veiktspējas limits uzstādīts uz ",
+                "sleeptimeout": "Atspējot miega un ekrāna taimautu",
+                "ultperf": "Iespējot “Ultimate Performance” enerģijas plānu"
             }
         },
         "per": {
@@ -306,7 +334,50 @@
                 "modeln": "Modelis",
                 "allvram": "Kopējā video atmiņa",
                 "devicemanu": "Ierīces ražotājs",
-                "tooltip": "Nospiediet F5 vai Ctrl+S, lai saglabātu lapas saturu TXT failā."
+                "tooltip": "Nospiediet F5 vai Ctrl+S, lai saglabātu lapas saturu TXT failā.",
+                "gpubench": "GPU etalons",
+                "gpubenchrun": "Darbojas GPU etalons: 3 aprēķini + 3 atmiņas testi…",
+                "gpubenchfail": "GPU etalons neizdevās",
+                "png": "Eksportēt specifikācijas kā PNG",
+                "smart": "S.M.A.R.T.",
+                "smartunavail": "S.M.A.R.T. dati nav pieejami šim diskam",
+                "exporttitle": "Eksportējiet datora specifikācijas kā attēlu",
+                "exportdesc": "Attēls tiek uzzīmēts virs jūsu darbvirsmas fona tapetes izplūdušas kopijas.",
+                "ratio": "Malu attiecība",
+                "ratio169": "16:9 (1920 × 1080)",
+                "ratio11": "1:1 (1080 × 1080)",
+                "include": "Ko iekļaut",
+                "copyonly": "Kopējiet attēlu tikai starpliktuvē (nesaglabājiet failu)",
+                "cancel": "Atcelt",
+                "export": "Eksportēt",
+                "cat_all": "Visas 5 kategorijas",
+                "cat_cpu": "Tikai procesors",
+                "cat_ram": "Tikai atmiņa",
+                "cat_mb": "Tikai mātesplatē",
+                "cat_gpu": "Tikai grafika/video",
+                "cat_storage": "Tikai uzglabāšana",
+                "allstorage": "Kopējā krātuves ietilpība",
+                "loading": "Notiek informācijas izgūšana par datora specifikācijām... Tas neaizņems vairāk par minūti.",
+                "freespace": "Bezmaksas:",
+                "gputype": "Video atmiņas tips:",
+                "ratingtitle": "Specifikācija Vērtējums",
+                "ratingrate": "Kopējais rezultāts",
+                "systemdisk": "Sistēmas disks:",
+                "testdisk": "Diska ātruma pārbaude",
+                "testdiskloading": "Notiek diska ātruma pārbaude... Ja disks ir lēns, tas var aizņemt kādu laiku.",
+                "testdiskstop": "Pārtraukt pārbaudi",
+                "driverversion": "Draivera versija:",
+                "driverdate": "Vadītāja datums:",
+                "disktype": "Piedziņas veids:",
+                "ramstickspeed": "Ātrums:",
+                "displtitle": "Monitors",
+                "resolution": "Izšķirtspēja:",
+                "refreshrate": "Atsvaidzināšanas biežums:",
+                "monitormodel": "Monitora modelis:",
+                "dispnoname": "Iebūvēts displejs",
+                "save": "Saglabājiet pilnu datora specifikāciju pārskatu TXT failā",
+                "save_done": "Datora specifikāciju atskaite ir veiksmīgi izveidota!",
+                "clipboard": "Kopējiet īsu datora specifikāciju pārskatu starpliktuvē\n\nFormāts:\nCPU (kodoli/pavedieni)\nRAM (ietilpība un DDR veids)\nGalvenais GPU (VRAM apjoms)\nIerīces modelis / mātesplate"
             }
         },
         "pmgr": {
@@ -341,7 +412,25 @@
                 "from300mb": "no 300 MB",
                 "from500mb": "no 500 MB",
                 "from1000mb": "no 1 GB",
-                "from2000mb": "no 2 GB"
+                "from2000mb": "no 2 GB",
+                "suspend": "Apturēt procesu",
+                "resume": "Atsākt procesu",
+                "columns": "Kolonnas",
+                "columnstitle": "Procesu kolonnas",
+                "col_cpu": "CPU lietojums (%)",
+                "col_mem": "Atmiņa",
+                "col_disk": "Diska darbība",
+                "col_net": "Tīkla darbība",
+                "col_pid": "PID",
+                "col_gpu": "GPU lietojums",
+                "col_vram": "Video atmiņa",
+                "monitoring": "Resursu uzraudzība",
+                "backtoprocess": "Procesu vadība",
+                "updspeed": "Informācijas atsvaidzināšanas biežums:",
+                "showsysproc": "Rādīt sistēmu un nebeidzamos procesus",
+                "milisec": "ms.",
+                "search": "Procesu meklēšana",
+                "loading": "Ielādē procesus…"
             }
         },
         "myan": {
@@ -352,7 +441,9 @@
                 "howitworks": "Kā tas darbojas?",
                 "banyandex": "Bloķēt Yandex",
                 "clear": "Notīrīt",
-                "makutnah": "Nebloķē mani!"
+                "makutnah": "Nebloķē mani!",
+                "siteban": "Izmantojot MakuTweaker, varat bloķēt piekļuvi noteiktām vietnēm un veseliem domēniem, izmantojot sistēmā Windows iebūvēto saimniekdatoru mehānismu. Norādiet tos katrā rindā pa vienam, un programma automātiski piemēros ierobežojumus. Lai atbloķētu vietni vai domēnu, noņemiet to no saraksta un saglabājiet izmaiņas.",
+                "sitebandone": "Bloķēto vietņu saraksts ir veiksmīgi atjaunināts."
             }
         },
         "ab": {
@@ -375,7 +466,12 @@
                 "cfg_error": "Kļūda saglabājot failu.",
                 "cfg_error1": "Kļūda lasot failu.",
                 "credL": "Versija:\nIdeja un izstrāde:\nProgrammas ikona:\nĪpašs paldies:",
-                "atop": "Oficiālā vietne"
+                "atop": "Oficiālā vietne",
+                "showhiddentabs": "Rādīt slēptās cilnes",
+                "disabletelemetry": "Atspējot Analytics apkopošanu",
+                "telemetryabt": "Lai padarītu programmu pēc iespējas noderīgāku un ērtāku, MakuTweaker apkopo nelielu daudzumu tehnisko datu: kuras cilnes un pielāgojumus izmantojat visbiežāk, kā arī jūsu CPU testu rezultātus, ja tos palaižat MakuTweaker Benchmark. Šī statistika palīdz mums saprast, kuras funkcijas ir jāuzlabo vai jālabo un kurām tiek pievērsta maz uzmanības.\n\nMēs ļoti augstu vērtējam jūsu privātumu. MakuTweaker nekad neapkopo jūsu personas datus vai jebkādu informāciju, kas nav saistīta ar programmas darbību. Mēs vienkārši vēlamies labāk izprast mūsu lietotāju vajadzības, lai mēs varētu attīstīt projektu pareizajā virzienā.\n\nJa nevēlaties koplietot datus, vienkārši atzīmējiet izvēles rūtiņu. Tādā gadījumā MakuTweaker pārtrauks statistikas vākšanu un nesūtīs nekādus pieprasījumus. Jūsu privātums ir pilnībā jūsu kontrolē.",
+                "specialthanks": "Īpašs paldies",
+                "specialthankstext": "MarkAdderly (Mark Adderly) — for the idea, the original MakuTweaker program, and for making its source code open.\n\nBruh_SomeBody - Resursu uzraudzības sistēmas izstrādei lapā \"Uzdevumu pārvaldnieks\".\n\nMegicalAmongus — lai uzlabotu un uzlabotu Windows atjaunināšanas atspējošanas līdzekli.\n\nMrNikitori — lietojumprogrammas ikonai.\nMassgrave — Windows un Office aktivizācijas skriptiem.\nLave_alpha - par palīdzību analītikas sistēmas ieviešanā.\n\nIzmantotās bibliotēkas:"
             }
         },
         "tooltips": {
@@ -402,7 +498,149 @@
                 "bing": "Mūsdienu Windows 10 un Windows 11 versijās, ievadot tekstu \"Sākuma\" izvēlnes meklēšanā, sistēma piedāvā rezultātus no Bing. Ja atspējosiet šo funkciju, labajā pusē tiks rādīta informācija par atrasto failu.",
                 "MakuTweakerProcessMGR": "Cilne \"Procesu pārvaldība\" ir labākais Windows Uzdevumu pārvaldnieka analogs.\n\nPieeja ir maksimāli draudzīga: sistēmas procesi, kurus tik un tā nevar beigt, ir paslēpti. Tiek rādīti tikai tie procesi, kurus lietotājs patiešām palaidis pats.\n\nVisi procesi automātiski tiek kārtoti no lielākā patēriņa uz mazāko. Var arī uzstādīt minimālo atmiņas patēriņa slieksni procesu rādīšanai - no 50 megabaitiem līdz 2 gigabaitiem. Tas ir ērti, lai filtrētu sarakstu un atstātu tikai \"smagākos\" procesus - piemēram, montāžas programmas, virtuālās mašīnas vai spēles.\n\nGalvenā MakuTweaker procesu pārvaldības fīča - apakšā ir izvēles rūtiņa \"Rādīt tikai uzkārušos procesus\". Ja Windows logs ir atzīmēts kā uzkāries un kļuvis balts, var ieslēgt tikai šādu logu rādīšanu, lai ātri atrastu procesu, kas uzkāries, un to beigtu.\n\nTāpat, nospiežot ar peles labo pogu uz procesa, varēsiet atvērt konteksta izvēlni. Tajā, atšķirībā no uzdevumu pārvaldnieka, var uzreiz atvērt procesa \"Faila atrašanās vietu\". Bet, nospiežot \"Beigt procesu\" - uzreiz tiek beigts viss procesu koks.\n\nOperatīvās atmiņas patēriņa skaitīšanas sistēma MakuTweaker atšķiras no uzdevumu pārvaldnieka - MakuTweaker vērtības ir reālistiskākas.\nLieta tāda, ka programma ņem vērā izmantotos sistēmas resursus, kā arī lieko lietotņu rezervēto atmiņu, kuru uzdevumu pārvaldnieks slēpj. Pateicoties tam, piemēram, var uzzināt faktisko montāžas programmu patēriņu, kuras rezervē operatīvo atmiņu video priekšskatīšanai. Tas attiecas uz jebkurām programmām.",
                 "MakuTweakerProcessMGR1": "Nospiediet pogu, lai izvērstu palīdzības logu.",
-                "ttl": "Krievijas mobilo sakaru operatori (piemēram - MTS, Beeline, MegaFon, Tele2, Yota) bieži bloķē vai prasa papildu maksu par neierobežota interneta koplietošanu no viedtālruņa uz datoru. Viņi to izseko pēc TTL parametra, kas Windows pēc noklusējuma ir 128, bet tālruņiem - 64.\nTTL fiksēšana uz 65 novedīs pie tā, ka, izejot caur tālruni, vērtība samazināsies par 1, un operators saņems standarta \"viedtālruņa\" paketi ar vērtību 64. Viņš redzēs, ka tīkls tiek koplietots it kā uz citu viedtālruni, nevis datoru, tāpēc tas var pasargāt no liekas prasības apmaksāt rēķinu.\n\nMakuTweaker absolūti negarantē, ka tas nostrādās.\nKrievijā šis reģistra parametrs iegūst popularitāti.\nTo lūdza pievienot MakuTweaker lietotāji no Krievijas."
+                "ttl": "Krievijas mobilo sakaru operatori (piemēram - MTS, Beeline, MegaFon, Tele2, Yota) bieži bloķē vai prasa papildu maksu par neierobežota interneta koplietošanu no viedtālruņa uz datoru. Viņi to izseko pēc TTL parametra, kas Windows pēc noklusējuma ir 128, bet tālruņiem - 64.\nTTL fiksēšana uz 65 novedīs pie tā, ka, izejot caur tālruni, vērtība samazināsies par 1, un operators saņems standarta \"viedtālruņa\" paketi ar vērtību 64. Viņš redzēs, ka tīkls tiek koplietots it kā uz citu viedtālruni, nevis datoru, tāpēc tas var pasargāt no liekas prasības apmaksāt rēķinu.\n\nMakuTweaker absolūti negarantē, ka tas nostrādās.\nKrievijā šis reģistra parametrs iegūst popularitāti.\nTo lūdza pievienot MakuTweaker lietotāji no Krievijas.",
+                "hags": "Aparatūras paātrinātā GPU plānošana ļauj GPU pārvaldīt savu atmiņu un plānošanu. Nepieciešama atsāknēšana un atbalstīts GPU un draiveris.",
+                "ultperf": "Iespējo slēpto “Ultimate Performance” enerģijas plānu. Tas atspējo lielāko daļu CPU enerģijas taupīšanas funkciju, padarot sistēmu atsaucīgāku un ātrāku. Tomēr tas arī palielina enerģijas patēriņu un siltuma ražošanu. Vislabāk piemērots galddatoriem. Klēpjdatoros tas var ievērojami samazināt akumulatora darbības laiku."
+            }
+        },
+        "apps": {
+            "main": {
+                "label": "Lietojumprogrammu pārvaldība",
+                "search": "Meklēt lietojumprogrammas un izdevējus",
+                "uninstall": "Atinstalēt",
+                "openloc": "Atveriet faila atrašanās vietu",
+                "hidepublisher": "Slēpt visas šī izdevēja lietotnes",
+                "clearhidden": "Rādīt visus izdevējus",
+                "showsystem": "Rādīt sistēmas komponentus un Microsoft pakalpojumu ierakstus",
+                "dblclick": "Atinstalējiet, veicot dubultklikšķi",
+                "export": "Eksportēt uz TXT",
+                "refresh": "Atsvaidzināt",
+                "loading": "Notiek instalēto lietojumprogrammu ielāde…",
+                "shown": "Parādītas {0} lietojumprogrammas, kopā instalētas {1} lietotnes",
+                "exported": "Eksportētas {0} lietojumprogrammas uz {1}",
+                "notfound": "Atinstalētājs netika atrasts vai to nevarēja palaist.",
+                "errorcode": "Atinstalēšanas programma pabeidza kļūdu (kods {0}).",
+                "cleanupq": "Iespējams, lietojumprogramma jau ir noņemta. Vai noņemt šo ierakstu no MakuTweaker saraksta un Windows reģistra?",
+                "removed": "Noņemts atlikušais ieraksts: {0}",
+                "removefail": "Nevarēja noņemt reģistra ierakstu. Palaidiet MakuTweaker kā administratoru.",
+                "uninstalled": "Atinstalēts: {0}",
+                "locationna": "Šai lietojumprogrammai faila atrašanās vieta nav pieejama.",
+                "hiddenpub_none": "Slēptie izdevēji: nav",
+                "hiddenpub": "Slēptie izdevēji ({0}): {1}",
+                "sort_az": "Vārds (A–Z)",
+                "sort_za": "Vārds (Z–A)",
+                "sort_new": "Vispirms instalēts jaunākais",
+                "sort_old": "Vecākais uzstādīts vispirms",
+                "col_name": "Pieteikums",
+                "col_publisher": "Izdevējs",
+                "col_date": "Instalēšanas datums",
+                "col_version": "Versija"
+            }
+        },
+        "startup": {
+            "main": {
+                "label": "Automātiskā palaišana",
+                "search": "Meklēt startēšanas vienumus",
+                "sortname": "Kārtot pēc nosaukuma",
+                "sortstatus": "Kārtot pēc statusa",
+                "add": "Pievienot lietojumprogrammu",
+                "refresh": "Atsvaidzināt",
+                "delete": "Dzēst no startēšanas",
+                "openloc": "Atveriet faila atrašanās vietu",
+                "enabled": "Iespējots",
+                "disabled": "Atspējots",
+                "loading": "Notiek sākuma vienumu apkopošana…",
+                "status": "{0} sākuma vienumi",
+                "added": "Pievienots startēšanai: {0}",
+                "addshortcut": "Pievienots startēšanas saīsne: {0}",
+                "locationna": "Faila atrašanās vieta šim vienumam nav pieejama.",
+                "srcd_store": "Microsoft veikals",
+                "srcd_folder": "Lietotāja mape",
+                "srcd_allfolder": "Visu lietotāju mape",
+                "srcd_useronce": "Lietotājs (vienreiz)",
+                "srcd_allonce": "Visi lietotāji (vienu reizi)",
+                "srcd_all": "Visi lietotāji",
+                "srcd_all32": "Visi lietotāji (32 bitu)"
+            }
+        },
+        "wininfo": {
+            "main": {
+                "copyhint": "Noklikšķiniet uz kartes, lai kopētu tās vērtību. Turiet nospiestu taustiņu Ctrl un noklikšķiniet uz vairākām kartēm, pēc tam nospiediet Ctrl+C, lai tās kopētu kopā.",
+                "label": "Windows informācija",
+                "status_on": "Iespējots",
+                "status_off": "Atspējots",
+                "name": "Operētājsistēma",
+                "version": "Versija",
+                "edition": "Izdevums",
+                "build": "Veidot",
+                "install_date": "Instalēšanas datums",
+                "activation": "Aktivizācijas statuss",
+                "locale_header": "Reģionālie iestatījumi",
+                "isolation_header": "Virtualizācija un izolācija",
+                "protection_header": "Aizsardzības komponenti",
+                "language": "Sistēmas valoda",
+                "region": "Reģions",
+                "timezone": "Laika josla",
+                "activated": "Aktivizēts",
+                "not_activated": "Nav aktivizēts",
+                "unknown": "Nezināms",
+                "not_supported": "Nav atbalstīts",
+                "present": "Klāt",
+                "working": "Darbojas",
+                "status_off_or_not_found": "Nav atrasts / atspējots",
+                "on_enforced": "Iespējots (piespiests)",
+                "on_audit": "Audita režīms (audits)",
+                "on_not_working": "Iespējots (bet nedarbojas)",
+                "on_realtime": "Iespējots (reāllaika)",
+                "coreisol": "Kodola izolācija",
+                "uac": "Lietotāja konta kontrole (UAC)",
+                "uac_off_no_prompt": "(Nav pacēluma) Atspējots",
+                "uac_medium": "Vidējs ({0}. līmenis)"
+            }
+        },
+        "monitoring": {
+            "main": {
+                "CPU": "CPU",
+                "GPU": "GPU",
+                "RAM": "RAM",
+                "Network": "Tīkls",
+                "Disk": "Diski",
+                "fetching": "Notiek noteikšana...",
+                "allnetwork": "Visi tīkla adapteri",
+                "alldrives": "Visi diski",
+                "other": "Cits",
+                "unknown": "Nezināms",
+                "sdc": "SD karte",
+                "show": "Rādīt",
+                "hide": "Slēpt",
+                "cpuusage": "CPU lietojums",
+                "cpufreq": "Biežums",
+                "proccount": "Procesi",
+                "uptime": "Darbības laiks",
+                "gpuusage": "GPU lietojums",
+                "gpumem": "GPU atmiņas lietojums",
+                "gpucod": "Kodētāja lietošana",
+                "ram": "Atmiņas lietojums",
+                "rampafi": "Lapas fails",
+                "netload": "Lejupielādēt",
+                "netusage": "Augšupielādēt",
+                "ipv4": "IPv4 adrese",
+                "ipad": "Ārējais IP",
+                "mac": "MAC adrese",
+                "diskusage": "Diska darbība",
+                "readspeed": "Lasīšanas ātrums",
+                "writespeed": "Rakstīšanas ātrums",
+                "capacity": "Jauda",
+                "freespace": "Brīvā telpa",
+                "typedisk": "Diska veids",
+                "totalwrites": "Kopējais raksts",
+                "totalreads": "Kopējais lasījumu skaits",
+                "state": "Statuss",
+                "cpu_all": "Kopējais grafiks",
+                "cpu_cores": "Pamatgrafiks",
+                "cpu_threads": "Pavedienu grafiks",
+                "temp": "Temperatūra",
+                "tdp": "TDP"
             }
         }
     }

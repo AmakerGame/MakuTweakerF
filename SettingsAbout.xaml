@@ -10,49 +10,6 @@
       Title="Explorer">
 
     <Grid>
-        <Grid HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,295,0,0">
-            <Image Source="assets/images/MakuTweakerAbout.png" Width="498" Height="100" MouseLeftButtonDown="Logo_MouseLeftButtonDown"/>
-            <Border Background="#B2000000" CornerRadius="6" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,0,-4" Padding="12,4" Panel.ZIndex="5" Visibility="Collapsed" x:Name="SongCreditBorder">
-                <Border.RenderTransform>
-                    <RotateTransform Angle="1" CenterX="50" CenterY="10"/>
-                </Border.RenderTransform>
-                <TextBlock FontFamily="Segoe UI Semibold" FontSize="14" Foreground="White" Text="Music" x:Name="SongCreditText"/>
-            </Border>
-        </Grid>
-        <ProgressBar x:Name="easterProgressBar" HorizontalAlignment="Center" VerticalAlignment="Top" Width="498" Height="6" Margin="0,408,0,0" Minimum="0" Maximum="100" Visibility="Collapsed"/>        <StackPanel Orientation="Horizontal"
-            HorizontalAlignment="Left"
-            Margin="30,420,0,0">
-
-            <TextBlock x:Name="credL"
-               Text="credL"
-               FontSize="30"
-               FontFamily="Segoe UI Semibold"/>
-
-            <TextBlock x:Name="credN"
-               Text="credN"
-               Margin="20,0,0,0"
-               FontSize="30"
-               FontFamily="Segoe UI Semibold"/>
-
-        </StackPanel>
-
-        <Grid VerticalAlignment="Bottom" Margin="30,0,30,20" Height="90">
-            <StackPanel Orientation="Vertical" VerticalAlignment="Bottom" HorizontalAlignment="Left">
-
-                <StackPanel Orientation="Horizontal">
-                    <controls:Button x:Name="web" Content="Official Website" Padding="26,10" Height="38" Click="Button_Click"/>
-                    <controls:Button x:Name="specialThanks" Content="Special Thanks" Padding="26,10" Height="38" Margin="10,0,0,0" Click="specialThanks_Click"/>
-                </StackPanel>
-                <TextBlock x:Name="copyleft" Text="Mark Adderly / 2023 - 2026" FontSize="28" FontFamily="Segoe UI Semilight" Margin="0,5,0,0"/>
-            </StackPanel>
-
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Right">
-                <Image Height="80" Width="80" Source="/assets/images/You-Tube-16.png" MouseLeftButtonUp="Image_MouseLeftButtonUp_3" Cursor="Hand"/>
-                <Image Height="80" Width="80" Source="/assets/images/Telegram_2019_Logo.svg.png" MouseLeftButtonUp="Image_MouseLeftButtonUp_2" Cursor="Hand" Margin="10,0,10,0"/>
-                <Image Height="80" Width="80" Source="/assets/images/hand_heart_donate_icon.png" MouseLeftButtonUp="Image_MouseLeftButtonUp" Cursor="Hand"/>
-            </StackPanel>
-        </Grid>
-
         <TextBlock x:Name="label" HorizontalAlignment="Left" Margin="24,11,0,0" TextWrapping="Wrap" Text="Settings" VerticalAlignment="Top" FontSize="32" FontFamily="Segoe UI Semibold"/>
 
         <TextBlock x:Name="langL" HorizontalAlignment="Left" Margin="30,70,0,0" TextWrapping="Wrap" Text="Program Language" VerticalAlignment="Top" FontSize="16"/>
@@ -61,8 +18,29 @@
             <ComboBox x:Name="lang" Padding="10,0,0,0" FontSize="14" Width="177" MinWidth="177" MaxWidth="177" SelectionChanged="lang_SelectionChanged">
                 <ComboBoxItem Content="English [EN]" Tag="en"/>
                 <ComboBoxItem Content="Русский [RU]" Tag="ru"/>
-                <ComboBoxItem Content="Українська [UA]" Tag="uk"/>
+                <ComboBoxItem Content="Українська [UK]" Tag="uk"/>
+                <ComboBoxItem Content="Беларуская [BE]" Tag="be"/>
+                <ComboBoxItem Content="Қазақша [KK]" Tag="kk"/>
+                <ComboBoxItem Content="Čeština [CS]" Tag="cs"/>
+                <ComboBoxItem Content="Deutsch [DE]" Tag="de"/>
+                <ComboBoxItem Content="Français [FR]" Tag="fr"/>
+                <ComboBoxItem Content="Español [ES]" Tag="es"/>
+                <ComboBoxItem Content="Italiano [IT]" Tag="it"/>
+                <ComboBoxItem Content="Português [PT]" Tag="pt"/>
+                <ComboBoxItem Content="Suomi [FI]" Tag="fi"/>
+                <ComboBoxItem Content="Eesti [ET]" Tag="et"/>
+                <ComboBoxItem Content="Latviešu [LV]" Tag="lv"/>
+                <ComboBoxItem Content="Polski [PL]" Tag="pl"/>
+                <ComboBoxItem Content="Azərbaycan [AZ]" Tag="az"/>
+                <ComboBoxItem Content="Türkçe [TR]" Tag="tr"/>
+                <ComboBoxItem Content="हिन्दी [HI]" Tag="hi"/>
+                <ComboBoxItem Content="Bahasa Indonesia [ID]" Tag="id"/>
+                <ComboBoxItem Content="Tiếng Việt [VI]" Tag="vi"/>
+                <ComboBoxItem Content="ไทย [TH]" Tag="th"/>
                 <ComboBoxItem Content="简体中文 [ZH-CN]" Tag="zh"/>
+                <ComboBoxItem Content="繁體中文 [ZH-TW]" Tag="tw"/>
+                <ComboBoxItem Content="한국어 [KO]" Tag="ko"/>
+                <ComboBoxItem Content="Filipino [TL]" Tag="tl"/>
                 <ComboBoxItem Content="日本語 [JA]" Tag="ja"/>
             </ComboBox>
             <Button Width="177" Height="32" Opacity="0" Cursor="Hand" Click="OpenLangOverlay_Click"/>
@@ -110,20 +88,26 @@
                     </StackPanel>
 
                     <StackPanel Orientation="Horizontal" Margin="0,0,20,2">
-                        <CheckBox x:Name="disableAnalytics" Content="Отключить сбор аналитики" FontSize="16" VerticalAlignment="Center" Height="34" Click="DisableAnalytics_Click"/>
-                        <controls:Button Content="?" Width="18" Height="18" Margin="8,0,0,0" FontSize="12" Padding="0" VerticalAlignment="Center" ToolTipService.InitialShowDelay="100">
-                            <controls:Button.ToolTip>
-                                <ToolTip MaxWidth="500" x:Name="teltooltip"/>
-                            </controls:Button.ToolTip>
-                        </controls:Button>
-                    </StackPanel>
-
-                    <StackPanel Orientation="Horizontal" Margin="0,0,20,2">
-                        <CheckBox x:Name="ShowHiddenTabsCheck" Content="Show Hidden Tabs" FontSize="16" VerticalAlignment="Center" Height="34" Click="ShowHiddenTabsCheck_Click"/>
                     </StackPanel>
                 </ItemsControl.Items>
             </ItemsControl>
+
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Left" Margin="0,22,0,0">
+                <TextBlock FontSize="15" Text="Оригінальний автор: Mark Adderly"/>
+                <TextBlock FontSize="15" Margin="0,2,0,0">
+                    <Run Text="GitHub оригіналу: "/>
+                    <Hyperlink NavigateUri="https://github.com/MarkAdderly/MakuTweaker" RequestNavigate="Link_RequestNavigate">https://github.com/MarkAdderly/MakuTweaker</Hyperlink>
+                </TextBlock>
+                <TextBlock FontSize="15" Margin="0,8,0,0" Text="Автор MakuTweakerF: Edytor Studio"/>
+                <TextBlock FontSize="15" Margin="0,2,0,0">
+                    <Run Text="GitHub MakuTweakerF: "/>
+                    <Hyperlink NavigateUri="https://github.com/AmakerGame/MakuTweakerF" RequestNavigate="Link_RequestNavigate">https://github.com/AmakerGame/MakuTweakerF</Hyperlink>
+                </TextBlock>
+                <controls:Button x:Name="specialThanks" Content="Special Thanks" Padding="20,8" Height="34" Margin="0,10,0,0" HorizontalAlignment="Left" Click="specialThanks_Click"/>
+            </StackPanel>
         </StackPanel>
+
+        <TextBlock x:Name="copyleft" Text="Edytor Studio / 2026" FontSize="20" FontFamily="Segoe UI Semilight" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,30,20"/>
 
         <TextBlock x:Name="styleL" HorizontalAlignment="Left" Margin="402,70,0,0" TextWrapping="Wrap" Text="Style" VerticalAlignment="Top" FontSize="16"/>
         <ComboBox x:Name="style" HorizontalAlignment="Left" Margin="402,95,0,0" FontSize="14"  Width="177" VerticalAlignment="Top" MinWidth="177" MaxWidth="177" SelectionChanged="style_SelectionChanged">

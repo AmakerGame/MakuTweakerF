@@ -38,6 +38,7 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 using System.Threading.Tasks;
 using System.Linq;
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -56,8 +57,15 @@ namespace MakuTweakerNew
 
         public static class Localization
         {
+            private static readonly ConcurrentDictionary<string, Dictionary<string, Dictionary<string, string>>> _cache =
+                new ConcurrentDictionary<string, Dictionary<string, Dictionary<string, string>>>();
+
             public static Dictionary<string, Dictionary<string, string>> LoadLocalization(string language, string category)
             {
+                string cacheKey = (language ?? "en") + "|" + category;
+                if (_cache.TryGetValue(cacheKey, out var cached))
+                    return cached;
+
                 var assembly = Assembly.GetExecutingAssembly();
 
                 Dictionary<string, Dictionary<string, string>> LoadRaw(string lang)
@@ -82,7 +90,10 @@ namespace MakuTweakerNew
                 var english = LoadRaw("en");
 
                 if (language == "en")
+                {
+                    _cache[cacheKey] = english;
                     return english;
+                }
 
                 try
                 {
@@ -104,23 +115,31 @@ namespace MakuTweakerNew
                         }
                     }
 
+                    _cache[cacheKey] = current;
                     return current;
                 }
                 catch
                 {
                     Settings.Default.lang = "en";
+                    _cache[cacheKey] = english;
                     return english;
                 }
             }
 
+            private static readonly ConcurrentDictionary<string, List<TweakSuggestion>> _searchCache =
+                new ConcurrentDictionary<string, List<TweakSuggestion>>();
+
             public static List<TweakSuggestion> GetAllTweaksForSearch(string language)
             {
+                if (_searchCache.TryGetValue(language ?? "en", out var cachedTweaks))
+                    return cachedTweaks;
+
                 var tweaks = new List<TweakSuggestion>();
                 var assembly = Assembly.GetExecutingAssembly();
                 var resourceName = $"MakuTweakerNew.loc.{language}.json";
 
                 using Stream stream = assembly.GetManifestResourceStream(resourceName);
-                if (stream == null) return tweaks;
+                if (stream == null) { _searchCache[language ?? "en"] = tweaks; return tweaks; }
 
                 using StreamReader reader = new StreamReader(stream);
                 var jsonContent = reader.ReadToEnd();
@@ -201,6 +220,7 @@ namespace MakuTweakerNew
                 }
                 catch { }
 
+                _searchCache[language ?? "en"] = tweaks;
                 return tweaks;
             }
         }
@@ -230,6 +250,20 @@ namespace MakuTweakerNew
                 if (MainFrame.Content is ProcessMGR pmgr)
                 {
                     pmgr.FilterProcesses(query);
+                    sender.ItemsSource = null;
+                    return;
+                }
+
+                if (MainFrame.Content is AppInstal appsPage)
+                {
+                    appsPage.FilterApps(query);
+                    sender.ItemsSource = null;
+                    return;
+                }
+
+                if (MainFrame.Content is StartupManager startupPage)
+                {
+                    startupPage.FilterStartup(query);
                     sender.ItemsSource = null;
                     return;
                 }
@@ -300,6 +334,8 @@ namespace MakuTweakerNew
                     "sat" => "sat",
                     "procmgr" => "pmgr",
                     "pci" => "pci",
+                    "apps" => "apps",
+                    "startup" => "startup",
                     _ => selected.InternalCategoryTag
                 };
 
@@ -470,14 +506,27 @@ namespace MakuTweakerNew
                     "pmgr" => typeof(ProcessMGR),
                     "pci" => typeof(PCI),
                     "wininfo" => typeof(WinInfo),
+                    "apps" => typeof(AppInstal),
+                    "startup" => typeof(StartupManager),
                     _ => null
                 };
 
                 if (pageType != null)
                 {
-                    MainFrame.Navigate(pageType, null, _transitionInfo);
-                    Properties.Settings.Default.lastPageTag = tag;
-                    Properties.Settings.Default.Save();
+                    try
+                    {
+                        MainFrame.Navigate(pageType, null, _transitionInfo);
+                        Properties.Settings.Default.lastPageTag = tag;
+                        Properties.Settings.Default.Save();
+                    }
+                    catch (Exception ex)
+                    {
+                        Exception inner = ex;
+                        while (inner.InnerException != null) inner = inner.InnerException;
+                        iNKORE.UI.WPF.Modern.Controls.MessageBox.Show(
+                            $"Не вдалося відкрити сторінку \"{tag}\".\n\n{inner.GetType().Name}: {inner.Message}",
+                            "MakuTweaker", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
             }
         }
@@ -535,6 +584,13 @@ namespace MakuTweakerNew
                     case "win":
                         lastTag = "wininfo";
                         break;
+                    case "app":
+                    case "apps":
+                        lastTag = "apps";
+                        break;
+                    case "startup":
+                        lastTag = "startup";
+                        break;
                 }
             }
 
@@ -548,15 +604,8 @@ namespace MakuTweakerNew
 
             UpdateTabsVisibility();
 
-            if (!Properties.Settings.Default.showhiddentabs)
-            {
-                if (IsWindowsActivated() && lastTag == "act") lastTag = "exp";
-
-                var checkQs = new QuickSet();
-                if (checkQs.VisibleTweaksCount < 5 && lastTag == "quick") lastTag = "exp";
-
-                if (Properties.Settings.Default.UwpHidden && lastTag == "uwp") lastTag = "exp";
-            }
+            if (lastTag == "act") lastTag = "exp";
+            if (lastTag == "apps" || lastTag == "startup") { /* always available */ }
 
             if (!string.IsNullOrEmpty(lastTag))
             {
@@ -586,44 +635,11 @@ namespace MakuTweakerNew
 
         public void UpdateTabsVisibility()
         {
-            bool showHiddenTabs = Properties.Settings.Default.showhiddentabs;
-
-            if (showHiddenTabs)
-            {
-                c9.Visibility = Visibility.Visible;
-                c6.Visibility = Visibility.Visible;
-                c5.Visibility = Visibility.Visible;
-            }
-            else
-            {
-                if (IsWindowsActivated())
-                {
-                    c9.Visibility = Visibility.Collapsed;
-                }
-                else
-                {
-                    c9.Visibility = Visibility.Visible;
-                }
-
-                var checkQs = new QuickSet();
-                if (checkQs.VisibleTweaksCount < 5)
-                {
-                    c6.Visibility = Visibility.Collapsed;
-                }
-                else
-                {
-                    c6.Visibility = Visibility.Visible;
-                }
-
-                if (Properties.Settings.Default.UwpHidden)
-                {
-                    c5.Visibility = Visibility.Collapsed;
-                }
-                else
-                {
-                    c5.Visibility = Visibility.Visible;
-                }
-            }
+            // All tabs are always visible. The hidden-tabs option was removed.
+            if (c5 != null) c5.Visibility = Visibility.Visible;
+            if (c6 != null) c6.Visibility = Visibility.Visible;
+            if (c15 != null) c15.Visibility = Visibility.Visible;
+            if (c16 != null) c16.Visibility = Visibility.Visible;
         }
 
         private void MainWindow_SizeChanged(object sender, SizeChangedEventArgs e)
@@ -670,12 +686,13 @@ namespace MakuTweakerNew
                 c6.Content = GetLabel("quick");
                 c7.Content = GetLabel("adv");
                 c8.Content = GetLabel("compon");
-                c9.Content = GetLabel("act");
                 c10.Content = GetLabel("perfor");
                 c11.Content = GetLabel("sat");
                 c12.Content = GetLabel("pmgr");
                 c13.Content = GetLabel("wininfo");
                 c14.Content = GetLabel("pci");
+                try { c15.Content = GetLabel("apps"); } catch { c15.Content = "Application Management"; }
+                try { c16.Content = GetLabel("startup"); } catch { c16.Content = "Startup Management"; }
 
                 rexplorerText.Text = basel["lowtabs"]["rexp"];
                 settingsText.Text = basel["lowtabs"]["set"];
@@ -686,6 +703,16 @@ namespace MakuTweakerNew
                     SearchBox.PlaceholderText = pmgrLoc.ContainsKey("main") && pmgrLoc["main"].ContainsKey("search")
                         ? pmgrLoc["main"]["search"]
                         : "Search";
+                }
+                else if (MainFrame.Content is AppInstal)
+                {
+                    var appsLoc = Localization.LoadLocalization(languageCode, "apps");
+                    SearchBox.PlaceholderText = appsLoc?["main"]?["search"] ?? "Search applications and publishers";
+                }
+                else if (MainFrame.Content is StartupManager)
+                {
+                    var startupLoc = Localization.LoadLocalization(languageCode, "startup");
+                    SearchBox.PlaceholderText = startupLoc?["main"]?["search"] ?? "Search startup items";
                 }
                 else
                 {
@@ -789,8 +816,21 @@ namespace MakuTweakerNew
 
                 try
                 {
-                    var basel = Localization.LoadLocalization(languageCode, "base");
-                    SearchBox.PlaceholderText = basel["def"]["search"];
+                    if (e.Content is AppInstal)
+                    {
+                        var appsLoc = Localization.LoadLocalization(languageCode, "apps");
+                        SearchBox.PlaceholderText = appsLoc?["main"]?["search"] ?? "Search applications and publishers";
+                    }
+                    else if (e.Content is StartupManager)
+                    {
+                        var startupLoc = Localization.LoadLocalization(languageCode, "startup");
+                        SearchBox.PlaceholderText = startupLoc?["main"]?["search"] ?? "Search startup items";
+                    }
+                    else
+                    {
+                        var basel = Localization.LoadLocalization(languageCode, "base");
+                        SearchBox.PlaceholderText = basel["def"]["search"];
+                    }
                 }
                 catch { }
             }

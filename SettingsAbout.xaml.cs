@@ -45,8 +45,6 @@ namespace MakuTweakerNew
             {
                 WinRAliasCheck.IsChecked = CheckWinRAliasStatus();
             }
-            disableAnalytics.IsChecked = Properties.Settings.Default.disableTelemetry;
-            ShowHiddenTabsCheck.IsChecked = Properties.Settings.Default.showhiddentabs;
             if (string.IsNullOrEmpty(Settings.Default.lang))
             {
                 string systemLang = CultureInfo.CurrentUICulture.Name.ToLower();
@@ -104,24 +102,6 @@ namespace MakuTweakerNew
 
             LoadLang();
 
-            this.Loaded += SettingsAbout_Loaded;
-
-            if (_easterTimer == null)
-            {
-                _easterTimer = new System.Windows.Threading.DispatcherTimer();
-                _easterTimer.Interval = TimeSpan.FromMilliseconds(200);
-                _easterTimer.Tick += EasterTimer_Tick;
-            }
-
-            Application.Current.Exit += (s, args) =>
-            {
-                try
-                {
-                    _easterEggPlayer.Close(); string tempFilePath = Path.Combine(Path.GetTempPath(), "maku_easter.mp3");
-                    if (File.Exists(tempFilePath)) { File.Delete(tempFilePath); }
-                }
-                catch { }
-            };
             isLoaded = true;
         }
 
@@ -130,19 +110,6 @@ namespace MakuTweakerNew
             public string name { get; set; }
         }
 
-        private void DisableAnalytics_Click(object sender, RoutedEventArgs e)
-        {
-            MessageBox.Show("In the GitHub version, this function is a stub. This checkbox controls the blocking of Google Analytics methods.", "MakuTweaker Github", MessageBoxButton.OK, MessageBoxImage.Information);
-            Properties.Settings.Default.disableTelemetry = (disableAnalytics.IsChecked == true);
-            Properties.Settings.Default.Save();
-        }
-
-        private void ShowHiddenTabsCheck_Click(object sender, RoutedEventArgs e)
-        {
-            Properties.Settings.Default.showhiddentabs = (ShowHiddenTabsCheck.IsChecked == true);
-            Properties.Settings.Default.Save();
-            mw.UpdateTabsVisibility();
-        }
 
 
         private bool CheckWinRAliasStatus()
@@ -213,13 +180,11 @@ namespace MakuTweakerNew
 
         private void OpenUrl(string url) => Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
 
-        private void Button_Click(object sender, RoutedEventArgs e) => OpenUrl("https://adderly.top");
-
-        private void Image_MouseLeftButtonUp(object sender, MouseButtonEventArgs e) => OpenUrl("https://boosty.to/adderly");
-
-        private void Image_MouseLeftButtonUp_2(object sender, MouseButtonEventArgs e) => OpenUrl("https://t.me/adderly324");
-
-        private void Image_MouseLeftButtonUp_3(object sender, MouseButtonEventArgs e) => OpenUrl("https://youtube.com/@MakuAdarii");
+        private void Link_RequestNavigate(object sender, System.Windows.Navigation.RequestNavigateEventArgs e)
+        {
+            OpenUrl(e.Uri.AbsoluteUri);
+            e.Handled = true;
+        }
 
         private void theme_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
@@ -274,13 +239,7 @@ namespace MakuTweakerNew
             var ab = MainWindow.Localization.LoadLocalization(languageCode, "ab");
             var b = MainWindow.Localization.LoadLocalization(languageCode, "base");
 
-            string buildSuffix = GetBuildNumberFromResources();
-            string makuadar = (languageCode == "ru") ? "Марк Аддерли" : "Mark Adderly";
-            credN.Text = $"5.8.7 ({buildSuffix})\n{makuadar}";
-
-            credL.Text = ab["main"]["credL"];
             label.Text = ab["main"]["label"];
-            web.Content = ab["main"]["atop"];
             langL.Text = ab["main"]["lang"];
             styleL.Text = ab["main"]["st"];
             themeL.Text = ab["main"]["th"];
@@ -293,12 +252,10 @@ namespace MakuTweakerNew
             tooltip.Content = ab["main"]["cfg_info"];
             WinRAliasCheck.Content = ab["main"]["winr"];
             tooltipalias.Content = ab["main"]["winrinfo"];
-            disableAnalytics.Content = ab["main"]["disabletelemetry"];
-            teltooltip.Content = ab["main"]["telemetryabt"];
             specialThanks.Content = ab["main"]["specialthanks"];
-            ShowHiddenTabsCheck.Content = ab["main"]["showhiddentabs"];
         }
 
+#if false
         private async void Logo_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             if (e.ClickCount == 1)
@@ -336,12 +293,23 @@ namespace MakuTweakerNew
                     }
                     catch {}
 
-                    string audioUrl = "https://github.com/AdderlyMark/MakuTweaker/raw/refs/heads/main/easter_music.mp3";
+                    string[] audioUrls =
+                    {
+                        "https://github.com/AdderlyMark/MakuTweaker/raw/refs/heads/main/easter_music_59.mp3",
+                        "https://github.com/AdderlyMark/MakuTweaker/raw/refs/heads/main/easter_music.mp3"
+                    };
                     string tempFilePath = Path.Combine(Path.GetTempPath(), "maku_easter.mp3");
                     if (!File.Exists(tempFilePath))
                     {
-                        byte[] audioBytes = await _httpClient.GetByteArrayAsync(audioUrl);
-                        await File.WriteAllBytesAsync(tempFilePath, audioBytes);
+                        byte[] audioBytes = null;
+                        foreach (var audioUrl in audioUrls)
+                        {
+                            try { audioBytes = await _httpClient.GetByteArrayAsync(audioUrl); if (audioBytes != null && audioBytes.Length > 0) break; }
+                            catch { }
+                        }
+                        if (audioBytes != null && audioBytes.Length > 0)
+                            await File.WriteAllBytesAsync(tempFilePath, audioBytes);
+                        else throw new IOException("Music is not available");
                     }
 
                     _easterEggPlayer.Stop();
@@ -443,6 +411,7 @@ namespace MakuTweakerNew
             }
         }
 
+#endif
         private void OpenLangOverlay_Click(object sender, RoutedEventArgs e)
         {
             var order = new Dictionary<string, int>

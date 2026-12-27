@@ -7,11 +7,11 @@
         xmlns:controls="clr-namespace:MicaWPF.Controls;assembly=MicaWPF"
         xmlns:ui="http://schemas.inkore.net/lib/ui/wpf/modern"
         mc:Ignorable="d" ui:ThemeManager.RequestedTheme="Default"
-        Title="MakuTweaker"
-        Height="710" MinHeight="710" MaxHeight="710"
-        Width="1150" MinWidth="1150" MaxWidth="1150"
+        Title="MakuTweakerF"
+        Height="756" MinHeight="560"
+        Width="1200" MinWidth="900"
         SystemBackdropType="Tabbed" WindowStartupLocation="CenterScreen"
-        ResizeMode="CanMinimize"
+        ResizeMode="CanResize"
         UseLayoutRounding="True"
         Loaded="MicaWindow_Loaded"
         FocusVisualStyle="{x:Null}"
@@ -19,7 +19,7 @@
         Topmost="False" Icon="/assets/images/makut.png">
 
     <WindowChrome.WindowChrome>
-        <WindowChrome ResizeBorderThickness="0"
+        <WindowChrome ResizeBorderThickness="6"
                       CaptionHeight="32"
                       CornerRadius="0"
                       GlassFrameThickness="-1" />
@@ -40,7 +40,7 @@
                            SelectionChanged="NavigationView_SelectionChanged" Background="Transparent">
 
             <ui:NavigationView.PaneHeader>
-                <TextBlock Text="MakuTweaker" 
+                <TextBlock Text="MakuTweakerF" 
                                FontSize="36" 
                                FontFamily="Segoe UI Semibold" 
                                HorizontalAlignment="Center"/>
@@ -115,11 +115,6 @@
                         <ui:FontIcon Icon="{x:Static ui:SegoeFluentIcons.Component}" />
                     </ui:NavigationViewItem.Icon>
                 </ui:NavigationViewItem>
-                <ui:NavigationViewItem x:Name="c9" Tag="act" Content="Windows Activation">
-                    <ui:NavigationViewItem.Icon>
-                        <ui:FontIcon Icon="{x:Static ui:SegoeFluentIcons.Permissions}" />
-                    </ui:NavigationViewItem.Icon>
-                </ui:NavigationViewItem>
                 <ui:NavigationViewItem x:Name="c10" Tag="perf" Content="Performance">
                     <ui:NavigationViewItem.Icon>
                         <ui:FontIcon Icon="{x:Static ui:SegoeFluentIcons.SpeedHigh}" />
@@ -143,6 +138,16 @@
                 <ui:NavigationViewItem x:Name="c14" Tag="pci" Content="PC Information">
                     <ui:NavigationViewItem.Icon>
                         <ui:FontIcon Icon="{x:Static ui:SegoeFluentIcons.Component}" />
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem x:Name="c15" Tag="apps" Content="Application Management">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:FontIcon Icon="{x:Static ui:SegoeFluentIcons.AppIconDefault}" />
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem x:Name="c16" Tag="startup" Content="Startup Management">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:FontIcon Icon="{x:Static ui:SegoeFluentIcons.Play}" />
                     </ui:NavigationViewItem.Icon>
                 </ui:NavigationViewItem>
             </ui:NavigationView.MenuItems>

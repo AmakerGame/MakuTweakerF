@@ -50,7 +50,11 @@
                 "e8b": "Ayusin",
                 "driveslabel": "Itago ang mga drive letter sa seksyong 'This PC'",
                 "choose": "Pumili",
-                "showall": "Ipakita lahat"
+                "showall": "Ipakita lahat",
+                "quickfreq": "Itago ang Mga Madalas Gamitin na Folder sa Mabilis na Pag-access",
+                "checkboxes": "Gamitin ang Mga Check Box para Pumili ng Mga Item",
+                "recdocs": "Huwag paganahin ang Kasaysayan ng Mga Kamakailang Dokumento",
+                "confirmdel": "Magpakita ng Dialog ng Kumpirmasyon Kapag Nagtatanggal ng mga File"
             },
             "status": {
                 "hdInfo1": "Piliin ang mga drive letter na nais mong itago.",
@@ -88,7 +92,9 @@
                 "wu6b": "I-block",
                 "wu6u": "I-unlock",
                 "status": "Nililinis ang cache ng Windows Update... Maaaring tumagal ito ng kaunti.",
-                "statusdis": "Binabago ang status ng Windows Update... Maaaring tumagal ito ng kaunti."
+                "statusdis": "Binabago ang status ng Windows Update... Maaaring tumagal ito ng kaunti.",
+                "wu7": "Huwag paganahin ang pagpapadala ng opsyonal na diagnostic data",
+                "wu8": "I-block ang pag-download ng bahagi ng OEM sa Windows Update"
             }
         },
         "uwp": {
@@ -121,8 +127,12 @@
                 "suredialogT1": "Pinili mong alisin ang",
                 "suredialogT2": "gamit ang MakuTweaker.",
                 "suredialogT3": "Dapat mong maunawaan na ang app na ito ay hindi na maibabalik sa system,\nat ang mga gawaing nauugnay sa mga bahaging ito ay maaaring maging unstable.",
-                "suredialogT4": "Para magpatuloy, i-type ang ILOVEMAKUTWEAKER sa text field at i-click ang OK.",
-                "suredialogNS": "Kanselahin"
+                "suredialogT4": "Upang magpatuloy, i-type ang DELETE sa text box at pindutin ang OK.",
+                "suredialogNS": "Kanselahin",
+                "selectall": "Piliin lahat",
+                "removexbox": "Alisin din ang lahat ng bahagi ng Xbox",
+                "u38": "Notepad",
+                "u39": "Calculator"
             },
             "status": {
                 "noapps": "Hindi ka pumili ng mga app na aalisin.",
@@ -198,7 +208,10 @@
                 "oldbootloader": "I-enable ang lumang bootloader",
                 "advancedboot": "Advanced na mga opsyon sa bawat boot",
                 "swap": "I-disable ang paging file",
-                "ttl": "I-enable ang bypass ng internet tethering (TTL 65)"
+                "ttl": "I-enable ang bypass ng internet tethering (TTL 65)",
+                "hags": "Paganahin ang Hardware-Accelerated GPU Scheduling (HAGS)",
+                "sitebantitle": "I-block ang Mga Partikular na Website at Domain",
+                "sitebanopen": "Bukas"
             }
         },
         "sr": {
@@ -220,7 +233,20 @@
                 "smartscreen": "I-disable ang Smart Screen",
                 "chkdsk": "I-set ang timeout para sa Chkdsk sa 1 minuto",
                 "reportbutton": "Ulat",
-                "telemetry": "I-disable ang lahat ng telemetry at pagsubaybay sa system"
+                "telemetry": "I-disable ang lahat ng telemetry at pagsubaybay sa system",
+                "shadercache": "Malinis na GPU shader cache (NVIDIA, AMD, Intel, Direct3D)",
+                "longpaths": "Alisin ang 255 character na limitasyon sa haba ng path",
+                "transfer": "Ilipat ang data ng user sa ibang drive",
+                "transferinfo": "Ang Desktop, Mga Dokumento, Mga Larawan, Mga Video at Mga Download ay ililipat sa napiling folder.",
+                "choosefolder": "Pumili ng folder",
+                "movedata": "Ilipat ang data",
+                "totalprogress": "Kabuuang pag-unlad",
+                "categoryprogress": "Kasalukuyang kategorya",
+                "notarget": "Pumili muna ng target na folder.",
+                "pipcache": "I-clear ang pip Cache",
+                "status": "Pag-clear ng Cache... Maaaring magtagal ito.",
+                "recyclebinlabel": "Walang laman ang Recycle Bin",
+                "thumbcachelabel": "Linisin ang Thumbnail Cache"
             },
             "status": {
                 "uacwarn": "Kapag na-enable ang \"I-disable ang User Account Control (UAC)\", ang Drag-and-Drop sa taskbar ay titigil sa paggana sa Windows 11. Ang MakuTweaker ay walang kinalaman sa problemang ito. Sigurado ka bang gusto mong magpatuloy?"
@@ -233,7 +259,9 @@
                 "minb": "Min. performance",
                 "maxb": "Max. performance",
                 "info": "Gamit ang MakuTweaker, maaari mong dagdagan ang battery life ng laptop sa pamamagitan ng paglilimita sa power level ng processor.\nSa mga desktop PC, nakakatulong ito na bawasan ang init, konsumo ng kuryente, at ingay ng fan.\nHabang mas mababa ang porsyento, mas mababa ang performance pero mas matagal ang battery life.\nPagkatapos hugutin ang charger, maaaring kailanganin mong i-set muli ang limitasyon.",
-                "flyout": "Ang limitasyon sa performance ng processor ay naka-set sa "
+                "flyout": "Ang limitasyon sa performance ng processor ay naka-set sa ",
+                "sleeptimeout": "Huwag paganahin ang Sleep at Screen timeout",
+                "ultperf": "I-enable ang \"Ultimate Performance\" Power Plan"
             }
         },
         "per": {
@@ -306,7 +334,50 @@
                 "modeln": "Modelo",
                 "allvram": "Kabuuang video memory",
                 "devicemanu": "Tagagawa ng device",
-                "tooltip": "Pindutin ang F5 o Ctrl+S upang i-save ang nilalaman ng pahina bilang TXT file."
+                "tooltip": "Pindutin ang F5 o Ctrl+S upang i-save ang nilalaman ng pahina bilang TXT file.",
+                "gpubench": "Benchmark ng GPU",
+                "gpubenchrun": "Pagpapatakbo ng GPU benchmark: 3 compute + 3 memory test...",
+                "gpubenchfail": "Nabigo ang benchmark ng GPU",
+                "png": "I-export ang mga detalye bilang PNG",
+                "smart": "S.M.A.R.T.",
+                "smartunavail": "S.M.A.R.T. hindi available ang data para sa drive na ito",
+                "exporttitle": "I-export ang mga detalye ng PC bilang imahe",
+                "exportdesc": "Ang larawan ay iginuhit sa isang blur na kopya ng iyong desktop wallpaper.",
+                "ratio": "Aspect ratio",
+                "ratio169": "16:9 (1920×1080)",
+                "ratio11": "1:1 (1080×1080)",
+                "include": "Ano ang isasama",
+                "copyonly": "Kopyahin lamang ang larawan sa clipboard (huwag mag-save ng file)",
+                "cancel": "Kanselahin",
+                "export": "I-export",
+                "cat_all": "Lahat ng 5 kategorya",
+                "cat_cpu": "Processor lang",
+                "cat_ram": "Memory lang",
+                "cat_mb": "Motherboard lang",
+                "cat_gpu": "Graphics / Video lang",
+                "cat_storage": "Storage lang",
+                "allstorage": "Kabuuang Kapasidad ng Imbakan",
+                "loading": "Kinukuha ang impormasyon tungkol sa mga detalye ng iyong PC... Tatagal ito ng hindi hihigit sa isang minuto.",
+                "freespace": "Libre:",
+                "gputype": "Uri ng Memorya ng Video:",
+                "ratingtitle": "Rating ng Pagtutukoy",
+                "ratingrate": "Pangkalahatang Marka",
+                "systemdisk": "System Drive:",
+                "testdisk": "Pagsubok sa Bilis ng Disk",
+                "testdiskloading": "Pagpapatakbo ng Disk Speed Test... Kung mabagal ang drive, maaaring tumagal ito ng ilang oras.",
+                "testdiskstop": "Itigil ang Pagsusulit",
+                "driverversion": "Bersyon ng Driver:",
+                "driverdate": "Petsa ng Driver:",
+                "disktype": "Uri ng Drive:",
+                "ramstickspeed": "Bilis:",
+                "displtitle": "Subaybayan",
+                "resolution": "Resolusyon:",
+                "refreshrate": "Refresh Rate:",
+                "monitormodel": "Modelo ng Monitor:",
+                "dispnoname": "Built-in na Display",
+                "save": "I-save ang buong ulat ng mga detalye ng PC sa TXT file",
+                "save_done": "Matagumpay na nagawa ang ulat sa mga detalye ng PC!",
+                "clipboard": "Kopyahin ang maikling ulat ng mga detalye ng PC sa clipboard\n\nFormat:\nCPU (Mga Core/Thread)\nRAM (Kakayahan at uri ng DDR)\nPangunahing GPU (halaga ng VRAM)\nModelo ng Device / Motherboard"
             }
         },
         "pmgr": {
@@ -341,7 +412,25 @@
                 "from300mb": "mula 300 MB",
                 "from500mb": "mula 500 MB",
                 "from1000mb": "mula 1 GB",
-                "from2000mb": "mula 2 GB"
+                "from2000mb": "mula 2 GB",
+                "suspend": "Suspindihin ang proseso",
+                "resume": "Ipagpatuloy ang proseso",
+                "columns": "Mga hanay",
+                "columnstitle": "Mga column ng proseso",
+                "col_cpu": "Paggamit ng CPU (%)",
+                "col_mem": "Alaala",
+                "col_disk": "Aktibidad ng disk",
+                "col_net": "Aktibidad sa network",
+                "col_pid": "PID",
+                "col_gpu": "paggamit ng GPU",
+                "col_vram": "Memorya ng video",
+                "monitoring": "Pagsubaybay sa Resource",
+                "backtoprocess": "Pamamahala ng Proseso",
+                "updspeed": "Rate ng pag-refresh ng impormasyon:",
+                "showsysproc": "Ipakita ang sistema at hindi natatapos na mga proseso",
+                "milisec": "ms.",
+                "search": "Proseso ng Paghahanap",
+                "loading": "Naglo-load ng mga proseso…"
             }
         },
         "myan": {
@@ -352,7 +441,9 @@
                 "howitworks": "Paano ito gumagana?",
                 "banyandex": "I-block ang Yandex",
                 "clear": "I-clear",
-                "makutnah": "Huwag mo akong i-block!"
+                "makutnah": "Huwag mo akong i-block!",
+                "siteban": "Sa MakuTweaker, maaari mong harangan ang pag-access sa mga partikular na website at buong domain gamit ang mekanismo ng mga host na binuo sa Windows. Ilista ang mga ito ng isa sa bawat linya, at awtomatikong ilalapat ng programa ang mga paghihigpit. Upang i-unblock ang isang website o domain, alisin ito sa listahan at i-save ang mga pagbabago.",
+                "sitebandone": "Ang listahan ng mga naka-block na website ay matagumpay na na-update."
             }
         },
         "ab": {
@@ -375,7 +466,12 @@
                 "cfg_error": "Nagkaroon ng error habang sine-save ang file.",
                 "cfg_error1": "Nagkaroon ng error habang binabasa ang file.",
                 "credL": "Bersyon:\nIdeya at pagbuo:\nIcon ng programa:\nEspesyal na pasasalamat:",
-                "atop": "Opisyal na website"
+                "atop": "Opisyal na website",
+                "showhiddentabs": "Ipakita ang Mga Nakatagong Tab",
+                "disabletelemetry": "I-disable ang Analytics Collection",
+                "telemetryabt": "Upang gawing kapaki-pakinabang at maginhawa ang programa hangga't maaari, nangongolekta ang MakuTweaker ng kaunting teknikal na data: kung aling mga tab at tweak ang pinakamadalas mong ginagamit, pati na rin ang mga resulta ng iyong mga pagsubok sa CPU kung patakbuhin mo ang mga ito sa MakuTweaker Benchmark. Tinutulungan kami ng mga istatistikang ito na maunawaan kung aling mga feature ang nangangailangan ng pagpapabuti o pag-aayos at kung alin ang hindi gaanong napapansin.\n\nLubos naming pinahahalagahan ang iyong privacy. Hindi kailanman kinokolekta ng MakuTweaker ang iyong personal na data o anumang impormasyong hindi nauugnay sa pagpapatakbo ng programa. Gusto lang naming mas maunawaan ang mga pangangailangan ng aming mga user para mabuo namin ang proyekto sa tamang direksyon.\n\nKung ayaw mong magbahagi ng data, lagyan lang ng check ang kahon. Kung ganoon, hihinto ang MakuTweaker sa pagkolekta ng mga istatistika at hindi magpapadala ng anumang mga kahilingan. Ang iyong privacy ay nananatiling ganap na nasa ilalim ng iyong kontrol.",
+                "specialthanks": "Espesyal na Salamat",
+                "specialthankstext": "MarkAdderly (Mark Adderly) — for the idea, the original MakuTweaker program, and for making its source code open.\n\nBruh_SomeBody - para sa pagbuo ng Resource Monitoring system sa pahina ng \"Task Manager\".\n\nMegicalAmongus - para sa pagpapabuti at pagpapahusay ng tampok na hindi pagpapagana ng Windows Update.\n\nMrNikitori - para sa icon ng application.\nMassgrave - para sa Windows at Office activation script.\nLave_alpha - para sa tulong sa pagpapatupad ng analytics system.\n\nMga aklatan na ginamit:"
             }
         },
         "tooltips": {
@@ -402,7 +498,149 @@
                 "bing": "Sa modernong Windows, kapag nag-type ka sa Start menu search, nagmumungkahi ang system ng mga resulta mula sa Bing. Kung i-disable ito, impormasyon tungkol sa nahanap na file ang ipapakita.",
                 "MakuTweakerProcessMGR": "Ang tab na \"Pamamahala ng Proseso\" ay ang pinakamahusay na alternatibo sa Windows Task Manager.\n\nAng approach ay user-friendly: ang mga system process na hindi dapat tapusin ay nakatago. Tanging ang mga prosesong sinimulan ng user ang ipinapakita.\n\nLahat ng proseso ay awtomatikong naka-sort ayon sa konsumo. Maaari ka ring mag-set ng minimum threshold para sa memory usage - mula 50 MB hanggang 2 GB. Ito ay maginhawa para i-filter ang listahan at ipakita lamang ang mga \"mabibigat\" na proseso.\n\nAng pangunahing feature ng MakuTweaker process manager ay ang checkbox na \"Ipakita lamang ang mga frozen na proseso\". Kung ang isang window ay naka-marka bilang frozen, maaari mong i-filter ang listahan para mahanap at tapusin ito agad.\n\nSa pamamagitan ng pag-right click sa isang proseso, maaari mong buksan ang \"Lokasyon ng file\". At kapag pinindot ang \"Tapusin ang proseso\", ang buong process tree ay matatapos.\n\nAng paraan ng pagbilang ng RAM sa MakuTweaker ay mas realistic kaysa sa Task Manager dahil isinasaalang-alang nito ang mga reserbadong memory na madalas itago ng Task Manager.",
                 "MakuTweakerProcessMGR1": "I-click ang button para palawakin ang help window.",
-                "ttl": "Ang mga mobile operator ay madalas na nag-a-apply ng limitasyon o dagdag na bayad para sa internet tethering. Sinusubaybayan nila ito sa pamamagitan ng TTL parameter, na default na 128 sa Windows at 64 sa mga phone.\nAng pag-fix ng TTL sa 65 ay magreresulta sa pagbaba nito sa 64 pagdaan sa phone, kaya iisipin ng operator na ang internet ay ginagamit sa isang smartphone.\n\nAng MakuTweaker ay hindi nagbibigay ng garantiya na gagana ito, ngunit ang parameter na ito ay popular sa Russia."
+                "ttl": "Ang mga mobile operator ay madalas na nag-a-apply ng limitasyon o dagdag na bayad para sa internet tethering. Sinusubaybayan nila ito sa pamamagitan ng TTL parameter, na default na 128 sa Windows at 64 sa mga phone.\nAng pag-fix ng TTL sa 65 ay magreresulta sa pagbaba nito sa 64 pagdaan sa phone, kaya iisipin ng operator na ang internet ay ginagamit sa isang smartphone.\n\nAng MakuTweaker ay hindi nagbibigay ng garantiya na gagana ito, ngunit ang parameter na ito ay popular sa Russia.",
+                "hags": "Hinahayaan ng hardware-accelerated GPU scheduling ang GPU na pamahalaan ang sarili nitong memorya at pag-iskedyul. Nangangailangan ng reboot at suportadong GPU at driver.",
+                "ultperf": "Pinapagana ang nakatagong \"Ultimate Performance\" na power plan. Hindi nito pinapagana ang karamihan sa mga feature ng CPU power-saving, na ginagawang mas tumutugon at mas mabilis ang system. Gayunpaman, pinapataas din nito ang pagkonsumo ng kuryente at pagbuo ng init. Pinakamahusay na angkop para sa mga desktop PC. Sa mga laptop, maaari itong makabuluhang bawasan ang buhay ng baterya."
+            }
+        },
+        "apps": {
+            "main": {
+                "label": "Pamamahala ng Application",
+                "search": "Maghanap ng mga application at publisher",
+                "uninstall": "I-uninstall",
+                "openloc": "Buksan ang lokasyon ng file",
+                "hidepublisher": "Itago ang lahat ng app ng publisher na ito",
+                "clearhidden": "Ipakita sa lahat ng mga publisher",
+                "showsystem": "Ipakita ang mga bahagi ng system at mga entry sa serbisyo ng Microsoft",
+                "dblclick": "I-uninstall sa pag-double click",
+                "export": "I-export sa TXT",
+                "refresh": "I-refresh",
+                "loading": "Nilo-load ang mga naka-install na application...",
+                "shown": "{0} (na) application ang ipinakita, {1} ang naka-install sa kabuuan",
+                "exported": "Na-export ang {0} mga application sa {1}",
+                "notfound": "Hindi nahanap o hindi masimulan ang uninstaller.",
+                "errorcode": "Natapos ang uninstaller na may error (code {0}).",
+                "cleanupq": "Maaaring naalis na ang application. Alisin ang entry na ito mula sa listahan ng MakuTweaker at sa Windows registry?",
+                "removed": "Inalis ang natitirang entry: {0}",
+                "removefail": "Hindi maalis ang registry entry. Patakbuhin ang MakuTweaker bilang administrator.",
+                "uninstalled": "Na-uninstall: {0}",
+                "locationna": "Ang lokasyon ng file ay hindi magagamit para sa application na ito.",
+                "hiddenpub_none": "Mga nakatagong publisher: wala",
+                "hiddenpub": "Mga nakatagong publisher ({0}): {1}",
+                "sort_az": "Pangalan (A–Z)",
+                "sort_za": "Pangalan (Z–A)",
+                "sort_new": "Pinakabagong na-install muna",
+                "sort_old": "Unang na-install ang pinakalumang",
+                "col_name": "Aplikasyon",
+                "col_publisher": "Publisher",
+                "col_date": "Petsa ng pag-install",
+                "col_version": "Bersyon"
+            }
+        },
+        "startup": {
+            "main": {
+                "label": "Auto-start",
+                "search": "Maghanap ng mga startup item",
+                "sortname": "Pagbukud-bukurin ayon sa pangalan",
+                "sortstatus": "Pagbukud-bukurin ayon sa katayuan",
+                "add": "Magdagdag ng application",
+                "refresh": "I-refresh",
+                "delete": "Tanggalin mula sa pagsisimula",
+                "openloc": "Buksan ang lokasyon ng file",
+                "enabled": "Pinagana",
+                "disabled": "Hindi pinagana",
+                "loading": "Nangongolekta ng mga startup item…",
+                "status": "{0} mga startup na item",
+                "added": "Idinagdag sa startup: {0}",
+                "addshortcut": "Nagdagdag ng shortcut sa startup: {0}",
+                "locationna": "Hindi available ang lokasyon ng file para sa item na ito.",
+                "srcd_store": "Tindahan ng Microsoft",
+                "srcd_folder": "Folder ng gumagamit",
+                "srcd_allfolder": "Lahat ng folder ng mga gumagamit",
+                "srcd_useronce": "User (isang beses)",
+                "srcd_allonce": "Lahat ng user (isang beses)",
+                "srcd_all": "Lahat ng mga gumagamit",
+                "srcd_all32": "Lahat ng user (32-bit)"
+            }
+        },
+        "wininfo": {
+            "main": {
+                "copyhint": "Mag-click ng card upang kopyahin ang halaga nito. Pindutin nang matagal ang Ctrl at i-click ang ilang card, pagkatapos ay pindutin ang Ctrl+C upang kopyahin ang mga ito nang magkasama.",
+                "label": "Impormasyon sa Windows",
+                "status_on": "Pinagana",
+                "status_off": "Hindi pinagana",
+                "name": "Operating System",
+                "version": "Bersyon",
+                "edition": "Edisyon",
+                "build": "Bumuo",
+                "install_date": "Petsa ng Pag-install",
+                "activation": "Katayuan ng Pag-activate",
+                "locale_header": "Mga Setting ng Rehiyon",
+                "isolation_header": "Virtualization at Paghihiwalay",
+                "protection_header": "Mga Bahagi ng Proteksyon",
+                "language": "Wika ng Sistema",
+                "region": "Rehiyon",
+                "timezone": "Time Zone",
+                "activated": "Na-activate",
+                "not_activated": "Hindi Na-activate",
+                "unknown": "Hindi kilala",
+                "not_supported": "Hindi Sinusuportahan",
+                "present": "Present",
+                "working": "Nagtatrabaho",
+                "status_off_or_not_found": "Hindi Natagpuan / Hindi Pinagana",
+                "on_enforced": "Pinagana (Ipinatupad)",
+                "on_audit": "Audit Mode (Audit)",
+                "on_not_working": "Pinagana (ngunit hindi gumagana)",
+                "on_realtime": "Pinagana (Real-Time)",
+                "coreisol": "Core Isolation",
+                "uac": "User Account Control (UAC)",
+                "uac_off_no_prompt": "(Walang Elevation) Naka-disable",
+                "uac_medium": "Katamtaman (Antas {0})"
+            }
+        },
+        "monitoring": {
+            "main": {
+                "CPU": "CPU",
+                "GPU": "GPU",
+                "RAM": "RAM",
+                "Network": "Network",
+                "Disk": "Mga drive",
+                "fetching": "Tinutukoy...",
+                "allnetwork": "Lahat ng Network Adapter",
+                "alldrives": "Lahat ng Drive",
+                "other": "Iba pa",
+                "unknown": "Hindi kilala",
+                "sdc": "SD Card",
+                "show": "Ipakita",
+                "hide": "Magtago",
+                "cpuusage": "Paggamit ng CPU",
+                "cpufreq": "Dalas",
+                "proccount": "Mga proseso",
+                "uptime": "Uptime",
+                "gpuusage": "Paggamit ng GPU",
+                "gpumem": "Paggamit ng GPU Memory",
+                "gpucod": "Paggamit ng Encoder",
+                "ram": "Paggamit ng Memory",
+                "rampafi": "File ng Pahina",
+                "netload": "I-download",
+                "netusage": "Mag-upload",
+                "ipv4": "IPv4 Address",
+                "ipad": "Panlabas na IP",
+                "mac": "MAC Address",
+                "diskusage": "Aktibidad sa Disk",
+                "readspeed": "Bilis ng Pagbasa",
+                "writespeed": "Isulat ang Bilis",
+                "capacity": "Kapasidad",
+                "freespace": "Libreng Space",
+                "typedisk": "Uri ng Disk",
+                "totalwrites": "Kabuuang Sumulat",
+                "totalreads": "Kabuuang nabasa",
+                "state": "Katayuan",
+                "cpu_all": "Pangkalahatang Graph",
+                "cpu_cores": "Core Graph",
+                "cpu_threads": "Thread Graph",
+                "temp": "Temperatura",
+                "tdp": "TDP"
             }
         }
     }

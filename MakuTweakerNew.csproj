@@ -4,12 +4,13 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
     <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
-    <AssemblyName>MakuTweaker</AssemblyName>
+    <AssemblyName>MakuTweakerF</AssemblyName>
     <Authors>MarkAdderly</Authors>
-    <Version>5.8.7</Version>
+    <Version>5.9.0</Version>
     <PackageIcon>MakuTweakerNEWnoround.png</PackageIcon>
     <PackageProjectUrl>https://adderly.top</PackageProjectUrl>
     <ApplicationManifest>app.manifest</ApplicationManifest>
@@ -17,9 +18,9 @@
 	  <ApplicationIcon>assets/icons/MakuTweaker.ico</ApplicationIcon>
 	  <PlatformTarget>x64</PlatformTarget>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
-    <FileVersion>5.8.7</FileVersion>
-    <AssemblyVersion>5.8.7</AssemblyVersion>
-    <Title>MakuTweaker</Title>
+    <FileVersion>5.9.0</FileVersion>
+    <AssemblyVersion>5.9.0</AssemblyVersion>
+    <Title>MakuTweakerF</Title>
     <Copyright>MarkAdderly</Copyright>
     <PackageTags>makutweaker</PackageTags>
     <RepositoryUrl>https://github.com/MarkAdderly/MakuTweaker</RepositoryUrl>
@@ -57,6 +58,8 @@
     <PackageReference Include="NvAPIWrapper.Net" Version="0.8.1.101" />
     <PackageReference Include="System.Diagnostics.PerformanceCounter" Version="10.0.8" />
     <PackageReference Include="System.Management" Version="9.0.9" />
+    <PackageReference Include="Vortice.D3DCompiler" Version="3.6.2" />
+    <PackageReference Include="Vortice.Direct3D11" Version="3.6.2" />
     <PackageReference Include="Vortice.DirectX" Version="3.6.2" />
     <PackageReference Include="Vortice.DXGI" Version="3.6.2" />
     <PackageReference Include="Vortice.Win32.Graphics.Dxgi" Version="2.3.0" />

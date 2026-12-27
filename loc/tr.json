@@ -50,7 +50,11 @@
                 "e8b": "Düzelt",
                 "driveslabel": "Bu Bilgisayar'daki sürücü harflerini gizle",
                 "choose": "Seç",
-                "showall": "Tüm harfleri göster"
+                "showall": "Tüm harfleri göster",
+                "quickfreq": "Hızlı Erişimde Sık Kullanılan Klasörleri Gizle",
+                "checkboxes": "Öğeleri Seçmek için Onay Kutularını Kullanın",
+                "recdocs": "Son Belge Geçmişini Devre Dışı Bırak",
+                "confirmdel": "Dosyaları Silerken Bir Onay İletişim Kutusu Göster"
             },
             "status": {
                 "hdInfo1": "Gizlemek istediğiniz sürücü harflerini seçin.",
@@ -88,7 +92,9 @@
                 "wu6b": "Engelle",
                 "wu6u": "Kilidi aç",
                 "status": "Windows Update önbelleği temizleniyor... Bu biraz zaman alabilir.",
-                "statusdis": "Windows Update durumu değiştiriliyor... Bu biraz zaman alabilir."
+                "statusdis": "Windows Update durumu değiştiriliyor... Bu biraz zaman alabilir.",
+                "wu7": "İsteğe bağlı tanılama verilerinin gönderilmesini devre dışı bırakın",
+                "wu8": "Windows Update'te OEM bileşeni indirmeyi engelle"
             }
         },
         "uwp": {
@@ -121,8 +127,12 @@
                 "suredialogT1": "Kaldırmak için seçtiniz:",
                 "suredialogT2": "MakuTweaker ile.",
                 "suredialogT3": "Bu uygulamanın sisteme geri yüklenemeyeceğini ve bu bileşenlerle ilgili işlevlerin kararsız olabileceğini anlamalısınız.",
-                "suredialogT4": "Devam etmek için metin kutusuna ILOVEMAKUTWEAKER yazın ve Tamam'a tıklayın.",
-                "suredialogNS": "İptal"
+                "suredialogT4": "Devam etmek için metin kutusuna DELETE yazın ve Tamam'a basın.",
+                "suredialogNS": "İptal",
+                "selectall": "Tümünü seç",
+                "removexbox": "Ayrıca tüm Xbox bileşenlerini de kaldırın",
+                "u38": "Not Defteri",
+                "u39": "Hesap Makinesi"
             },
             "status": {
                 "noapps": "Kaldırılacak uygulama seçmediniz.",
@@ -198,7 +208,10 @@
                 "oldbootloader": "Eski sistem önyükleyicisini etkinleştir",
                 "advancedboot": "Her sistem açılışında gelişmiş seçenekler",
                 "swap": "Disk belleği dosyasını (swap) devre dışı bırak",
-                "ttl": "İnternet paylaşım kısıtlamalarını aşmayı etkinleştir (TTL 65)"
+                "ttl": "İnternet paylaşım kısıtlamalarını aşmayı etkinleştir (TTL 65)",
+                "hags": "Donanım Hızlandırmalı GPU Planlamayı (HAGS) Etkinleştir",
+                "sitebantitle": "Belirli Web Sitelerini ve Alan Adlarını Engelleyin",
+                "sitebanopen": "Açık"
             }
         },
         "sr": {
@@ -220,7 +233,20 @@
                 "smartscreen": "SmartScreen'i devre dışı bırak",
                 "chkdsk": "Chkdsk zaman aşımını 1 dakikaya ayarla",
                 "reportbutton": "Rapor",
-                "telemetry": "Sistemdeki tüm telemetri ve takibi devre dışı bırak"
+                "telemetry": "Sistemdeki tüm telemetri ve takibi devre dışı bırak",
+                "shadercache": "GPU gölgelendirici önbelleğini temizleyin (NVIDIA, AMD, Intel, Direct3D)",
+                "longpaths": "255 karakterlik yol uzunluğu sınırını kaldırın",
+                "transfer": "Kullanıcı verilerini başka bir sürücüye taşıyın",
+                "transferinfo": "Masaüstü, Belgeler, Resimler, Videolar ve İndirilenler seçilen klasöre taşınacaktır.",
+                "choosefolder": "Klasör seç",
+                "movedata": "Verileri taşı",
+                "totalprogress": "Toplam ilerleme",
+                "categoryprogress": "Mevcut kategori",
+                "notarget": "Önce bir hedef klasör seçin.",
+                "pipcache": "Pip Önbelleğini temizle",
+                "status": "Önbellek Temizleniyor... Bu işlem biraz zaman alabilir.",
+                "recyclebinlabel": "Geri Dönüşüm Kutusunu Boşalt",
+                "thumbcachelabel": "Küçük Resim Önbelleğini Temizle"
             },
             "status": {
                 "uacwarn": "\"Kullanıcı Hesabı Denetimini (UAC) devre dışı bırak\" seçeneğini etkinleştirdiğinizde, Windows 11'de görev çubuğuna sürükle-bırak özelliği çalışmayı durdurur. MakuTweaker'ın bu sorunla bir ilgisi yoktur. Devam etmek istiyor musunuz?"
@@ -233,7 +259,9 @@
                 "minb": "Min. performans",
                 "maxb": "Maks. performans",
                 "info": "MakuTweaker ile işlemci güç seviyesini yazılımsal olarak sınırlayarak dizüstü bilgisayarınızın pil ömrünü uzatabilirsiniz.\nMasaüstü bilgisayarlarda bu, ısınmayı, güç tüketimini ve fan gürültüsünü azaltarak sistemin daha sessiz ve kararlı çalışmasını sağlar.\nYüzdeyi ne kadar düşük ayarlarsanız, performans o kadar düşer ancak pil ömrü o kadar uzar.\nDizüstü bilgisayarın şarjdan çıkarılmasından sonra limitin yeniden ayarlanması gerekebilir.",
-                "flyout": "İşlemci performans limiti şuna ayarlandı: "
+                "flyout": "İşlemci performans limiti şuna ayarlandı: ",
+                "sleeptimeout": "Uyku ve Ekran zaman aşımını devre dışı bırak",
+                "ultperf": "\"Üstün Performans\" Güç Planını Etkinleştirin"
             }
         },
         "per": {
@@ -306,7 +334,50 @@
                 "modeln": "Model",
                 "allvram": "Toplam video belleği",
                 "devicemanu": "Cihaz üreticisi",
-                "tooltip": "Sayfa içeriğini TXT dosyası olarak kaydetmek için F5 veya Ctrl+S tuşlarına basın."
+                "tooltip": "Sayfa içeriğini TXT dosyası olarak kaydetmek için F5 veya Ctrl+S tuşlarına basın.",
+                "gpubench": "GPU Karşılaştırması",
+                "gpubenchrun": "GPU karşılaştırması çalıştırılıyor: 3 işlem + 3 bellek testi…",
+                "gpubenchfail": "GPU karşılaştırması başarısız oldu",
+                "png": "Özellikleri PNG olarak dışa aktar",
+                "smart": "S.M.A.R.T.",
+                "smartunavail": "S.M.A.R.T. bu sürücü için veri mevcut değil",
+                "exporttitle": "Bilgisayar özelliklerini görüntü olarak dışa aktar",
+                "exportdesc": "Resim, masaüstü duvar kağıdınızın bulanık bir kopyasının üzerine çizilir.",
+                "ratio": "En boy oranı",
+                "ratio169": "16:9 (1920×1080)",
+                "ratio11": "1:1 (1080×1080)",
+                "include": "Neler dahil edilmeli?",
+                "copyonly": "Yalnızca resmi panoya kopyalayın (dosyayı kaydetmeyin)",
+                "cancel": "İptal",
+                "export": "İhracat",
+                "cat_all": "5 kategorinin tümü",
+                "cat_cpu": "Yalnızca işlemci",
+                "cat_ram": "Yalnızca bellek",
+                "cat_mb": "Yalnızca anakart",
+                "cat_gpu": "Yalnızca Grafik / Video",
+                "cat_storage": "Yalnızca depolama",
+                "allstorage": "Toplam Depolama Kapasitesi",
+                "loading": "PC'nizin özellikleri hakkında bilgi alınıyor… Bu işlem bir dakikadan fazla sürmez.",
+                "freespace": "Ücretsiz:",
+                "gputype": "Video Bellek Türü:",
+                "ratingtitle": "Şartname Derecelendirmesi",
+                "ratingrate": "Genel Puan",
+                "systemdisk": "Sistem Sürücüsü:",
+                "testdisk": "Disk Hız Testi",
+                "testdiskloading": "Disk Hız Testi Çalıştırılıyor... Sürücü yavaşsa bu işlem biraz zaman alabilir.",
+                "testdiskstop": "Testi Durdur",
+                "driverversion": "Sürücü Sürümü:",
+                "driverdate": "Sürücü Tarihi:",
+                "disktype": "Sürücü Tipi:",
+                "ramstickspeed": "Hız:",
+                "displtitle": "Monitör",
+                "resolution": "Çözünürlük:",
+                "refreshrate": "Yenileme Hızı:",
+                "monitormodel": "Monitör Modeli:",
+                "dispnoname": "Dahili Ekran",
+                "save": "Tam bilgisayar özellikleri raporunu TXT dosyasına kaydedin",
+                "save_done": "PC özellikleri raporu başarıyla oluşturuldu!",
+                "clipboard": "Kısa PC özellikleri raporunu panoya kopyalayın\n\nBiçim:\nCPU (Çekirdekler/İş Parçacıkları)\nRAM (Kapasite ve DDR tipi)\nAna GPU (VRAM miktarı)\nCihaz Modeli / Anakart"
             }
         },
         "pmgr": {
@@ -341,7 +412,25 @@
                 "from300mb": "> 300 MB",
                 "from500mb": "> 500 MB",
                 "from1000mb": "> 1 GB",
-                "from2000mb": "> 2 GB"
+                "from2000mb": "> 2 GB",
+                "suspend": "Süreci askıya al",
+                "resume": "Süreci devam ettir",
+                "columns": "Sütunlar",
+                "columnstitle": "İşlem sütunları",
+                "col_cpu": "CPU kullanımı (%)",
+                "col_mem": "Bellek",
+                "col_disk": "Disk etkinliği",
+                "col_net": "Ağ etkinliği",
+                "col_pid": "PID",
+                "col_gpu": "GPU kullanımı",
+                "col_vram": "Video belleği",
+                "monitoring": "Kaynak İzleme",
+                "backtoprocess": "Süreç Yönetimi",
+                "updspeed": "Bilgi yenileme hızı:",
+                "showsysproc": "Sistemi ve sonlandırılamayan süreçleri göster",
+                "milisec": "Bayan.",
+                "search": "Süreç Arama",
+                "loading": "İşlemler yükleniyor…"
             }
         },
         "myan": {
@@ -352,7 +441,9 @@
                 "howitworks": "Nasıl çalışır?",
                 "banyandex": "Yandex'i engelle",
                 "clear": "Temizle",
-                "makutnah": "Beni engelleme!"
+                "makutnah": "Beni engelleme!",
+                "siteban": "MakuTweaker ile Windows'ta yerleşik hosts mekanizmasını kullanarak belirli web sitelerine ve tüm etki alanlarına erişimi engelleyebilirsiniz. Bunları her satıra bir tane listeleyin; program kısıtlamaları otomatik olarak uygulayacaktır. Bir web sitesinin veya alan adının engellemesini kaldırmak için onu listeden kaldırın ve değişiklikleri kaydedin.",
+                "sitebandone": "Engellenen web sitelerinin listesi başarıyla güncellendi."
             }
         },
         "ab": {
@@ -375,7 +466,12 @@
                 "cfg_error": "Dosya kaydedilirken hata oluştu.",
                 "cfg_error1": "Dosya okunurken hata oluştu.",
                 "credL": "Sürüm:\nFikir ve geliştirme:\nProgram simgesi:\nÖzel teşekkürler:",
-                "atop": "Resmi web sitesi"
+                "atop": "Resmi web sitesi",
+                "showhiddentabs": "Gizli Sekmeleri Göster",
+                "disabletelemetry": "Analytics Koleksiyonunu Devre Dışı Bırak",
+                "telemetryabt": "Programı olabildiğince kullanışlı ve kullanışlı hale getirmek için MakuTweaker az miktarda teknik veri toplar: en sık kullandığınız sekmeler ve ince ayarlar ve ayrıca bunları MakuTweaker Benchmark'ta çalıştırırsanız CPU testlerinizin sonuçları. Bu istatistikler, hangi özelliklerin iyileştirilmesi veya düzeltilmesi gerektiğini ve hangilerinin daha az ilgi gördüğünü anlamamıza yardımcı olur.\n\nGizliliğinize çok değer veriyoruz. MakuTweaker hiçbir zaman kişisel verilerinizi veya programın işleyişiyle ilgisi olmayan herhangi bir bilgiyi toplamaz. Projeyi doğru yönde geliştirebilmek için kullanıcılarımızın ihtiyaçlarını daha iyi anlamak istiyoruz.\n\nVerileri paylaşmak istemiyorsanız kutuyu işaretlemeniz yeterlidir. Bu durumda MakuTweaker istatistik toplamayı bırakacak ve herhangi bir istek göndermeyecektir. Gizliliğiniz tamamen sizin kontrolünüz altında kalır.",
+                "specialthanks": "Özel Teşekkür",
+                "specialthankstext": "MarkAdderly (Mark Adderly) — for the idea, the original MakuTweaker program, and for making its source code open.\n\nBruh_SomeBody - \"Görev Yöneticisi\" sayfasında Kaynak İzleme sistemini geliştirmek için.\n\nMegicalAmongus - Windows Update'i devre dışı bırakma özelliğini geliştirmek ve geliştirmek için.\n\nMrNikitori - uygulama simgesi için.\nMassgrave - Windows ve Office etkinleştirme komut dosyaları için.\nLave_alpha - analiz sisteminin uygulanmasında yardım için.\n\nKullanılan kütüphaneler:"
             }
         },
         "tooltips": {
@@ -402,7 +498,149 @@
                 "bing": "Modern Windows 10 ve 11 sürümlerinde, Başlat menüsünde arama yaparken sistem Bing sonuçlarını önerir. Bu özelliği devre dışı bırakırsanız, sağ tarafta bulunan dosya bilgileri görüntülenecektir.",
                 "MakuTweakerProcessMGR": "\"İşlem Yönetimi\" sekmesi, Windows Görev Yöneticisi'nin en iyi alternatifidir.\n\nYaklaşım son derece kullanıcı dostudur: sonlandırılamayan sistem işlemleri gizlenmiştir. Sadece kullanıcının başlattığı işlemler görüntülenir.\n\nTüm işlemler otomatik olarak en yüksek tüketime göre sıralanır. Ayrıca, işlemleri görüntülemek için minimum bellek tüketim eşiği (50 MB'tan 2 GB'a kadar) belirleyebilirsiniz. Bu, düzenleme programları, sanal makineler veya oyunlar gibi en \"ağır\" işlemleri filtrelemek için kullanışlıdır.\n\nMakuTweaker'daki işlem yönetiminin ana özelliği, alttaki \"Sadece yanıt vermeyen işlemleri göster\" onay kutusudur. Windows'ta bir pencere yanıt vermiyorsa, sadece bu pencereleri görüntüleyerek donan işlemi hızlıca bulup sonlandırabilirsiniz.\n\nAyrıca, bir işleme sağ tıklayarak bağlam menüsünü açabilirsiniz. Görev Yöneticisi'nden farklı olarak, işlemin \"Dosya konumu\"nu doğrudan açabilirsiniz. \"Görevi sonlandır\"a tıkladığınızda, tüm işlem ağacı anında sonlandırılır.\n\nMakuTweaker'daki RAM tüketim hesaplama sistemi Görev Yöneticisi'nden farklıdır; MakuTweaker'daki değerler daha gerçekçidir.\nProgram, sistemin kullandığı kaynakları ve Görev Yöneticisi'nin gizlediği uygulamalar tarafından ayrılan gereksiz belleği hesaba katar. Bu sayede, video düzenleme programlarının önizleme için ayırdığı belleği görebilirsiniz. Bu, tüm programlar için geçerlidir.",
                 "MakuTweakerProcessMGR1": "Yardım penceresini genişletmek için düğmeye tıklayın.",
-                "ttl": "Rusya'daki mobil operatörler (MTS, Beeline, MegaFon, Tele2, Yota), akıllı telefondan bilgisayara sınırsız internet paylaşımını genellikle engeller veya ek ücret talep eder. Bunu, Windows'ta varsayılan olarak 128, telefonlarda ise 64 olan TTL parametresini izleyerek yaparlar.\nTTL'yi 65 değerine sabitlemek, telefon üzerinden geçerken değerin 1 azalmasına ve operatörün standart 64 değerine sahip bir \"akıllı telefon\" paketi görmesine neden olur. Operatör, ağın bilgisayara değil başka bir akıllı telefona paylaşıldığını düşünecektir.\n\nMakuTweaker bunun çalışacağını garanti etmez.\nRusya'da bu kayıt defteri parametresi popülerlik kazanmaktadır.\nMakuTweaker kullanıcıları tarafından eklenmesi istenmiştir."
+                "ttl": "Rusya'daki mobil operatörler (MTS, Beeline, MegaFon, Tele2, Yota), akıllı telefondan bilgisayara sınırsız internet paylaşımını genellikle engeller veya ek ücret talep eder. Bunu, Windows'ta varsayılan olarak 128, telefonlarda ise 64 olan TTL parametresini izleyerek yaparlar.\nTTL'yi 65 değerine sabitlemek, telefon üzerinden geçerken değerin 1 azalmasına ve operatörün standart 64 değerine sahip bir \"akıllı telefon\" paketi görmesine neden olur. Operatör, ağın bilgisayara değil başka bir akıllı telefona paylaşıldığını düşünecektir.\n\nMakuTweaker bunun çalışacağını garanti etmez.\nRusya'da bu kayıt defteri parametresi popülerlik kazanmaktadır.\nMakuTweaker kullanıcıları tarafından eklenmesi istenmiştir.",
+                "hags": "Donanımla hızlandırılmış GPU planlama, GPU'nun kendi belleğini ve zamanlamasını yönetmesini sağlar. Yeniden başlatma ve desteklenen bir GPU ve sürücü gerektirir.",
+                "ultperf": "Gizli \"Üstün Performans\" güç planını etkinleştirir. Çoğu CPU güç tasarrufu özelliğini devre dışı bırakarak sistemin daha duyarlı ve daha hızlı olmasını sağlar. Ancak bu aynı zamanda güç tüketimini ve ısı üretimini de artırır. Masaüstü bilgisayarlar için en uygunudur. Dizüstü bilgisayarlarda pil ömrünü önemli ölçüde azaltabilir."
+            }
+        },
+        "apps": {
+            "main": {
+                "label": "Uygulama Yönetimi",
+                "search": "Uygulamaları ve yayıncıları arayın",
+                "uninstall": "Kaldır",
+                "openloc": "Dosya konumunu aç",
+                "hidepublisher": "Bu yayıncının tüm uygulamalarını gizle",
+                "clearhidden": "Tüm yayıncıları göster",
+                "showsystem": "Sistem bileşenlerini ve Microsoft hizmet girişlerini göster",
+                "dblclick": "Çift tıklamayla kaldırma",
+                "export": "TXT'ye aktar",
+                "refresh": "Yenile",
+                "loading": "Yüklü uygulamalar yükleniyor…",
+                "shown": "{0} uygulama gösteriliyor, toplamda {1} yüklü",
+                "exported": "{0} uygulama {1} hedefine aktarıldı",
+                "notfound": "Kaldırıcı bulunamadı veya başlatılamadı.",
+                "errorcode": "Kaldırma aracı bir hatayla tamamlandı (kod {0}).",
+                "cleanupq": "Uygulama zaten kaldırılmış olabilir. Bu girdi MakuTweaker listesinden ve Windows kayıt defterinden kaldırılsın mı?",
+                "removed": "Kalan giriş kaldırıldı: {0}",
+                "removefail": "Kayıt defteri girdisi kaldırılamadı. MakuTweaker'ı yönetici olarak çalıştırın.",
+                "uninstalled": "Kaldırıldı: {0}",
+                "locationna": "Bu uygulama için dosya konumu mevcut değil.",
+                "hiddenpub_none": "Gizli yayıncılar: yok",
+                "hiddenpub": "Gizli yayıncılar ({0}): {1}",
+                "sort_az": "Ad (A–Z)",
+                "sort_za": "Ad (Z–A)",
+                "sort_new": "En yenisi ilk önce yüklendi",
+                "sort_old": "Önce en eskisi yüklendi",
+                "col_name": "Başvuru",
+                "col_publisher": "Yayıncı",
+                "col_date": "Kurulum tarihi",
+                "col_version": "Sürüm"
+            }
+        },
+        "startup": {
+            "main": {
+                "label": "Otomatik başlatma",
+                "search": "Başlangıç öğelerini ara",
+                "sortname": "Ada göre sırala",
+                "sortstatus": "Duruma göre sırala",
+                "add": "Uygulama ekle",
+                "refresh": "Yenile",
+                "delete": "Başlangıçtan sil",
+                "openloc": "Dosya konumunu aç",
+                "enabled": "Etkin",
+                "disabled": "Devre dışı",
+                "loading": "Başlangıç öğeleri toplanıyor…",
+                "status": "{0} başlangıç öğesi",
+                "added": "Başlangıçta eklendi: {0}",
+                "addshortcut": "Başlatmaya kısayol eklendi: {0}",
+                "locationna": "Bu öğe için dosya konumu mevcut değil.",
+                "srcd_store": "Microsoft Mağazası",
+                "srcd_folder": "Kullanıcı klasörü",
+                "srcd_allfolder": "Tüm kullanıcılar klasörü",
+                "srcd_useronce": "Kullanıcı (bir kez)",
+                "srcd_allonce": "Tüm kullanıcılar (bir kez)",
+                "srcd_all": "Tüm kullanıcılar",
+                "srcd_all32": "Tüm kullanıcılar (32 bit)"
+            }
+        },
+        "wininfo": {
+            "main": {
+                "copyhint": "Değerini kopyalamak için bir kartı tıklayın. Ctrl tuşunu basılı tutun ve birkaç karta tıklayın, ardından bunları birlikte kopyalamak için Ctrl+C tuşlarına basın.",
+                "label": "Windows Bilgileri",
+                "status_on": "Etkin",
+                "status_off": "Devre dışı",
+                "name": "İşletim Sistemi",
+                "version": "Sürüm",
+                "edition": "Sürüm",
+                "build": "Yapı",
+                "install_date": "Kurulum Tarihi",
+                "activation": "Etkinleştirme Durumu",
+                "locale_header": "Bölgesel Ayarlar",
+                "isolation_header": "Sanallaştırma ve İzolasyon",
+                "protection_header": "Koruma Bileşenleri",
+                "language": "Sistem Dili",
+                "region": "Bölge",
+                "timezone": "Saat Dilimi",
+                "activated": "Etkinleştirildi",
+                "not_activated": "Etkinleştirilmedi",
+                "unknown": "Bilinmiyor",
+                "not_supported": "Desteklenmiyor",
+                "present": "Mevcut",
+                "working": "Çalışma",
+                "status_off_or_not_found": "Bulunamadı / Devre Dışı Bırakıldı",
+                "on_enforced": "Etkin (Zorunlu)",
+                "on_audit": "Denetim Modu (Denetim)",
+                "on_not_working": "Etkin (ancak çalışmıyor)",
+                "on_realtime": "Etkin (Gerçek Zamanlı)",
+                "coreisol": "Çekirdek İzolasyonu",
+                "uac": "Kullanıcı Hesabı Denetimi (UAC)",
+                "uac_off_no_prompt": "(Yükseklik Yok) Devre Dışı",
+                "uac_medium": "Orta (Seviye {0})"
+            }
+        },
+        "monitoring": {
+            "main": {
+                "CPU": "CPU",
+                "GPU": "GPU",
+                "RAM": "RAM",
+                "Network": "Ağ",
+                "Disk": "Sürücüler",
+                "fetching": "Algılanıyor...",
+                "allnetwork": "Tüm Ağ Adaptörleri",
+                "alldrives": "Tüm Sürücüler",
+                "other": "Diğer",
+                "unknown": "Bilinmiyor",
+                "sdc": "SD Kart",
+                "show": "Göster",
+                "hide": "Gizle",
+                "cpuusage": "CPU Kullanımı",
+                "cpufreq": "Frekans",
+                "proccount": "Süreçler",
+                "uptime": "Çalışma süresi",
+                "gpuusage": "GPU Kullanımı",
+                "gpumem": "GPU Bellek Kullanımı",
+                "gpucod": "Kodlayıcı Kullanımı",
+                "ram": "Bellek Kullanımı",
+                "rampafi": "Sayfa Dosyası",
+                "netload": "İndir",
+                "netusage": "Yükle",
+                "ipv4": "IPv4 Adresi",
+                "ipad": "Harici IP",
+                "mac": "MAC Adresi",
+                "diskusage": "Disk Etkinliği",
+                "readspeed": "Okuma Hızı",
+                "writespeed": "Yazma Hızı",
+                "capacity": "Kapasite",
+                "freespace": "Boş Alan",
+                "typedisk": "Disk Türü",
+                "totalwrites": "Toplam Yazma Sayısı",
+                "totalreads": "Toplam Okuma",
+                "state": "Durum",
+                "cpu_all": "Genel Grafik",
+                "cpu_cores": "Çekirdek Grafik",
+                "cpu_threads": "Konu Grafiği",
+                "temp": "Sıcaklık",
+                "tdp": "TDP"
             }
         }
     }

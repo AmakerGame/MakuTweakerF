@@ -50,7 +50,11 @@
                 "e8b": "Perbaiki",
                 "driveslabel": "Sembunyikan huruf drive di bagian 'PC Ini'",
                 "choose": "Pilih",
-                "showall": "Tampilkan semua huruf"
+                "showall": "Tampilkan semua huruf",
+                "quickfreq": "Sembunyikan Folder yang Sering Digunakan di Akses Cepat",
+                "checkboxes": "Gunakan Kotak Centang untuk Memilih Item",
+                "recdocs": "Nonaktifkan Riwayat Dokumen Terbaru",
+                "confirmdel": "Tampilkan Dialog Konfirmasi Saat Menghapus File"
             },
             "status": {
                 "hdInfo1": "Pilih huruf drive yang ingin Anda sembunyikan.",
@@ -88,7 +92,9 @@
                 "wu6b": "Blokir",
                 "wu6u": "Buka kunci",
                 "status": "Membersihkan cache Windows Update... Ini mungkin memakan waktu.",
-                "statusdis": "Mengubah status Windows Update... Ini mungkin memakan waktu."
+                "statusdis": "Mengubah status Windows Update... Ini mungkin memakan waktu.",
+                "wu7": "Nonaktifkan pengiriman data diagnostik opsional",
+                "wu8": "Blokir pengunduhan komponen OEM di Pembaruan Windows"
             }
         },
         "uwp": {
@@ -121,8 +127,12 @@
                 "suredialogT1": "Anda memilih untuk menghapus",
                 "suredialogT2": "menggunakan MakuTweaker.",
                 "suredialogT3": "Anda harus memahami bahwa aplikasi ini tidak dapat dikembalikan ke sistem,\ndan pekerjaan yang terkait dengan komponen ini mungkin menjadi tidak stabil.",
-                "suredialogT4": "Untuk melanjutkan, masukkan ILOVEMAKUTWEAKER di kolom teks dan tekan OK.",
-                "suredialogNS": "Batal"
+                "suredialogT4": "Untuk melanjutkan, ketik DELETE di kotak teks dan tekan OK.",
+                "suredialogNS": "Batal",
+                "selectall": "Pilih semua",
+                "removexbox": "Hapus juga semua komponen Xbox",
+                "u38": "buku catatan",
+                "u39": "Kalkulator"
             },
             "status": {
                 "noapps": "Anda belum memilih aplikasi untuk dihapus.",
@@ -198,7 +208,10 @@
                 "oldbootloader": "Aktifkan pemuat sistem lama",
                 "advancedboot": "Parameter tambahan pada setiap pemuatan sistem",
                 "swap": "Nonaktifkan file swap",
-                "ttl": "Aktifkan bypass batasan tethering internet (TTL 65)"
+                "ttl": "Aktifkan bypass batasan tethering internet (TTL 65)",
+                "hags": "Aktifkan Penjadwalan GPU yang Dipercepat Perangkat Keras (HAGS)",
+                "sitebantitle": "Blokir Situs Web dan Domain Tertentu",
+                "sitebanopen": "Buka"
             }
         },
         "sr": {
@@ -220,7 +233,20 @@
                 "smartscreen": "Nonaktifkan Smart Screen",
                 "chkdsk": "Atur batas waktu Chkdsk ke 1 menit",
                 "reportbutton": "Laporan",
-                "telemetry": "Nonaktifkan semua telemetri dan pelacakan di sistem"
+                "telemetry": "Nonaktifkan semua telemetri dan pelacakan di sistem",
+                "shadercache": "Bersihkan cache shader GPU (NVIDIA, AMD, Intel, Direct3D)",
+                "longpaths": "Hapus batas panjang jalur 255 karakter",
+                "transfer": "Pindahkan data pengguna ke drive lain",
+                "transferinfo": "Desktop, Dokumen, Gambar, Video, dan Unduhan akan dipindahkan ke folder yang dipilih.",
+                "choosefolder": "Pilih map",
+                "movedata": "Pindahkan datanya",
+                "totalprogress": "Kemajuan total",
+                "categoryprogress": "Kategori saat ini",
+                "notarget": "Pilih folder target terlebih dahulu.",
+                "pipcache": "Hapus Cache pip",
+                "status": "Menghapus Cache... Ini mungkin memerlukan waktu.",
+                "recyclebinlabel": "Kosongkan Tempat Sampah",
+                "thumbcachelabel": "Bersihkan Cache Gambar Kecil"
             },
             "status": {
                 "uacwarn": "Saat mengaktifkan opsi \"Nonaktifkan Kontrol Akun Pengguna (UAC)\", fitur seret-dan-lepas (Drag-and-Drop) pada bilah tugas di Windows 11 akan berhenti berfungsi. MakuTweaker tidak bertanggung jawab atas masalah ini. Apakah Anda benar-benar ingin melanjutkan?"
@@ -233,7 +259,9 @@
                 "minb": "Performa min.",
                 "maxb": "Performa maks.",
                 "info": "Dengan MakuTweaker, Anda dapat meningkatkan masa pakai baterai laptop dengan membatasi tingkat daya prosesor secara perangkat lunak.\nPada PC desktop, ini membantu mengurangi panas, konsumsi energi, dan kebisingan kipas, membuat sistem lebih tenang dan stabil.\nSemakin rendah persentase yang Anda tetapkan, semakin rendah performanya, tetapi masa pakai baterai akan lebih lama.\nMungkin setelah mencabut laptop dari pengisi daya, batas perlu diatur ulang.",
-                "flyout": "Batas performa prosesor diatur ke "
+                "flyout": "Batas performa prosesor diatur ke ",
+                "sleeptimeout": "Nonaktifkan Batas waktu Tidur & Layar",
+                "ultperf": "Aktifkan Power Plan \"Kinerja Utama\"."
             }
         },
         "per": {
@@ -306,7 +334,50 @@
                 "modeln": "Model",
                 "allvram": "Total memori video",
                 "devicemanu": "Produsen perangkat",
-                "tooltip": "Tekan F5 atau Ctrl+S untuk menyimpan konten halaman sebagai file TXT."
+                "tooltip": "Tekan F5 atau Ctrl+S untuk menyimpan konten halaman sebagai file TXT.",
+                "gpubench": "Tolok Ukur GPU",
+                "gpubenchrun": "Menjalankan benchmark GPU: 3 tes komputasi + 3 memori…",
+                "gpubenchfail": "Tolok ukur GPU gagal",
+                "png": "Ekspor spesifikasi sebagai PNG",
+                "smart": "CERDAS.",
+                "smartunavail": "CERDAS. data tidak tersedia untuk drive ini",
+                "exporttitle": "Ekspor spesifikasi PC sebagai gambar",
+                "exportdesc": "Gambar digambar di atas salinan buram wallpaper desktop Anda.",
+                "ratio": "Rasio aspek",
+                "ratio169": "16:9 (1920×1080)",
+                "ratio11": "1:1 (1080×1080)",
+                "include": "Apa yang harus disertakan",
+                "copyonly": "Hanya salin gambar ke clipboard (jangan simpan file)",
+                "cancel": "Batalkan",
+                "export": "Ekspor",
+                "cat_all": "Semua 5 kategori",
+                "cat_cpu": "Hanya prosesor",
+                "cat_ram": "Hanya memori",
+                "cat_mb": "Hanya motherboard",
+                "cat_gpu": "Grafik / Video saja",
+                "cat_storage": "Penyimpanan saja",
+                "allstorage": "Total Kapasitas Penyimpanan",
+                "loading": "Mengambil informasi tentang spesifikasi PC Anda… Ini akan memakan waktu tidak lebih dari satu menit.",
+                "freespace": "Gratis:",
+                "gputype": "Jenis Memori Video:",
+                "ratingtitle": "Peringkat Spesifikasi",
+                "ratingrate": "Skor Keseluruhan",
+                "systemdisk": "Penggerak Sistem:",
+                "testdisk": "Tes Kecepatan Disk",
+                "testdiskloading": "Menjalankan Tes Kecepatan Disk... Jika drive lambat, ini mungkin memerlukan waktu.",
+                "testdiskstop": "Hentikan Tes",
+                "driverversion": "Versi Pengemudi:",
+                "driverdate": "Tanggal Pengemudi:",
+                "disktype": "Tipe Penggerak:",
+                "ramstickspeed": "Kecepatan:",
+                "displtitle": "Memantau",
+                "resolution": "Resolusi:",
+                "refreshrate": "Kecepatan Penyegaran:",
+                "monitormodel": "Model Monitor:",
+                "dispnoname": "Tampilan Bawaan",
+                "save": "Simpan laporan spesifikasi PC lengkap ke file TXT",
+                "save_done": "Laporan spesifikasi PC berhasil dibuat!",
+                "clipboard": "Salin laporan spesifikasi PC singkat ke clipboard\n\nFormat:\nCPU (Core/Thread)\nRAM (Kapasitas dan tipe DDR)\nGPU utama (jumlah VRAM)\nModel Perangkat / Motherboard"
             }
         },
         "pmgr": {
@@ -341,7 +412,25 @@
                 "from300mb": "dari 300 MB",
                 "from500mb": "dari 500 MB",
                 "from1000mb": "dari 1 GB",
-                "from2000mb": "dari 2 GB"
+                "from2000mb": "dari 2 GB",
+                "suspend": "Tangguhkan proses",
+                "resume": "Lanjutkan proses",
+                "columns": "Kolom",
+                "columnstitle": "Kolom proses",
+                "col_cpu": "Penggunaan CPU (%)",
+                "col_mem": "Memori",
+                "col_disk": "Aktivitas disk",
+                "col_net": "Aktivitas jaringan",
+                "col_pid": "PID",
+                "col_gpu": "penggunaan GPU",
+                "col_vram": "Memori video",
+                "monitoring": "Pemantauan Sumber Daya",
+                "backtoprocess": "Manajemen Proses",
+                "updspeed": "Kecepatan penyegaran informasi:",
+                "showsysproc": "Tampilkan sistem dan proses yang tidak dapat dihentikan",
+                "milisec": "Nona",
+                "search": "Pencarian Proses",
+                "loading": "Memuat proses…"
             }
         },
         "myan": {
@@ -352,7 +441,9 @@
                 "howitworks": "Bagaimana cara kerjanya?",
                 "banyandex": "Blokir Yandex",
                 "clear": "Bersihkan",
-                "makutnah": "Jangan blokir saya!"
+                "makutnah": "Jangan blokir saya!",
+                "siteban": "Dengan MakuTweaker, Anda dapat memblokir akses ke situs web tertentu dan seluruh domain menggunakan mekanisme host yang ada di dalam Windows. Cantumkan satu per baris, dan program akan secara otomatis menerapkan pembatasan. Untuk membuka blokir situs web atau domain, hapus situs atau domain tersebut dari daftar dan simpan perubahannya.",
+                "sitebandone": "Daftar situs yang diblokir telah berhasil diperbarui."
             }
         },
         "ab": {
@@ -375,7 +466,12 @@
                 "cfg_error": "Terjadi kesalahan saat menyimpan file.",
                 "cfg_error1": "Terjadi kesalahan saat membaca file.",
                 "credL": "Versi:\nIde dan pengembangan:\nIkon program:\nTerima kasih khusus:",
-                "atop": "Situs web resmi"
+                "atop": "Situs web resmi",
+                "showhiddentabs": "Tampilkan Tab Tersembunyi",
+                "disabletelemetry": "Nonaktifkan Koleksi Analytics",
+                "telemetryabt": "Untuk membuat program ini berguna dan senyaman mungkin, MakuTweaker mengumpulkan sejumlah kecil data teknis: tab dan penyesuaian mana yang paling sering Anda gunakan, serta hasil pengujian CPU jika Anda menjalankannya di MakuTweaker Benchmark. Statistik ini membantu kami memahami fitur mana yang perlu ditingkatkan atau diperbaiki dan mana yang kurang mendapat perhatian.\n\nKami sangat menghargai privasi Anda. MakuTweaker tidak pernah mengumpulkan data pribadi Anda atau informasi apa pun yang tidak terkait dengan pengoperasian program. Kami hanya ingin lebih memahami kebutuhan pengguna kami sehingga kami dapat mengembangkan proyek ke arah yang benar.\n\nJika Anda tidak ingin berbagi data, cukup centang kotaknya. Dalam hal ini, MakuTweaker akan berhenti mengumpulkan statistik dan tidak akan mengirimkan permintaan apa pun. Privasi Anda sepenuhnya berada di bawah kendali Anda.",
+                "specialthanks": "Terima kasih khusus",
+                "specialthankstext": "MarkAdderly (Mark Adderly) — for the idea, the original MakuTweaker program, and for making its source code open.\n\nBruh_SomeBody - untuk mengembangkan sistem Resource Monitoring di halaman \"Task Manager\".\n\nMegicalAmongus - untuk meningkatkan dan menyempurnakan fitur penonaktifan Pembaruan Windows.\n\nMrNikitori - untuk ikon aplikasi.\nMassgrave - untuk skrip aktivasi Windows dan Office.\nLave_alpha - untuk bantuan dalam mengimplementasikan sistem analitik.\n\nPerpustakaan yang digunakan:"
             }
         },
         "tooltips": {
@@ -402,7 +498,149 @@
                 "bing": "Dalam versi modern Windows 10 dan Windows 11, saat memasukkan teks dalam pencarian menu \"Mulai\", sistem menawarkan hasil dari Bing. Jika Anda menonaktifkan fitur ini, informasi tentang file yang ditemukan akan ditampilkan di sebelah kanan.",
                 "MakuTweakerProcessMGR": "Tab \"Manajemen proses\" adalah alternatif terbaik untuk Task Manager Windows.\n\nPendekatan yang sangat ramah: proses sistem yang tidak dapat diakhiri disembunyikan. Hanya proses yang benar-benar dijalankan oleh pengguna yang ditampilkan.\n\nSemua proses secara otomatis diurutkan dari konsumsi terbesar ke terkecil. Anda juga dapat mengatur ambang batas konsumsi memori minimum untuk menampilkan proses - dari 50 megabyte hingga 2 gigabyte. Ini nyaman untuk memfilter daftar dan hanya menyisakan proses yang paling \"berat\" - misalnya, program pengeditan, mesin virtual, atau game.\n\nFitur utama manajemen proses di MakuTweaker - di bagian bawah ada kotak centang \"Tampilkan hanya proses yang macet\". Jika di Windows jendela ditandai sebagai macet dan memutih, Anda dapat mengaktifkan tampilan hanya jendela tersebut untuk menemukan proses yang macet dengan cepat dan mengakhirinya.\n\nSelain itu, dengan mengklik kanan pada proses, Anda dapat membuka menu konteks. Di dalamnya, tidak seperti Task Manager, Anda dapat langsung membuka \"Lokasi file\" proses. Dan saat menekan \"Akhiri proses\" - seluruh pohon proses langsung diakhiri.\n\nSistem penghitungan konsumsi RAM di MakuTweaker berbeda dari Task Manager - Di MakuTweaker nilainya lebih realistis.\nMasalahnya adalah program memperhitungkan sumber daya sistem yang digunakan, serta memori cadangan tambahan oleh aplikasi yang disembunyikan oleh Task Manager. Berkat ini, misalnya, Anda dapat mengetahui konsumsi aktual program pengeditan yang mencadangkan RAM untuk pratinjau video. Ini berlaku untuk program apa pun.",
                 "MakuTweakerProcessMGR1": "Klik tombol untuk memperluas jendela bantuan.",
-                "ttl": "Operator seluler di Rusia (misalnya - MTS, Beeline, MegaFon, Tele2, Yota) sering memblokir atau meminta biaya tambahan untuk tethering internet tanpa batas dari smartphone ke PC. Mereka melacak ini melalui parameter TTL, yang di Windows secara default adalah 128, dan di ponsel - 64.\nMemperbaiki TTL pada nilai 65 akan menyebabkan saat melewati ponsel, nilai akan berkurang 1, dan operator akan menerima paket \"smartphone\" standar dengan nilai 64. Mereka akan melihat bahwa jaringan dibagikan seolah-olah ke smartphone lain, bukan ke komputer, sehingga ini dapat menyelamatkan Anda dari permintaan tambahan untuk membayar tagihan.\n\nMakuTweaker sama sekali tidak menjamin bahwa ini akan berhasil.\nDi Rusia, parameter registri ini semakin populer.\nPengguna MakuTweaker dari Rusia meminta untuk menambahkannya."
+                "ttl": "Operator seluler di Rusia (misalnya - MTS, Beeline, MegaFon, Tele2, Yota) sering memblokir atau meminta biaya tambahan untuk tethering internet tanpa batas dari smartphone ke PC. Mereka melacak ini melalui parameter TTL, yang di Windows secara default adalah 128, dan di ponsel - 64.\nMemperbaiki TTL pada nilai 65 akan menyebabkan saat melewati ponsel, nilai akan berkurang 1, dan operator akan menerima paket \"smartphone\" standar dengan nilai 64. Mereka akan melihat bahwa jaringan dibagikan seolah-olah ke smartphone lain, bukan ke komputer, sehingga ini dapat menyelamatkan Anda dari permintaan tambahan untuk membayar tagihan.\n\nMakuTweaker sama sekali tidak menjamin bahwa ini akan berhasil.\nDi Rusia, parameter registri ini semakin populer.\nPengguna MakuTweaker dari Rusia meminta untuk menambahkannya.",
+                "hags": "Penjadwalan GPU yang dipercepat perangkat keras memungkinkan GPU mengelola memori dan penjadwalannya sendiri. Memerlukan reboot dan GPU serta driver yang didukung.",
+                "ultperf": "Mengaktifkan rencana daya \"Kinerja Utama\" yang tersembunyi. Ini menonaktifkan sebagian besar fitur penghemat daya CPU, membuat sistem lebih responsif dan lebih cepat. Namun, hal ini juga meningkatkan konsumsi daya dan pembangkitan panas. Paling cocok untuk PC desktop. Pada laptop, hal ini dapat mengurangi masa pakai baterai secara signifikan."
+            }
+        },
+        "apps": {
+            "main": {
+                "label": "Manajemen Aplikasi",
+                "search": "Cari aplikasi dan penerbit",
+                "uninstall": "Copot pemasangan",
+                "openloc": "Buka lokasi file",
+                "hidepublisher": "Sembunyikan semua aplikasi penerbit ini",
+                "clearhidden": "Tampilkan semua penerbit",
+                "showsystem": "Tampilkan komponen sistem dan entri layanan Microsoft",
+                "dblclick": "Copot pemasangan dengan klik dua kali",
+                "export": "Ekspor ke TXT",
+                "refresh": "Segarkan",
+                "loading": "Memuat aplikasi yang terinstal…",
+                "shown": "{0} aplikasi ditampilkan, {1} total terinstal",
+                "exported": "Mengekspor {0} aplikasi ke {1}",
+                "notfound": "Uninstaller tidak ditemukan atau tidak dapat dijalankan.",
+                "errorcode": "Uninstaller selesai dengan kesalahan (kode {0}).",
+                "cleanupq": "Aplikasi tersebut mungkin sudah dihapus. Hapus entri ini dari daftar MakuTweaker dan registri Windows?",
+                "removed": "Entri sisa yang dihapus: {0}",
+                "removefail": "Tidak dapat menghapus entri registri. Jalankan MakuTweaker sebagai administrator.",
+                "uninstalled": "Dicopot pemasangannya: {0}",
+                "locationna": "Lokasi file tidak tersedia untuk aplikasi ini.",
+                "hiddenpub_none": "Penerbit tersembunyi: tidak ada",
+                "hiddenpub": "Penerbit tersembunyi ({0}): {1}",
+                "sort_az": "Nama (A–Z)",
+                "sort_za": "Nama (Z–A)",
+                "sort_new": "Yang terbaru dipasang terlebih dahulu",
+                "sort_old": "Yang terlama dipasang terlebih dahulu",
+                "col_name": "Aplikasi",
+                "col_publisher": "Penerbit",
+                "col_date": "Tanggal pemasangan",
+                "col_version": "Versi"
+            }
+        },
+        "startup": {
+            "main": {
+                "label": "Mulai otomatis",
+                "search": "Cari item startup",
+                "sortname": "Urutkan berdasarkan nama",
+                "sortstatus": "Urutkan berdasarkan status",
+                "add": "Tambahkan aplikasi",
+                "refresh": "Segarkan",
+                "delete": "Hapus dari permulaan",
+                "openloc": "Buka lokasi file",
+                "enabled": "Diaktifkan",
+                "disabled": "Dengan disabilitas",
+                "loading": "Mengumpulkan item startup…",
+                "status": "{0} item permulaan",
+                "added": "Ditambahkan ke permulaan: {0}",
+                "addshortcut": "Menambahkan pintasan ke permulaan: {0}",
+                "locationna": "Lokasi file tidak tersedia untuk item ini.",
+                "srcd_store": "Toko Microsoft",
+                "srcd_folder": "Folder pengguna",
+                "srcd_allfolder": "Semua folder pengguna",
+                "srcd_useronce": "Pengguna (sekali)",
+                "srcd_allonce": "Semua pengguna (sekali)",
+                "srcd_all": "Semua pengguna",
+                "srcd_all32": "Semua pengguna (32-bit)"
+            }
+        },
+        "wininfo": {
+            "main": {
+                "copyhint": "Klik kartu untuk menyalin nilainya. Tahan Ctrl dan klik beberapa kartu, lalu tekan Ctrl+C untuk menyalinnya bersama-sama.",
+                "label": "Informasi Windows",
+                "status_on": "Diaktifkan",
+                "status_off": "Dengan disabilitas",
+                "name": "Sistem Operasi",
+                "version": "Versi",
+                "edition": "Edisi",
+                "build": "Membangun",
+                "install_date": "Tanggal Pemasangan",
+                "activation": "Status Aktivasi",
+                "locale_header": "Pengaturan Wilayah",
+                "isolation_header": "Virtualisasi dan Isolasi",
+                "protection_header": "Komponen Perlindungan",
+                "language": "Bahasa Sistem",
+                "region": "Wilayah",
+                "timezone": "Zona Waktu",
+                "activated": "Diaktifkan",
+                "not_activated": "Tidak Diaktifkan",
+                "unknown": "Tidak diketahui",
+                "not_supported": "Tidak Didukung",
+                "present": "Hadir",
+                "working": "Bekerja",
+                "status_off_or_not_found": "Tidak Ditemukan / Dinonaktifkan",
+                "on_enforced": "Diaktifkan (Diberlakukan)",
+                "on_audit": "Modus Audit (Audit)",
+                "on_not_working": "Diaktifkan (tetapi tidak berfungsi)",
+                "on_realtime": "Diaktifkan (Waktu Nyata)",
+                "coreisol": "Isolasi Inti",
+                "uac": "Kontrol Akun Pengguna (UAC)",
+                "uac_off_no_prompt": "(Tanpa Ketinggian) Dinonaktifkan",
+                "uac_medium": "Sedang (Tingkat {0})"
+            }
+        },
+        "monitoring": {
+            "main": {
+                "CPU": "CPU",
+                "GPU": "GPU",
+                "RAM": "RAM",
+                "Network": "Jaringan",
+                "Disk": "berkendara",
+                "fetching": "Mendeteksi...",
+                "allnetwork": "Semua Adaptor Jaringan",
+                "alldrives": "Semua Drive",
+                "other": "Lainnya",
+                "unknown": "Tidak diketahui",
+                "sdc": "Kartu SD",
+                "show": "Tunjukkan",
+                "hide": "Sembunyikan",
+                "cpuusage": "Penggunaan CPU",
+                "cpufreq": "Frekuensi",
+                "proccount": "Proses",
+                "uptime": "Waktu aktif",
+                "gpuusage": "Penggunaan GPU",
+                "gpumem": "Penggunaan Memori GPU",
+                "gpucod": "Penggunaan Encoder",
+                "ram": "Penggunaan Memori",
+                "rampafi": "Berkas Halaman",
+                "netload": "Unduh",
+                "netusage": "Unggah",
+                "ipv4": "Alamat IPv4",
+                "ipad": "IP eksternal",
+                "mac": "Alamat MAC",
+                "diskusage": "Aktivitas Disk",
+                "readspeed": "Kecepatan Baca",
+                "writespeed": "Kecepatan Tulis",
+                "capacity": "Kapasitas",
+                "freespace": "Ruang Bebas",
+                "typedisk": "Jenis Disk",
+                "totalwrites": "Jumlah Penulisan",
+                "totalreads": "Jumlah Bacaan",
+                "state": "Status",
+                "cpu_all": "Grafik Keseluruhan",
+                "cpu_cores": "Grafik Inti",
+                "cpu_threads": "Grafik Benang",
+                "temp": "Suhu",
+                "tdp": "TDP"
             }
         }
     }

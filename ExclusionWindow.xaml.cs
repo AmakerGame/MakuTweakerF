@@ -73,7 +73,7 @@ namespace MakuTweakerNew
             else Properties.Settings.Default.ProcessNameDisplayMode = 2;
 
             double inputSpeed = UpdateSpeedNum.Value;
-            if (double.IsNaN(inputSpeed) || inputSpeed < 500)
+            if (double.IsNaN(inputSpeed) || inputSpeed < 250)
             {
                 Properties.Settings.Default.GraphUpdateSpeedMs = 1000;
             }

@@ -50,7 +50,11 @@
                 "e8b": "Napraw",
                 "driveslabel": "Ukryj litery dysków w sekcji \"Ten Komputer\"",
                 "choose": "Wybierz",
-                "showall": "Pokaż Wszystkie"
+                "showall": "Pokaż Wszystkie",
+                "quickfreq": "Ukryj często używane foldery w Szybkim dostępie",
+                "checkboxes": "Użyj pól wyboru, aby wybrać elementy",
+                "recdocs": "Wyłącz historię ostatnich dokumentów",
+                "confirmdel": "Wyświetl okno dialogowe potwierdzenia podczas usuwania plików"
             },
             "status": {
                 "hdInfo1": "Wybierz litery dysków, które chcesz ukryć.",
@@ -88,7 +92,9 @@
                 "wu6b": "Blokuj",
                 "wu6u": "Odblokować",
                 "status": "Trwa czyszczenie pamięci podręcznej Windows Update... Może to chwilę potrwać.",
-                "statusdis": "Trwa zmiana stanu usługi Windows Update... Może to chwilę potrwać."
+                "statusdis": "Trwa zmiana stanu usługi Windows Update... Może to chwilę potrwać.",
+                "wu7": "Wyłącz wysyłanie opcjonalnych danych diagnostycznych",
+                "wu8": "Blokuj pobieranie komponentów OEM w witrynie Windows Update"
             }
         },
         "uwp": {
@@ -121,8 +127,12 @@
                 "suredialogT1": "Wybrałeś usunięcie",
                 "suredialogT2": "za pomocą MakuTweaker.",
                 "suredialogT3": "Pamiętaj, że tej aplikacji nie będzie można już przywrócić, a funkcje zależne od tych składników mogą przestać działać poprawnie.",
-                "suredialogT4": "Aby kontynuować, wpisz ILOVEMAKUTWEAKER w polu tekstowym i kliknij OK.",
-                "suredialogNS": "Anuluj"
+                "suredialogT4": "Aby kontynuować, wpisz DELETE w polu tekstowym i naciśnij OK.",
+                "suredialogNS": "Anuluj",
+                "selectall": "Zaznacz wszystko",
+                "removexbox": "Usuń także wszystkie komponenty Xbox",
+                "u38": "Notatnik",
+                "u39": "Kalkulator"
             },
             "status": {
                 "noapps": "Nie wybrałeś żadnych aplikacji.",
@@ -198,7 +208,10 @@
                 "oldbootloader": "Włącz stary bootloader systemu Windows",
                 "advancedboot": "Dodatkowe opcje przy każdym uruchomieniu",
                 "swap": "Wyłącz wirtualny plik stronicowania(Page File)",
-                "ttl": "Włącz obejście ograniczeń udostępniania internetu (TTL 65)"
+                "ttl": "Włącz obejście ograniczeń udostępniania internetu (TTL 65)",
+                "hags": "Włącz harmonogramowanie przyspieszane sprzętowo GPU (HAGS)",
+                "sitebantitle": "Blokuj określone witryny i domeny",
+                "sitebanopen": "Otwórz"
             }
         },
         "sr": {
@@ -220,7 +233,20 @@
                 "smartscreen": "Wyłącz Smart Screen",
                 "chkdsk": "Ustaw timeout Chkdsk na 1 minutę",
                 "reportbutton": "Report",
-                "telemetry": "Wyłącz telemetrię i zbieranie danych"
+                "telemetry": "Wyłącz telemetrię i zbieranie danych",
+                "shadercache": "Wyczyść pamięć podręczną modułu cieniującego GPU (NVIDIA, AMD, Intel, Direct3D)",
+                "longpaths": "Usuń limit długości ścieżki wynoszący 255 znaków",
+                "transfer": "Przenieś dane użytkownika na inny dysk",
+                "transferinfo": "Pulpit, Dokumenty, Zdjęcia, Filmy i Pobrane pliki zostaną przeniesione do wybranego folderu.",
+                "choosefolder": "Wybierz folder",
+                "movedata": "Przenieś dane",
+                "totalprogress": "Całkowity postęp",
+                "categoryprogress": "Aktualna kategoria",
+                "notarget": "Najpierw wybierz folder docelowy.",
+                "pipcache": "Wyczyść pamięć podręczną pip",
+                "status": "Czyszczenie pamięci podręcznej... Może to zająć trochę czasu.",
+                "recyclebinlabel": "Opróżnij Kosz",
+                "thumbcachelabel": "Wyczyść pamięć podręczną miniatur"
             },
             "status": {
                 "uacwarn": "Gdy opcja \"Wyłącz kontrolę konta użytkownika (UAC)\" jest włączona, funkcja przeciągnij i upuść(Drag-and-Drop) na pasku zadań przestaje działać w systemie Windows 11. MakuTweaker nie ma związku z tym błędem. Czy na pewno chcesz kontynuować?"
@@ -233,7 +259,9 @@
                 "minb": "Minimalna wydajność",
                 "maxb": "Maksymalna wydajność",
                 "info": "Dzięki MakuTweaker możesz wydłużyć czas pracy laptopa na baterii, programowo ograniczając poziom mocy procesora. W komputerach stacjonarnych pomaga to zmniejszyć wydzielanie ciepła, zużycie energii oraz hałas wentylatorów, dzięki czemu system pracuje ciszej i stabilniej. Im niższy procent ustawisz, tym niższa będzie wydajność, ale czas pracy na baterii ulegnie wydłużeniu.\nPamiętaj, że po odłączeniu laptopa od ładowarki może być konieczne ponowne ustawienie limitu.",
-                "flyout": "Limit wydajności procesora został ustawiony na "
+                "flyout": "Limit wydajności procesora został ustawiony na ",
+                "sleeptimeout": "Wyłącz limit czasu uśpienia i ekranu",
+                "ultperf": "Włącz plan zasilania „Najwyższa wydajność”."
             }
         },
         "per": {
@@ -306,7 +334,50 @@
                 "modeln": "Model",
                 "allvram": "Całkowita pamięć wideo",
                 "devicemanu": "Producent urządzenia",
-                "tooltip": "Naciśnij F5 lub Ctrl+S, aby zapisać zawartość strony jako plik TXT."
+                "tooltip": "Naciśnij F5 lub Ctrl+S, aby zapisać zawartość strony jako plik TXT.",
+                "gpubench": "Test porównawczy GPU",
+                "gpubenchrun": "Uruchamianie testu porównawczego GPU: 3 testy obliczeniowe + 3 testy pamięci…",
+                "gpubenchfail": "Test porównawczy GPU nie powiódł się",
+                "png": "Eksportuj specyfikacje jako PNG",
+                "smart": "S.M.A.R.T.",
+                "smartunavail": "S.M.A.R.T. dane nie są dostępne dla tego dysku",
+                "exporttitle": "Eksportuj specyfikacje komputera jako obraz",
+                "exportdesc": "Obraz jest narysowany na rozmytej kopii tapety pulpitu.",
+                "ratio": "Proporcje",
+                "ratio169": "16:9 (1920×1080)",
+                "ratio11": "1:1 (1080×1080)",
+                "include": "Co uwzględnić",
+                "copyonly": "Skopiuj tylko zdjęcie do schowka (nie zapisuj pliku)",
+                "cancel": "Anuluj",
+                "export": "Eksportuj",
+                "cat_all": "Wszystkie 5 kategorii",
+                "cat_cpu": "Tylko procesor",
+                "cat_ram": "Tylko pamięć",
+                "cat_mb": "Tylko płyta główna",
+                "cat_gpu": "Tylko grafika/wideo",
+                "cat_storage": "Tylko przechowywanie",
+                "allstorage": "Całkowita pojemność pamięci",
+                "loading": "Pobieranie informacji o specyfikacjach komputera… To zajmie nie więcej niż minutę.",
+                "freespace": "Bezpłatne:",
+                "gputype": "Typ pamięci wideo:",
+                "ratingtitle": "Ocena specyfikacji",
+                "ratingrate": "Ogólny wynik",
+                "systemdisk": "Dysk systemowy:",
+                "testdisk": "Test szybkości dysku",
+                "testdiskloading": "Uruchamianie testu szybkości dysku... Jeśli dysk jest wolny, może to zająć trochę czasu.",
+                "testdiskstop": "Zatrzymaj test",
+                "driverversion": "Wersja sterownika:",
+                "driverdate": "Data kierowcy:",
+                "disktype": "Typ napędu:",
+                "ramstickspeed": "Prędkość:",
+                "displtitle": "Monitoruj",
+                "resolution": "Rozdzielczość:",
+                "refreshrate": "Częstotliwość odświeżania:",
+                "monitormodel": "Model monitora:",
+                "dispnoname": "Wbudowany wyświetlacz",
+                "save": "Zapisz pełny raport specyfikacji komputera w pliku TXT",
+                "save_done": "Raport specyfikacji komputera został pomyślnie utworzony!",
+                "clipboard": "Skopiuj krótki raport specyfikacji komputera do schowka\n\nFormat:\nProcesor (rdzenie/wątki)\nRAM (pojemność i typ DDR)\nGłówny procesor graficzny (ilość VRAM)\nModel urządzenia/płyta główna"
             }
         },
         "pmgr": {
@@ -341,7 +412,25 @@
                 "from300mb": "Od 300 MB",
                 "from500mb": "Od 500 MB",
                 "from1000mb": "Od 1 GB",
-                "from2000mb": "Od 2 GB"
+                "from2000mb": "Od 2 GB",
+                "suspend": "Zawieszenie procesu",
+                "resume": "Wznów proces",
+                "columns": "Kolumny",
+                "columnstitle": "Kolumny procesowe",
+                "col_cpu": "Użycie procesora (%)",
+                "col_mem": "Pamięć",
+                "col_disk": "Aktywność dysku",
+                "col_net": "Aktywność sieciowa",
+                "col_pid": "PID",
+                "col_gpu": "Użycie procesora graficznego",
+                "col_vram": "Pamięć wideo",
+                "monitoring": "Monitorowanie zasobów",
+                "backtoprocess": "Zarządzanie procesami",
+                "updspeed": "Częstotliwość odświeżania informacji:",
+                "showsysproc": "Pokaż procesy systemowe i procesy, których nie można zakończyć",
+                "milisec": "pani",
+                "search": "Wyszukiwanie procesu",
+                "loading": "Ładowanie procesów…"
             }
         },
         "myan": {
@@ -352,7 +441,9 @@
                 "howitworks": "Jak to działa?",
                 "banyandex": "Zablokuj Yandex",
                 "clear": "Wyczyść",
-                "makutnah": "Nie blokuj mnie!"
+                "makutnah": "Nie blokuj mnie!",
+                "siteban": "Za pomocą MakuTweakera możesz blokować dostęp do określonych stron internetowych i całych domen, korzystając z mechanizmu hostów wbudowanego w system Windows. Wypisz je po jednym w każdym wierszu, a program automatycznie zastosuje ograniczenia. Aby odblokować witrynę lub domenę, usuń ją z listy i zapisz zmiany.",
+                "sitebandone": "Lista zablokowanych stron internetowych została pomyślnie zaktualizowana."
             }
         },
         "ab": {
@@ -375,7 +466,12 @@
                 "cfg_error": "Wystąpił błąd podczas zapisywania pliku.",
                 "cfg_error1": "Wystąpił błąd podczas odczytu pliku.",
                 "credL": "Wersja:\nPomysł i wykonanie:\r\nIkona programu:\r\nPodziękowania:",
-                "atop": "Oficjalna strona internetowa"
+                "atop": "Oficjalna strona internetowa",
+                "showhiddentabs": "Pokaż ukryte karty",
+                "disabletelemetry": "Wyłącz zbieranie danych analitycznych",
+                "telemetryabt": "Aby program był jak najbardziej użyteczny i wygodny, MakuTweaker zbiera niewielką ilość danych technicznych: z jakich zakładek i ustawień korzystasz najczęściej, a także wyniki testów procesora, jeśli uruchomisz je w MakuTweaker Benchmark. Te statystyki pomagają nam zrozumieć, które funkcje wymagają ulepszenia lub poprawek, a którym poświęca się niewiele uwagi.\n\nBardzo cenimy Twoją prywatność. MakuTweaker nigdy nie gromadzi Twoich danych osobowych ani żadnych informacji niezwiązanych z działaniem programu. Chcemy po prostu lepiej zrozumieć potrzeby naszych użytkowników, aby móc rozwijać projekt we właściwym kierunku.\n\nJeśli nie chcesz udostępniać danych, po prostu zaznacz to pole. W takim przypadku MakuTweaker przestanie zbierać statystyki i nie będzie wysyłał żadnych żądań. Twoja prywatność pozostaje całkowicie pod Twoją kontrolą.",
+                "specialthanks": "Specjalne podziękowania",
+                "specialthankstext": "MarkAdderly (Mark Adderly) — for the idea, the original MakuTweaker program, and for making its source code open.\n\nBruh_SomeBody - za rozwój systemu monitorowania zasobów na stronie „Menedżer zadań”.\n\nMegicalAmongus — w celu ulepszenia i ulepszenia funkcji wyłączania usługi Windows Update.\n\nMrNikitori - dla ikony aplikacji.\nMassgrave - dla skryptów aktywacyjnych Windows i Office.\nLave_alpha - za pomoc we wdrożeniu systemu analitycznego.\n\nWykorzystane biblioteki:"
             }
         },
         "tooltips": {
@@ -402,8 +498,150 @@
                 "bing": "W nowoczesnych wersjach Windows 10 i Windows 11 podczas wpisywania w wyszukiwarce menu Start system może wyświetlać wyniki z Bing. Jeśli ta funkcja jest wyłączona, po prawej stronie zostaną wyświetlone informacje o znalezionym pliku.",
                 "MakuTweakerProcessMGR": "Zakładka \"Zarządzanie procesami\" jest najlepszą alternatywą dla Menedżera zadań Windows.\n\nImplementacja jest bardzo prosta i przyjazna dla użytkownika: procesy systemowe, których i tak nie można zakończyć, są ukryte. Wyświetlane są tylko procesy faktycznie uruchomione przez użytkownika.\n\nWszystkie procesy są automatycznie sortowane od największego do najmniejszego zużycia RAM. Możesz także ustawić minimalny próg wyświetlania procesów — od 50 MB do 2 GB. Jest to wygodne do filtrowania listy i pozostawienia tylko \"najcięższych\" procesów — np. programów do edycji wideo, maszyn wirtualnych lub gier.\n\nGłówną funkcją zarządzania procesami w MakuTweaker jest pole wyboru na dole \"Pokaż tylko zawieszone procesy\". Jeśli w Windows okno zostanie oznaczone jako \"brak odpowiedzi\" i stanie się białe, możesz włączyć tę opcję, aby wyświetlić tylko takie okna, szybko znaleźć zawieszony proces i go zakończyć.\n\nMożesz także kliknąć proces prawym przyciskiem myszy, aby otworzyć menu kontekstowe. W przeciwieństwie do Menedżera zadań pozwala ono natychmiast otworzyć \"Lokalizację pliku\" procesu. Po kliknięciu \"Zakończ proces\" całe drzewo procesów zostaje natychmiast zakończone.\n\nSystem obliczania zużycia RAM w MakuTweaker różni się od Menedżera zadań — w MakuTweaker wartości są bardziej realistyczne.\nDzieje się tak, ponieważ program uwzględnia zasoby systemowe oraz dodatkową pamięć zarezerwowaną przez aplikacje, którą Menedżer zadań ukrywa. Dzięki temu można zobaczyć rzeczywiste zużycie pamięci np. w programach do edycji wideo, które rezerwują RAM do renderowania podglądu. Dotyczy to wszystkich aplikacji.",
                 "MakuTweakerProcessMGR1": "Kliknij przycisk, aby rozwinąć okno pomocy.",
-                "ttl": "Niektórzy operatorzy komórkowi, szczególnie w Rosji (np. MTS, Beeline, MegaFon, Tele2, Yota), często blokują lub pobierają dodatkową opłatę za udostępnianie nielimitowanego internetu ze smartfona na komputer. Wykrywają to za pomocą parametru TTL,\nktóry domyślnie wynosi 128 w Windows i 64 w telefonach.\nUstawienie TTL na 65 oznacza, że po przejściu przez telefon wartość zmniejszy się o 1 i operator otrzyma standardowy pakiet \"smartfona\" o wartości 64. Operator uzna wtedy, że internet jest udostępniany innemu smartfonowi, a nie komputerowi, co może uchronić przed dodatkowymi opłatami.\n\nMakuTweaker nie daje żadnej gwarancji, że to zadziała.\nFunkcja została dodana na prośbę użytkowników MakuTweaker z Rosji."
+                "ttl": "Niektórzy operatorzy komórkowi, szczególnie w Rosji (np. MTS, Beeline, MegaFon, Tele2, Yota), często blokują lub pobierają dodatkową opłatę za udostępnianie nielimitowanego internetu ze smartfona na komputer. Wykrywają to za pomocą parametru TTL,\nktóry domyślnie wynosi 128 w Windows i 64 w telefonach.\nUstawienie TTL na 65 oznacza, że po przejściu przez telefon wartość zmniejszy się o 1 i operator otrzyma standardowy pakiet \"smartfona\" o wartości 64. Operator uzna wtedy, że internet jest udostępniany innemu smartfonowi, a nie komputerowi, co może uchronić przed dodatkowymi opłatami.\n\nMakuTweaker nie daje żadnej gwarancji, że to zadziała.\nFunkcja została dodana na prośbę użytkowników MakuTweaker z Rosji.",
+                "hags": "Przyspieszane sprzętowo planowanie GPU pozwala procesorowi graficznemu zarządzać własną pamięcią i harmonogramem. Wymaga ponownego uruchomienia komputera oraz obsługiwanego procesora graficznego i sterownika.",
+                "ultperf": "Włącza ukryty plan zasilania „Najwyższa wydajność”. Wyłącza większość funkcji oszczędzania energii procesora, dzięki czemu system jest bardziej responsywny i szybszy. Zwiększa to jednak również zużycie energii i wytwarzanie ciepła. Najlepiej nadaje się do komputerów stacjonarnych. W laptopach może to znacznie skrócić żywotność baterii."
+            }
+        },
+        "apps": {
+            "main": {
+                "label": "Zarządzanie aplikacjami",
+                "search": "Wyszukaj aplikacje i wydawców",
+                "uninstall": "Odinstaluj",
+                "openloc": "Otwórz lokalizację pliku",
+                "hidepublisher": "Ukryj wszystkie aplikacje tego wydawcy",
+                "clearhidden": "Pokaż wszystkich wydawców",
+                "showsystem": "Pokaż komponenty systemu i wpisy usług Microsoft",
+                "dblclick": "Odinstaluj po podwójnym kliknięciu",
+                "export": "Eksportuj do TXT",
+                "refresh": "Odśwież",
+                "loading": "Ładowanie zainstalowanych aplikacji…",
+                "shown": "Pokazano {0} aplikacji, łącznie zainstalowano: {1}",
+                "exported": "Wyeksportowano aplikacje {0} do aplikacji {1}",
+                "notfound": "Nie znaleziono dezinstalatora lub nie można go uruchomić.",
+                "errorcode": "Dezinstalator zakończył działanie z błędem (kod {0}).",
+                "cleanupq": "Aplikacja mogła zostać już usunięta. Usunąć ten wpis z listy MakuTweakera i rejestru Windows?",
+                "removed": "Usunięto pozostały wpis: {0}",
+                "removefail": "Nie można usunąć wpisu rejestru. Uruchom MakuTweakera jako administrator.",
+                "uninstalled": "Odinstalowano: {0}",
+                "locationna": "Lokalizacja pliku nie jest dostępna dla tej aplikacji.",
+                "hiddenpub_none": "Ukryci wydawcy: brak",
+                "hiddenpub": "Ukryci wydawcy ({0}): {1}",
+                "sort_az": "Imię (A–Z)",
+                "sort_za": "Imię (Z–A)",
+                "sort_new": "Najpierw zainstalowano najnowsze",
+                "sort_old": "Najpierw zainstalowano najstarsze",
+                "col_name": "Zastosowanie",
+                "col_publisher": "Wydawca",
+                "col_date": "Data instalacji",
+                "col_version": "Wersja"
+            }
+        },
+        "startup": {
+            "main": {
+                "label": "Autostart",
+                "search": "Wyszukaj elementy startowe",
+                "sortname": "Sortuj według nazwy",
+                "sortstatus": "Sortuj według stanu",
+                "add": "Dodaj aplikację",
+                "refresh": "Odśwież",
+                "delete": "Usuń z uruchamiania",
+                "openloc": "Otwórz lokalizację pliku",
+                "enabled": "Włączone",
+                "disabled": "Niepełnosprawny",
+                "loading": "Zbieranie elementów startowych…",
+                "status": "Elementy startowe: {0}",
+                "added": "Dodano do uruchamiania: {0}",
+                "addshortcut": "Dodano skrót do uruchamiania: {0}",
+                "locationna": "Lokalizacja pliku nie jest dostępna dla tego elementu.",
+                "srcd_store": "Sklep Microsoftu",
+                "srcd_folder": "Folder użytkownika",
+                "srcd_allfolder": "Folder Wszyscy użytkownicy",
+                "srcd_useronce": "Użytkownik (raz)",
+                "srcd_allonce": "Wszyscy użytkownicy (raz)",
+                "srcd_all": "Wszyscy użytkownicy",
+                "srcd_all32": "Wszyscy użytkownicy (32-bitowy)"
+            }
+        },
+        "wininfo": {
+            "main": {
+                "copyhint": "Kliknij kartę, aby skopiować jej wartość. Przytrzymaj klawisz Ctrl i kliknij kilka kart, a następnie naciśnij klawisze Ctrl+C, aby skopiować je razem.",
+                "label": "Informacje o Windowsie",
+                "status_on": "Włączone",
+                "status_off": "Niepełnosprawny",
+                "name": "System operacyjny",
+                "version": "Wersja",
+                "edition": "Wydanie",
+                "build": "Buduj",
+                "install_date": "Data instalacji",
+                "activation": "Stan aktywacji",
+                "locale_header": "Ustawienia regionalne",
+                "isolation_header": "Wirtualizacja i izolacja",
+                "protection_header": "Komponenty ochrony",
+                "language": "Język systemu",
+                "region": "Region",
+                "timezone": "Strefa czasowa",
+                "activated": "Aktywowano",
+                "not_activated": "Nieaktywowany",
+                "unknown": "Nieznany",
+                "not_supported": "Nieobsługiwane",
+                "present": "Obecny",
+                "working": "Pracujący",
+                "status_off_or_not_found": "Nie znaleziono/wyłączono",
+                "on_enforced": "Włączone (wymuszone)",
+                "on_audit": "Tryb audytu (Audyt)",
+                "on_not_working": "Włączone (ale nie działa)",
+                "on_realtime": "Włączone (w czasie rzeczywistym)",
+                "coreisol": "Izolacja rdzenia",
+                "uac": "Kontrola konta użytkownika (UAC)",
+                "uac_off_no_prompt": "(Brak wzniesienia) Wyłączone",
+                "uac_medium": "Średni (poziom {0})"
+            }
+        },
+        "monitoring": {
+            "main": {
+                "CPU": "Procesor",
+                "GPU": "GPU",
+                "RAM": "RAM",
+                "Network": "Sieć",
+                "Disk": "Napędy",
+                "fetching": "Wykrywanie...",
+                "allnetwork": "Wszystkie karty sieciowe",
+                "alldrives": "Wszystkie dyski",
+                "other": "Inne",
+                "unknown": "Nieznany",
+                "sdc": "Karta SD",
+                "show": "Pokaż",
+                "hide": "Ukryj",
+                "cpuusage": "Użycie procesora",
+                "cpufreq": "Częstotliwość",
+                "proccount": "Procesy",
+                "uptime": "Czas pracy",
+                "gpuusage": "Użycie GPU",
+                "gpumem": "Użycie pamięci GPU",
+                "gpucod": "Użycie kodera",
+                "ram": "Wykorzystanie pamięci",
+                "rampafi": "Plik strony",
+                "netload": "Pobierz",
+                "netusage": "Prześlij",
+                "ipv4": "Adres IPv4",
+                "ipad": "Zewnętrzny adres IP",
+                "mac": "Adres MAC",
+                "diskusage": "Aktywność dysku",
+                "readspeed": "Przeczytaj Prędkość",
+                "writespeed": "Szybkość zapisu",
+                "capacity": "Pojemność",
+                "freespace": "Wolna przestrzeń",
+                "typedisk": "Typ dysku",
+                "totalwrites": "Razem pisze",
+                "totalreads": "Całkowita liczba odczytów",
+                "state": "Stan",
+                "cpu_all": "Ogólny wykres",
+                "cpu_cores": "Podstawowy wykres",
+                "cpu_threads": "Wykres wątku",
+                "temp": "Temperatura",
+                "tdp": "TDP"
             }
         }
-        }
     }
+}

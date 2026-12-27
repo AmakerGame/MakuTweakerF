@@ -50,7 +50,11 @@
                 "e8b": "Sửa lỗi",
                 "driveslabel": "Ẩn ký tự ổ đĩa trong mục 'This PC'",
                 "choose": "Chọn",
-                "showall": "Hiển thị tất cả ký tự"
+                "showall": "Hiển thị tất cả ký tự",
+                "quickfreq": "Ẩn các thư mục thường dùng trong Quick Access",
+                "checkboxes": "Sử dụng hộp kiểm để chọn mục",
+                "recdocs": "Tắt lịch sử tài liệu gần đây",
+                "confirmdel": "Hiển thị hộp thoại xác nhận khi xóa tệp"
             },
             "status": {
                 "hdInfo1": "Chọn các ký tự ổ đĩa bạn muốn ẩn.",
@@ -88,7 +92,9 @@
                 "wu6b": "Chặn",
                 "wu6u": "Mở khóa",
                 "status": "Đang dọn dẹp bộ nhớ cache của Windows Update... Quá trình này có thể mất một chút thời gian.",
-                "statusdis": "Đang thay đổi trạng thái của Windows Update... Quá trình này có thể mất một chút thời gian."
+                "statusdis": "Đang thay đổi trạng thái của Windows Update... Quá trình này có thể mất một chút thời gian.",
+                "wu7": "Tắt gửi dữ liệu chẩn đoán tùy chọn",
+                "wu8": "Chặn tải xuống thành phần OEM trong Windows Update"
             }
         },
         "uwp": {
@@ -121,8 +127,12 @@
                 "suredialogT1": "Bạn đã chọn gỡ cài đặt",
                 "suredialogT2": "bằng MakuTweaker.",
                 "suredialogT3": "Bạn cần hiểu rằng ứng dụng này sẽ không thể khôi phục lại hệ thống,\nvà các tác vụ liên quan đến các thành phần này có thể không ổn định.",
-                "suredialogT4": "Để tiếp tục, hãy nhập ILOVEMAKUTWEAKER vào ô văn bản và nhấn OK.",
-                "suredialogNS": "Hủy"
+                "suredialogT4": "Để tiếp tục, nhập DELETE vào hộp văn bản và nhấn OK.",
+                "suredialogNS": "Hủy",
+                "selectall": "Chọn tất cả",
+                "removexbox": "Đồng thời xóa tất cả các thành phần Xbox",
+                "u38": "sổ ghi chú",
+                "u39": "Máy tính"
             },
             "status": {
                 "noapps": "Bạn chưa chọn ứng dụng nào để gỡ cài đặt.",
@@ -198,7 +208,10 @@
                 "oldbootloader": "Bật trình khởi động hệ thống cũ",
                 "advancedboot": "Tùy chọn nâng cao mỗi khi khởi động hệ thống",
                 "swap": "Tắt tệp hoán đổi (Swap file)",
-                "ttl": "Bật vượt giới hạn chia sẻ Internet (TTL 65)"
+                "ttl": "Bật vượt giới hạn chia sẻ Internet (TTL 65)",
+                "hags": "Bật Lập lịch GPU tăng tốc phần cứng (HAGS)",
+                "sitebantitle": "Chặn các trang web và tên miền cụ thể",
+                "sitebanopen": "Mở"
             }
         },
         "sr": {
@@ -220,7 +233,20 @@
                 "smartscreen": "Tắt Smart Screen",
                 "chkdsk": "Đặt thời gian chờ cho Chkdsk là 1 phút",
                 "reportbutton": "Báo cáo",
-                "telemetry": "Tắt toàn bộ telemetry và theo dõi trong hệ thống"
+                "telemetry": "Tắt toàn bộ telemetry và theo dõi trong hệ thống",
+                "shadercache": "Làm sạch bộ đệm GPU shader (NVIDIA, AMD, Intel, Direct3D)",
+                "longpaths": "Xóa giới hạn độ dài đường dẫn 255 ký tự",
+                "transfer": "Di chuyển dữ liệu người dùng sang ổ đĩa khác",
+                "transferinfo": "Màn hình nền, Tài liệu, Hình ảnh, Video và Tải xuống sẽ được chuyển đến thư mục đã chọn.",
+                "choosefolder": "Chọn thư mục",
+                "movedata": "Di chuyển dữ liệu",
+                "totalprogress": "Tổng tiến độ",
+                "categoryprogress": "Danh mục hiện tại",
+                "notarget": "Chọn một thư mục đích đầu tiên.",
+                "pipcache": "Xóa bộ nhớ đệm pip",
+                "status": "Đang xóa bộ nhớ đệm... Quá trình này có thể mất chút thời gian.",
+                "recyclebinlabel": "Thùng rác trống",
+                "thumbcachelabel": "Làm sạch bộ đệm hình thu nhỏ"
             },
             "status": {
                 "uacwarn": "Khi bật tùy chọn \"Tắt kiểm soát tài khoản người dùng (UAC)\", tính năng kéo thả (Drag-and-Drop) trên thanh tác vụ sẽ ngừng hoạt động trên Windows 11. MakuTweaker không liên quan đến vấn đề này. Bạn có thực sự muốn tiếp tục?"
@@ -233,7 +259,9 @@
                 "minb": "Hiệu suất tối thiểu",
                 "maxb": "Hiệu suất tối đa",
                 "info": "Với MakuTweaker, bạn có thể tăng thời lượng pin cho laptop bằng cách giới hạn mức năng lượng của CPU.\nTrên máy tính để bàn, điều này giúp giảm nhiệt độ, tiêu thụ điện năng và tiếng ồn quạt, giúp hệ thống ổn định hơn.\nPhần trăm càng thấp, hiệu suất càng giảm nhưng thời lượng pin càng dài.\nCó thể sau khi rút sạc laptop, bạn sẽ cần thiết lập lại giới hạn.",
-                "flyout": "Giới hạn hiệu suất CPU được đặt ở mức "
+                "flyout": "Giới hạn hiệu suất CPU được đặt ở mức ",
+                "sleeptimeout": "Vô hiệu hóa thời gian chờ màn hình và ngủ",
+                "ultperf": "Kích hoạt gói năng lượng \"Hiệu suất tối ưu\""
             }
         },
         "per": {
@@ -306,7 +334,50 @@
                 "modeln": "Mẫu",
                 "allvram": "Tổng bộ nhớ video",
                 "devicemanu": "Nhà sản xuất thiết bị",
-                "tooltip": "Nhấn F5 hoặc Ctrl+S để lưu nội dung trang dưới dạng tệp TXT."
+                "tooltip": "Nhấn F5 hoặc Ctrl+S để lưu nội dung trang dưới dạng tệp TXT.",
+                "gpubench": "Điểm chuẩn GPU",
+                "gpubenchrun": "Chạy điểm chuẩn GPU: 3 lần tính toán + 3 bài kiểm tra bộ nhớ…",
+                "gpubenchfail": "Điểm chuẩn GPU không thành công",
+                "png": "Xuất thông số kỹ thuật dưới dạng PNG",
+                "smart": "S.M.A.R.T.",
+                "smartunavail": "S.M.A.R.T. dữ liệu không có sẵn cho ổ đĩa này",
+                "exporttitle": "Xuất thông số kỹ thuật của PC dưới dạng hình ảnh",
+                "exportdesc": "Hình ảnh được vẽ trên bản sao mờ của hình nền máy tính của bạn.",
+                "ratio": "tỷ lệ khung hình",
+                "ratio169": "16:9 (1920×1080)",
+                "ratio11": "1:1 (1080×1080)",
+                "include": "Những gì cần bao gồm",
+                "copyonly": "Chỉ sao chép ảnh vào clipboard (không lưu file)",
+                "cancel": "Hủy bỏ",
+                "export": "Xuất khẩu",
+                "cat_all": "Tất cả 5 loại",
+                "cat_cpu": "Chỉ bộ xử lý",
+                "cat_ram": "Chỉ bộ nhớ",
+                "cat_mb": "Chỉ bo mạch chủ",
+                "cat_gpu": "Chỉ đồ họa / video",
+                "cat_storage": "Chỉ lưu trữ",
+                "allstorage": "Tổng dung lượng lưu trữ",
+                "loading": "Đang truy xuất thông tin về thông số kỹ thuật PC của bạn… Quá trình này sẽ không mất quá một phút.",
+                "freespace": "miễn phí:",
+                "gputype": "Loại bộ nhớ video:",
+                "ratingtitle": "Đánh giá thông số kỹ thuật",
+                "ratingrate": "Điểm tổng thể",
+                "systemdisk": "Ổ đĩa hệ thống:",
+                "testdisk": "Kiểm tra tốc độ ổ đĩa",
+                "testdiskloading": "Đang chạy Kiểm tra tốc độ đĩa... Nếu ổ đĩa chậm, quá trình này có thể mất một chút thời gian.",
+                "testdiskstop": "Dừng kiểm tra",
+                "driverversion": "Phiên bản trình điều khiển:",
+                "driverdate": "Ngày lái xe:",
+                "disktype": "Loại ổ đĩa:",
+                "ramstickspeed": "Tốc độ:",
+                "displtitle": "Màn hình",
+                "resolution": "Độ phân giải:",
+                "refreshrate": "Tốc độ làm mới:",
+                "monitormodel": "Mẫu màn hình:",
+                "dispnoname": "Màn hình tích hợp",
+                "save": "Lưu báo cáo thông số kỹ thuật đầy đủ của PC vào tệp TXT",
+                "save_done": "Báo cáo thông số kỹ thuật của PC đã được tạo thành công!",
+                "clipboard": "Sao chép báo cáo thông số kỹ thuật PC ngắn vào khay nhớ tạm\n\nĐịnh dạng:\nCPU (Lõi/Luồng)\nRAM (Dung lượng và loại DDR)\nGPU chính (số lượng VRAM)\nModel thiết bị / Bo mạch chủ"
             }
         },
         "pmgr": {
@@ -341,7 +412,25 @@
                 "from300mb": "từ 300 MB",
                 "from500mb": "từ 500 MB",
                 "from1000mb": "từ 1 GB",
-                "from2000mb": "từ 2 GB"
+                "from2000mb": "từ 2 GB",
+                "suspend": "Đình chỉ quá trình",
+                "resume": "Tiếp tục quá trình",
+                "columns": "Cột",
+                "columnstitle": "Cột xử lý",
+                "col_cpu": "Mức sử dụng CPU (%)",
+                "col_mem": "Bộ nhớ",
+                "col_disk": "Hoạt động của đĩa",
+                "col_net": "Hoạt động mạng",
+                "col_pid": "PID",
+                "col_gpu": "sử dụng GPU",
+                "col_vram": "Bộ nhớ video",
+                "monitoring": "Giám sát tài nguyên",
+                "backtoprocess": "Quản lý quy trình",
+                "updspeed": "Tốc độ làm mới thông tin:",
+                "showsysproc": "Hiển thị các quy trình hệ thống và không thể kết thúc",
+                "milisec": "thưa cô.",
+                "search": "Tìm kiếm quy trình",
+                "loading": "Đang tải tiến trình…"
             }
         },
         "myan": {
@@ -352,7 +441,9 @@
                 "howitworks": "Nó hoạt động như thế nào?",
                 "banyandex": "Chặn Yandex",
                 "clear": "Xóa",
-                "makutnah": "Đừng chặn tôi!"
+                "makutnah": "Đừng chặn tôi!",
+                "siteban": "Với MakuTweaker, bạn có thể chặn quyền truy cập vào các trang web cụ thể và toàn bộ miền bằng cơ chế máy chủ được tích hợp trong Windows. Liệt kê chúng trên mỗi dòng và chương trình sẽ tự động áp dụng các hạn chế. Để bỏ chặn một trang web hoặc miền, hãy xóa nó khỏi danh sách và lưu các thay đổi.",
+                "sitebandone": "Danh sách các trang web bị chặn đã được cập nhật thành công."
             }
         },
         "ab": {
@@ -375,7 +466,12 @@
                 "cfg_error": "Đã xảy ra lỗi khi lưu tệp.",
                 "cfg_error1": "Đã xảy ra lỗi khi đọc tệp.",
                 "credL": "Phiên bản:\nÝ tưởng và phát triển:\nBiểu tượng chương trình:\nĐặc biệt cảm ơn:",
-                "atop": "Trang web chính thức"
+                "atop": "Trang web chính thức",
+                "showhiddentabs": "Hiển thị các tab ẩn",
+                "disabletelemetry": "Tắt bộ sưu tập Analytics",
+                "telemetryabt": "Để làm cho chương trình trở nên hữu ích và thuận tiện nhất có thể, MakuTweaker thu thập một lượng nhỏ dữ liệu kỹ thuật: những tab và chỉnh sửa nào bạn sử dụng thường xuyên nhất cũng như kết quả kiểm tra CPU của bạn nếu bạn chạy chúng trong MakuTweaker Benchmark. Những số liệu thống kê này giúp chúng tôi hiểu những tính năng nào cần cải thiện hoặc sửa chữa và những tính năng nào ít được chú ý.\n\nChúng tôi đánh giá cao sự riêng tư của bạn. MakuTweaker không bao giờ thu thập dữ liệu cá nhân của bạn hoặc bất kỳ thông tin nào không liên quan đến hoạt động của chương trình. Chúng tôi chỉ đơn giản muốn hiểu rõ hơn nhu cầu của người dùng để có thể phát triển dự án theo đúng hướng.\n\nNếu bạn không muốn chia sẻ dữ liệu, chỉ cần chọn hộp. Trong trường hợp đó, MakuTweaker sẽ ngừng thu thập số liệu thống kê và sẽ không gửi bất kỳ yêu cầu nào. Quyền riêng tư của bạn vẫn hoàn toàn nằm trong tầm kiểm soát của bạn.",
+                "specialthanks": "Cảm ơn đặc biệt",
+                "specialthankstext": "MarkAdderly (Mark Adderly) — for the idea, the original MakuTweaker program, and for making its source code open.\n\nBruh_SomeBody - để phát triển hệ thống Giám sát Tài nguyên trên trang \"Trình quản lý tác vụ\".\n\nMegicalAmongus - để cải thiện và nâng cao tính năng vô hiệu hóa Windows Update.\n\nMrNikitori - cho biểu tượng ứng dụng.\nMassgrave - dành cho các tập lệnh kích hoạt Windows và Office.\nLave_alpha - để được hỗ trợ triển khai hệ thống phân tích.\n\nThư viện được sử dụng:"
             }
         },
         "tooltips": {
@@ -402,7 +498,149 @@
                 "bing": "Trong Windows 10 và 11, khi tìm kiếm trong Start Menu, hệ thống gợi ý kết quả từ Bing. Nếu tắt, thông tin về tệp tìm thấy sẽ hiển thị ở bên phải.",
                 "MakuTweakerProcessMGR": "Tab \"Quản lý tiến trình\" là giải pháp thay thế tốt nhất cho Task Manager.\n\nCách tiếp cận rất thân thiện: các tiến trình hệ thống không thể kết thúc đã được ẩn đi. Chỉ hiển thị các tiến trình do người dùng khởi chạy.\n\nCác tiến trình được sắp xếp tự động theo mức tiêu thụ tài nguyên. Bạn có thể đặt ngưỡng bộ nhớ tối thiểu để hiển thị - từ 50 MB đến 2 GB. Điều này giúp lọc danh sách để chỉ giữ lại các tiến trình \"nặng\" - ví dụ: phần mềm dựng phim, máy ảo hoặc trò chơi.\n\nTính năng chính của MakuTweaker là ô \"Chỉ hiển thị các tiến trình bị treo\". Nếu một cửa sổ bị treo và chuyển sang màu trắng, bạn có thể lọc để tìm và kết thúc nó nhanh chóng.\n\nNgoài ra, khi nhấn chuột phải vào tiến trình, bạn có thể mở \"Vị trí tệp\". Khi nhấn \"Kết thúc tiến trình\", toàn bộ cây tiến trình sẽ bị đóng.\n\nHệ thống tính toán RAM của MakuTweaker thực tế hơn Task Manager vì nó tính cả tài nguyên hệ thống và bộ nhớ dự trữ mà Task Manager thường ẩn đi.",
                 "MakuTweakerProcessMGR1": "Nhấn nút để mở cửa sổ trợ giúp.",
-                "ttl": "Các nhà mạng di động (như MTS, Beeline, MegaFon, Tele2, Yota) thường chặn hoặc thu phí chia sẻ Internet từ smartphone sang PC. Họ theo dõi qua tham số TTL (Windows mặc định là 128, điện thoại là 64).\nCố định TTL ở mức 65 sẽ khiến giá trị giảm còn 64 khi qua điện thoại, nhà mạng sẽ thấy như đang dùng trên smartphone thay vì PC.\n\nMakuTweaker không đảm bảo điều này sẽ hoạt động 100%.\nĐây là tham số registry phổ biến tại Nga và được người dùng yêu cầu thêm vào."
+                "ttl": "Các nhà mạng di động (như MTS, Beeline, MegaFon, Tele2, Yota) thường chặn hoặc thu phí chia sẻ Internet từ smartphone sang PC. Họ theo dõi qua tham số TTL (Windows mặc định là 128, điện thoại là 64).\nCố định TTL ở mức 65 sẽ khiến giá trị giảm còn 64 khi qua điện thoại, nhà mạng sẽ thấy như đang dùng trên smartphone thay vì PC.\n\nMakuTweaker không đảm bảo điều này sẽ hoạt động 100%.\nĐây là tham số registry phổ biến tại Nga và được người dùng yêu cầu thêm vào.",
+                "hags": "Lập lịch GPU được tăng tốc phần cứng cho phép GPU quản lý bộ nhớ và lập lịch của riêng nó. Yêu cầu khởi động lại cũng như GPU và trình điều khiển được hỗ trợ.",
+                "ultperf": "Kích hoạt gói năng lượng \"Hiệu suất tối ưu\" ẩn. Nó vô hiệu hóa hầu hết các tính năng tiết kiệm năng lượng của CPU, giúp hệ thống phản ứng nhanh hơn và nhanh hơn. Tuy nhiên, điều này cũng làm tăng mức tiêu thụ điện năng và sinh nhiệt. Phù hợp nhất cho máy tính để bàn. Trên máy tính xách tay, nó có thể làm giảm đáng kể tuổi thọ pin."
+            }
+        },
+        "apps": {
+            "main": {
+                "label": "Quản lý ứng dụng",
+                "search": "Tìm kiếm ứng dụng và nhà xuất bản",
+                "uninstall": "Gỡ cài đặt",
+                "openloc": "Mở vị trí tệp",
+                "hidepublisher": "Ẩn tất cả ứng dụng của nhà xuất bản này",
+                "clearhidden": "Hiển thị tất cả nhà xuất bản",
+                "showsystem": "Hiển thị các thành phần hệ thống và mục dịch vụ của Microsoft",
+                "dblclick": "Gỡ cài đặt khi nhấp đúp",
+                "export": "Xuất sang TXT",
+                "refresh": "Làm mới",
+                "loading": "Đang tải các ứng dụng đã cài đặt…",
+                "shown": "Đã hiển thị {0} ứng dụng, tổng cộng có {1} lượt cài đặt",
+                "exported": "Đã xuất {0} ứng dụng sang {1}",
+                "notfound": "Không tìm thấy trình gỡ cài đặt hoặc không thể khởi động được.",
+                "errorcode": "Trình gỡ cài đặt kết thúc với lỗi (mã {0}).",
+                "cleanupq": "Ứng dụng này có thể đã bị xóa. Xóa mục này khỏi danh sách MakuTweaker và sổ đăng ký Windows?",
+                "removed": "Đã xóa mục nhập còn sót lại: {0}",
+                "removefail": "Không thể xóa mục đăng ký. Chạy MakuTweaker với tư cách quản trị viên.",
+                "uninstalled": "Đã gỡ cài đặt: {0}",
+                "locationna": "Vị trí tệp không có sẵn cho ứng dụng này.",
+                "hiddenpub_none": "Nhà xuất bản ẩn: không có",
+                "hiddenpub": "Nhà xuất bản bị ẩn ({0}): {1}",
+                "sort_az": "Tên (A–Z)",
+                "sort_za": "Tên (Z–A)",
+                "sort_new": "Mới nhất được cài đặt đầu tiên",
+                "sort_old": "Cái cũ nhất được cài đặt trước",
+                "col_name": "ứng dụng",
+                "col_publisher": "Nhà xuất bản",
+                "col_date": "Ngày cài đặt",
+                "col_version": "Phiên bản"
+            }
+        },
+        "startup": {
+            "main": {
+                "label": "Tự khởi động",
+                "search": "Tìm kiếm các mục khởi động",
+                "sortname": "Sắp xếp theo tên",
+                "sortstatus": "Sắp xếp theo trạng thái",
+                "add": "Thêm ứng dụng",
+                "refresh": "Làm mới",
+                "delete": "Xóa từ lúc khởi động",
+                "openloc": "Mở vị trí tệp",
+                "enabled": "Đã bật",
+                "disabled": "Đã tắt",
+                "loading": "Đang thu thập các mục khởi động…",
+                "status": "{0} mục khởi động",
+                "added": "Đã thêm vào phần khởi động: {0}",
+                "addshortcut": "Đã thêm lối tắt để khởi động: {0}",
+                "locationna": "Vị trí tệp không có sẵn cho mục này.",
+                "srcd_store": "Cửa hàng Microsoft",
+                "srcd_folder": "Thư mục người dùng",
+                "srcd_allfolder": "Thư mục tất cả người dùng",
+                "srcd_useronce": "Người dùng (một lần)",
+                "srcd_allonce": "Tất cả người dùng (một lần)",
+                "srcd_all": "Tất cả người dùng",
+                "srcd_all32": "Tất cả người dùng (32-bit)"
+            }
+        },
+        "wininfo": {
+            "main": {
+                "copyhint": "Bấm vào một thẻ để sao chép giá trị của nó. Giữ Ctrl và bấm vào nhiều thẻ, sau đó nhấn Ctrl+C để sao chép chúng lại với nhau.",
+                "label": "Thông tin Windows",
+                "status_on": "Đã bật",
+                "status_off": "Đã tắt",
+                "name": "Hệ điều hành",
+                "version": "Phiên bản",
+                "edition": "Phiên bản",
+                "build": "xây dựng",
+                "install_date": "Ngày cài đặt",
+                "activation": "Trạng thái kích hoạt",
+                "locale_header": "Cài đặt khu vực",
+                "isolation_header": "Ảo hóa và cách ly",
+                "protection_header": "Thành phần bảo vệ",
+                "language": "Ngôn ngữ hệ thống",
+                "region": "Vùng",
+                "timezone": "Múi giờ",
+                "activated": "Đã kích hoạt",
+                "not_activated": "Chưa kích hoạt",
+                "unknown": "Không xác định",
+                "not_supported": "Không được hỗ trợ",
+                "present": "hiện tại",
+                "working": "Đang làm việc",
+                "status_off_or_not_found": "Không tìm thấy/Đã tắt",
+                "on_enforced": "Đã bật (Đã thực thi)",
+                "on_audit": "Chế độ kiểm toán (Kiểm toán)",
+                "on_not_working": "Đã bật (nhưng không hoạt động)",
+                "on_realtime": "Đã bật (Thời gian thực)",
+                "coreisol": "Cách ly lõi",
+                "uac": "Kiểm soát tài khoản người dùng (UAC)",
+                "uac_off_no_prompt": "(Không có độ cao) Đã tắt",
+                "uac_medium": "Trung bình (Cấp độ {0})"
+            }
+        },
+        "monitoring": {
+            "main": {
+                "CPU": "CPU",
+                "GPU": "GPU",
+                "RAM": "RAM",
+                "Network": "Mạng",
+                "Disk": "Ổ đĩa",
+                "fetching": "Đang phát hiện...",
+                "allnetwork": "Tất cả các bộ điều hợp mạng",
+                "alldrives": "Tất cả các ổ đĩa",
+                "other": "Khác",
+                "unknown": "Không xác định",
+                "sdc": "Thẻ SD",
+                "show": "Hiển thị",
+                "hide": "Ẩn",
+                "cpuusage": "Sử dụng CPU",
+                "cpufreq": "Tần số",
+                "proccount": "Quy trình",
+                "uptime": "Thời gian hoạt động",
+                "gpuusage": "Sử dụng GPU",
+                "gpumem": "Sử dụng bộ nhớ GPU",
+                "gpucod": "Cách sử dụng bộ mã hóa",
+                "ram": "Sử dụng bộ nhớ",
+                "rampafi": "Tệp trang",
+                "netload": "Tải xuống",
+                "netusage": "Tải lên",
+                "ipv4": "Địa chỉ IPv4",
+                "ipad": "IP bên ngoài",
+                "mac": "Địa chỉ MAC",
+                "diskusage": "Hoạt động của đĩa",
+                "readspeed": "Tốc độ đọc",
+                "writespeed": "Tốc độ ghi",
+                "capacity": "công suất",
+                "freespace": "Không gian trống",
+                "typedisk": "Loại đĩa",
+                "totalwrites": "Tổng số lần viết",
+                "totalreads": "Tổng số lần đọc",
+                "state": "Trạng thái",
+                "cpu_all": "Đồ thị tổng thể",
+                "cpu_cores": "Đồ thị cốt lõi",
+                "cpu_threads": "Biểu đồ chủ đề",
+                "temp": "Nhiệt độ",
+                "tdp": "TDP"
             }
         }
     }

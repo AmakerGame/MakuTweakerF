@@ -49,12 +49,33 @@ namespace MakuTweakerNew
             checkReg();
             LoadLang();
             isLoaded = true;
+            _ = CheckBatteryAsync();
+        }
 
-            if (!HasBattery())
+        private async Task CheckBatteryAsync()
+        {
+            bool has = await Task.Run(() => HasBattery());
+            if (!has)
             {
                 batterylabel.Visibility = Visibility.Collapsed;
                 report.Visibility = Visibility.Collapsed;
             }
+        }
+
+        private void ApplyNewLocalization()
+        {
+            var languageCode = Properties.Settings.Default.lang ?? "en";
+            var sr = MainWindow.Localization.LoadLocalization(languageCode, "sr")["main"];
+            string L(string k, string d) => sr.ContainsKey(k) ? sr[k].ToString() : d;
+            shadercachelabel.Text = L("shadercache", "Clean GPU shader cache (NVIDIA, AMD, Intel, Direct3D)");
+            shadercache.Content = L("b2", "Clean");
+            transferlabel.Text = L("transfer", "Move user data to another drive");
+            transferinfo.Text = L("transferinfo", "Desktop, Documents, Pictures, Videos and Downloads will be moved to the selected folder.");
+            chooseFolder.Content = L("choosefolder", "Choose folder");
+            transferTarget.Text = L("notarget", "No folder selected");
+            totalProgressText.Text = L("totalprogress", "Total progress");
+            categoryProgressText.Text = L("categoryprogress", "Current category");
+            startTransfer.Content = L("movedata", "Move data");
         }
 
         private async void UpdateTempSizeLabel()
@@ -70,7 +91,7 @@ namespace MakuTweakerNew
                 return GetDirectorySize(dir1) + GetDirectorySize(dir2);
             });
 
-            if (sizeBytes < 104857600)
+            if (sizeBytes < 52428800)
             {
                 tempFullPanel.Visibility = Visibility.Collapsed;
             }
@@ -97,7 +118,7 @@ namespace MakuTweakerNew
                 return GetDirectorySize(pipDir);
             });
 
-            if (sizeBytes < 104857600)
+            if (sizeBytes < 52428800)
             {
                 pipFullPanel.Visibility = Visibility.Collapsed;
             }
@@ -321,6 +342,9 @@ namespace MakuTweakerNew
             UpdatePipSizeLabel();
             UpdateRecycleBinSizeLabel();
             UpdateThumbCacheSizeLabel();
+            UpdateShaderCacheSizeLabel();
+            InitTransferCategories();
+            ApplyNewLocalization();
 
             SetBtn(sfc, sr["main"]["b2"], applied);
             SetBtn(dism, sr["main"]["b2"], applied);
@@ -389,6 +413,7 @@ namespace MakuTweakerNew
                           || (Registry.CurrentUser.OpenSubKey(@"Control Panel\Accessibility\Keyboard Response")?.GetValue("Flags")?.Equals("122") ?? false);
 
                 bing.IsOn = Registry.CurrentUser.OpenSubKey(@"Software\Policies\Microsoft\Windows\Explorer")?.GetValue("DisableSearchBoxSuggestions")?.Equals(1) ?? false;
+                longpaths.IsOn = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Control\FileSystem")?.GetValue("LongPathsEnabled")?.Equals(1) ?? false;
             }
             catch (Exception ex)
             {
@@ -621,7 +646,7 @@ namespace MakuTweakerNew
 
             long sizeBytes = await Task.Run(computeSize);
 
-            if (sizeBytes < 104857600)
+            if (sizeBytes < 52428800)
             {
                 panel.Visibility = Visibility.Collapsed;
             }
@@ -688,8 +713,21 @@ namespace MakuTweakerNew
                 {
                     try { proc.Kill(); } catch { }
                 }
+                System.Threading.Thread.Sleep(700);
+                Process.Start("explorer.exe");
             }
             catch { }
+        }
+
+        [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
+        private static extern int SHQueryRecycleBin(string pszRootPath, ref SHQUERYRBINFO pSHQueryRBInfo);
+
+        [StructLayout(LayoutKind.Sequential, Pack = 1)]
+        private struct SHQUERYRBINFO
+        {
+            public int cbSize;
+            public long i64Size;
+            public long i64NumItems;
         }
 
         private void UpdateRecycleBinSizeLabel()
@@ -700,13 +738,228 @@ namespace MakuTweakerNew
                 {
                     try
                     {
-                        if (drive.IsReady && drive.DriveType == DriveType.Fixed)
-                            total += GetDirectorySize(Path.Combine(drive.Name, "$Recycle.Bin"));
+                        if (!drive.IsReady || (drive.DriveType != DriveType.Fixed && drive.DriveType != DriveType.Removable)) continue;
+                        var info = new SHQUERYRBINFO { cbSize = Marshal.SizeOf<SHQUERYRBINFO>() };
+                        if (SHQueryRecycleBin(drive.Name, ref info) == 0 && info.i64Size > 0)
+                            total += info.i64Size;
                     }
                     catch { }
                 }
                 return total;
             });
+
+        private void UpdateShaderCacheSizeLabel()
+            => UpdateSizeLabel(shadercacheSizeRing, shadercacheSizeText, shadercacheFullPanel, () => GetShaderCacheDirs().Sum(d => GetDirectorySize(d)));
+
+        private static string[] GetShaderCacheDirs()
+        {
+            string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            string programData = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
+            return new[]
+            {
+                Path.Combine(local, "NVIDIA", "DXCache"),
+                Path.Combine(local, "NVIDIA", "GLCache"),
+                Path.Combine(programData, "NVIDIA Corporation", "NV_Cache"),
+                Path.Combine(local, "AMD", "DxcCache"),
+                Path.Combine(local, "AMD", "GLCache"),
+                Path.Combine(local, "Intel", "ShaderCache"),
+                Path.Combine(local, "D3DSCache")
+            };
+        }
+
+        private async void shadercache_Click(object sender, RoutedEventArgs e)
+        {
+            var languageCode = Properties.Settings.Default.lang ?? "en";
+            var sr = MainWindow.Localization.LoadLocalization(languageCode, "sr");
+            t.Text = sr["main"]["status"];
+            if (mw != null) mw.NavigationView_Root.IsEnabled = false;
+            shadercache.IsEnabled = false;
+            loadingPanel.Visibility = Visibility.Visible;
+            FadeIn(loadingPanel, 250);
+            await Task.Delay(250);
+            await Task.Run(() =>
+            {
+                foreach (var dir in GetShaderCacheDirs())
+                {
+                    try
+                    {
+                        if (!Directory.Exists(dir)) continue;
+                        foreach (var f in Directory.GetFiles(dir, "*", SearchOption.AllDirectories))
+                            try { File.Delete(f); } catch { }
+                    }
+                    catch { }
+                }
+            });
+            FadeOut(loadingPanel, 250);
+            await Task.Delay(250);
+            loadingPanel.Visibility = Visibility.Collapsed;
+            if (mw != null) mw.NavigationView_Root.IsEnabled = true;
+            MarkApplied(shadercache);
+            UpdateShaderCacheSizeLabel();
+        }
+
+        private void longpaths_Toggled(object sender, RoutedEventArgs e)
+        {
+            if (!isLoaded) return;
+            try
+            {
+                Registry.LocalMachine.CreateSubKey(@"SYSTEM\CurrentControlSet\Control\FileSystem")
+                    .SetValue("LongPathsEnabled", longpaths.IsOn ? 1 : 0, RegistryValueKind.DWord);
+                mw.RebootNotify(1);
+            }
+            catch { }
+        }
+
+        private string _transferTargetDir = "";
+        private readonly Dictionary<string, System.Windows.Controls.CheckBox> _transferChecks = new Dictionary<string, System.Windows.Controls.CheckBox>();
+
+        private void InitTransferCategories()
+        {
+            if (categoryPanel.Children.Count > 0) return;
+            string[] cats = { "Desktop", "Documents", "Pictures", "Videos", "Downloads" };
+            var panel = new WrapPanel();
+            foreach (var cat in cats)
+            {
+                var cb = new System.Windows.Controls.CheckBox { Content = cat, IsChecked = true, Margin = new Thickness(0, 0, 16, 0), FontSize = 14 };
+                _transferChecks[cat] = cb;
+                panel.Children.Add(cb);
+            }
+            categoryPanel.Children.Add(panel);
+        }
+
+        private void chooseFolder_Click(object sender, RoutedEventArgs e)
+        {
+            var dlg = new Microsoft.Win32.OpenFolderDialog
+            {
+                Title = "Select a folder for user data",
+                Multiselect = false
+            };
+            if (dlg.ShowDialog() == true)
+            {
+                _transferTargetDir = dlg.FolderName;
+                transferTarget.Text = _transferTargetDir;
+            }
+        }
+
+        private static (string source, string regName, string regValue) GetCategoryInfo(string category)
+        {
+            string profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            string reg = @"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders";
+            return category switch
+            {
+                "Desktop" => (Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), reg, "Desktop"),
+                "Documents" => (Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), reg, "Personal"),
+                "Pictures" => (Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), reg, "My Pictures"),
+                "Videos" => (Environment.GetFolderPath(Environment.SpecialFolder.MyVideos), reg, "My Video"),
+                "Downloads" => (Path.Combine(profile, "Downloads"), reg, "{374DE290-123F-4565-9164-39C4925E467B}"),
+                _ => ("", reg, "")
+            };
+        }
+
+        private async void startTransfer_Click(object sender, RoutedEventArgs e)
+        {
+            InitTransferCategories();
+            if (string.IsNullOrWhiteSpace(_transferTargetDir) || !Directory.Exists(_transferTargetDir))
+            {
+                iNKORE.UI.WPF.Modern.Controls.MessageBox.Show(MainWindow.Localization.LoadLocalization(Properties.Settings.Default.lang ?? "en", "sr")["main"]["notarget"]?.ToString() ?? "Choose a target folder first.", "MakuTweaker", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            var cats = _transferChecks.Where(kv => kv.Value.IsChecked == true).Select(kv => kv.Key).ToList();
+            if (cats.Count == 0) return;
+
+            var plan = new List<(string cat, string src, string dst, string regName, string regValue)>();
+            foreach (var cat in cats)
+            {
+                var info = GetCategoryInfo(cat);
+                if (string.IsNullOrEmpty(info.source) || !Directory.Exists(info.source)) continue;
+                string dst = Path.Combine(_transferTargetDir, cat);
+                if (string.Equals(Path.GetFullPath(info.source).TrimEnd('\\'), Path.GetFullPath(dst).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)) continue;
+                plan.Add((cat, info.source, dst, info.regName, info.regValue));
+            }
+            if (plan.Count == 0)
+            {
+                iNKORE.UI.WPF.Modern.Controls.MessageBox.Show("Nothing to move: the source folders are empty or already in the selected location.", "MakuTweaker", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            startTransfer.IsEnabled = false;
+            if (mw != null) mw.RebootNotify(1);
+
+            int completed = 0;
+            double totalBytesAll = 0;
+            var sizes = new Dictionary<string, long>();
+            await Task.Run(() =>
+            {
+                foreach (var p in plan)
+                {
+                    long s = 0;
+                    try { s = GetDirectorySize(p.src); } catch { }
+                    sizes[p.cat] = s;
+                }
+            });
+            totalBytesAll = Math.Max(1, sizes.Values.Sum());
+            double doneBefore = 0;
+
+            foreach (var p in plan)
+            {
+                categoryProgressText.Text = string.Format(Properties.Settings.Default.lang == "ru" ? "Перенос: {0}…" : Properties.Settings.Default.lang == "uk" ? "Перенесення: {0}…" : "Moving {0}…", p.cat);
+                transferCategoryBar.Value = 0;
+                long catSize = Math.Max(1, sizes[p.cat]);
+                long doneCat = 0;
+                double before = doneBefore;
+                string src = p.src, dst = p.dst;
+                string cat = p.cat;
+                try
+                {
+                    await Task.Run(() =>
+                    {
+                        Directory.CreateDirectory(dst);
+                        foreach (var file in Directory.GetFiles(src, "*", SearchOption.AllDirectories))
+                        {
+                            string rel = file.Substring(src.Length).TrimStart('\\');
+                            string targetFile = Path.Combine(dst, rel);
+                            Directory.CreateDirectory(Path.GetDirectoryName(targetFile));
+                            if (File.Exists(targetFile)) File.Delete(targetFile);
+                            try
+                            {
+                                File.Move(file, targetFile);
+                            }
+                            catch
+                            {
+                                File.Copy(file, targetFile, true);
+                                File.Delete(file);
+                            }
+                            long len = 0;
+                            try { len = new FileInfo(targetFile).Length; } catch { }
+                            doneCat += len;
+                            double pct = Math.Min(100, (double)doneCat / catSize * 100);
+                            Dispatcher.Invoke(() =>
+                            {
+                                transferCategoryBar.Value = pct;
+                                transferTotalBar.Value = Math.Min(100, (before + doneCat) / totalBytesAll * 100);
+                            });
+                        }
+                        try
+                        {
+                            Registry.CurrentUser.CreateSubKey(p.regName)?.SetValue(p.regValue, dst, RegistryValueKind.ExpandString);
+                        }
+                        catch { }
+                    });
+                }
+                catch (Exception ex)
+                {
+                    iNKORE.UI.WPF.Modern.Controls.MessageBox.Show($"{cat}: {ex.Message}", "MakuTweaker", MessageBoxButton.OK, MessageBoxImage.Warning);
+                }
+                doneBefore += sizes[p.cat];
+                completed++;
+                transferTotalBar.Value = Math.Min(100, doneBefore / totalBytesAll * 100);
+            }
+
+            startTransfer.IsEnabled = true;
+            transferCategoryBar.Value = 100;
+            transferTotalBar.Value = 100;
+            categoryProgressText.Text = string.Format(Properties.Settings.Default.lang == "ru" ? "Перенесено папок: {0} из {1}. Перезапустите Проводник." : Properties.Settings.Default.lang == "uk" ? "Перенесено тек: {0} з {1}. Перезапустіть Провідник." : "Moved {0} of {1} folders. Restart Windows Explorer to apply.", completed, plan.Count);
+        }
 
         private void UpdateThumbCacheSizeLabel()
             => UpdateSizeLabel(thumbcacheSizeRing, thumbcacheSizeText, thumbcacheFullPanel, () =>

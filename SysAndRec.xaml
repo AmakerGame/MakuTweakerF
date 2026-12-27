@@ -1,4 +1,5 @@
 ﻿<Page x:Class="MakuTweakerNew.SysAndRec"
+      KeepAlive="True"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -240,6 +241,48 @@
                             <DataTemplate />
                         </ui:ToggleSwitch.HeaderTemplate>
                     </ui:ToggleSwitch>
+                </StackPanel>
+
+                <StackPanel Margin="24,10,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding Header, ElementName=longpaths}" FontSize="18" VerticalAlignment="Center"/>
+                        <controls:Button Content="?" Width="18" Height="18" Margin="8,0,0,0" FontSize="12" Padding="0" VerticalAlignment="Center" ToolTipService.InitialShowDelay="100">
+                            <controls:Button.ToolTip>
+                                <ToolTip MaxWidth="500" Content="Removes the 260-character path length limit for Win32 applications (LongPathsEnabled). Requires a reboot."/>
+                            </controls:Button.ToolTip>
+                        </controls:Button>
+                    </StackPanel>
+                    <ui:ToggleSwitch x:Name="longpaths" FontSize="18" Header="Remove the 255 character path length limit" Toggled="longpaths_Toggled" Margin="0,0,0,15">
+                        <ui:ToggleSwitch.HeaderTemplate>
+                            <DataTemplate />
+                        </ui:ToggleSwitch.HeaderTemplate>
+                    </ui:ToggleSwitch>
+                </StackPanel>
+
+                <StackPanel x:Name="shadercacheFullPanel" Margin="24,10,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="shadercachelabel" Text="Clean GPU shader cache (NVIDIA, AMD, Intel, Direct3D)" FontSize="18"/>
+                        <ui:ProgressRing x:Name="shadercacheSizeRing" IsActive="True" Width="16" Height="16" Margin="10,0,0,0" Visibility="Visible" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="shadercacheSizeText" FontSize="18" Visibility="Collapsed" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                        <controls:Button x:Name="shadercache" Padding="20,5" Content="Clean" Height="28" Click="shadercache_Click"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Margin="24,14,0,15">
+                    <TextBlock x:Name="transferlabel" Text="Move user data to another drive" FontSize="18"/>
+                    <TextBlock x:Name="transferinfo" Text="Desktop, Documents, Pictures, Videos and Downloads will be moved to the selected folder." FontSize="13" Opacity="0.7" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
+                        <controls:Button x:Name="chooseFolder" Content="Choose folder" Height="28" Padding="20,5" Click="chooseFolder_Click"/>
+                        <TextBlock x:Name="transferTarget" VerticalAlignment="Center" Margin="10,0,0,0" FontSize="13" Text="No folder selected"/>
+                    </StackPanel>
+                    <StackPanel x:Name="categoryPanel" Margin="0,8,0,0"/>
+                    <TextBlock x:Name="totalProgressText" Text="Total progress" FontSize="13" Margin="0,8,0,2"/>
+                    <ProgressBar x:Name="transferTotalBar" Height="6" Minimum="0" Maximum="100" Value="0"/>
+                    <TextBlock x:Name="categoryProgressText" Text="Current category" FontSize="13" Margin="0,6,0,2"/>
+                    <ProgressBar x:Name="transferCategoryBar" Height="6" Minimum="0" Maximum="100" Value="0"/>
+                    <controls:Button x:Name="startTransfer" Content="Move data" Height="28" Padding="20,5" Margin="0,8,0,0" HorizontalAlignment="Left" Click="startTransfer_Click"/>
                 </StackPanel>
             </StackPanel>
         </ScrollViewer>

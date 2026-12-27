@@ -50,7 +50,11 @@
                 "e8b": "Düzəlt",
                 "driveslabel": "'Bu PC' bölməsində disk hərflərini gizlət",
                 "choose": "Seç",
-                "showall": "Bütün hərfləri göstər"
+                "showall": "Bütün hərfləri göstər",
+                "quickfreq": "Tez Girişdə Tez-tez İstifadə olunan Qovluqları Gizlədin",
+                "checkboxes": "Elementləri seçmək üçün Yoxlama qutularından istifadə edin",
+                "recdocs": "Son Sənədlər Tarixçəsini deaktiv edin",
+                "confirmdel": "Faylları Silərkən Təsdiq Dialoqunu göstərin"
             },
             "status": {
                 "hdInfo1": "Gizlətmək istədiyiniz disk hərflərini seçin.",
@@ -88,7 +92,9 @@
                 "wu6b": "Blokla",
                 "wu6u": "Kilidi açmaq",
                 "status": "Windows Update keşi təmizlənir... Bu bir az vaxt apara bilər.",
-                "statusdis": "Windows Update mərkəzinin vəziyyəti dəyişdirilir... Bu bir az vaxt apara bilər."
+                "statusdis": "Windows Update mərkəzinin vəziyyəti dəyişdirilir... Bu bir az vaxt apara bilər.",
+                "wu7": "Əlavə diaqnostik məlumatların göndərilməsini deaktiv edin",
+                "wu8": "Windows Update-də OEM komponentinin endirilməsini bloklayın"
             }
         },
         "uwp": {
@@ -121,8 +127,12 @@
                 "suredialogT1": "Siz silmək üçün seçdiniz",
                 "suredialogT2": "MakuTweaker vasitəsilə.",
                 "suredialogT3": "Anlamalısınız ki, bu tətbiqi sistemə geri qaytarmaq mümkün olmayacaq və bu komponentlərlə bağlı işlər qeyri-sabit ola bilər.",
-                "suredialogT4": "Davam etmək üçün mətn sahəsinə ILOVEMAKUTWEAKER daxil edin və OK düyməsinə basın.",
-                "suredialogNS": "Ləğv et"
+                "suredialogT4": "Davam etmək üçün mətn qutusuna DELETE yazın və OK düyməsini basın.",
+                "suredialogNS": "Ləğv et",
+                "selectall": "Hamısını seçin",
+                "removexbox": "Həmçinin bütün Xbox komponentlərini çıxarın",
+                "u38": "Notepad",
+                "u39": "Kalkulyator"
             },
             "status": {
                 "noapps": "Silmək üçün tətbiq seçməmisiniz.",
@@ -198,7 +208,10 @@
                 "oldbootloader": "Köhnə sistem yükləyicisini aktivləşdir",
                 "advancedboot": "Hər sistem yüklənməsində əlavə parametrlər",
                 "swap": "Səhifələmə faylını (swap) söndür",
-                "ttl": "İnternet paylaşımı məhdudiyyətlərini keçməyi aktivləşdir (TTL 65)"
+                "ttl": "İnternet paylaşımı məhdudiyyətlərini keçməyi aktivləşdir (TTL 65)",
+                "hags": "Hardware-Sürətləndirilmiş GPU Planlaşdırmasını (HAGS) aktivləşdirin",
+                "sitebantitle": "Xüsusi veb saytları və domenləri bloklayın",
+                "sitebanopen": "Açıq"
             }
         },
         "sr": {
@@ -220,7 +233,20 @@
                 "smartscreen": "Smart Screen-i söndür",
                 "chkdsk": "Chkdsk üçün taym-autu 1 dəqiqəyə təyin et",
                 "reportbutton": "Hesabat",
-                "telemetry": "Sistemdə bütün telemetriya və izləməni söndür"
+                "telemetry": "Sistemdə bütün telemetriya və izləməni söndür",
+                "shadercache": "GPU shader keşini təmizləyin (NVIDIA, AMD, Intel, Direct3D)",
+                "longpaths": "255 simvollu yol uzunluğu limitini silin",
+                "transfer": "İstifadəçi məlumatlarını başqa diskə köçürün",
+                "transferinfo": "İş masası, Sənədlər, Şəkillər, Videolar və Yükləmələr seçilmiş qovluğa köçürüləcək.",
+                "choosefolder": "Qovluq seçin",
+                "movedata": "Məlumatı köçürün",
+                "totalprogress": "Ümumi tərəqqi",
+                "categoryprogress": "Cari kateqoriya",
+                "notarget": "Əvvəlcə hədəf qovluğu seçin.",
+                "pipcache": "Pip Cache-i təmizləyin",
+                "status": "Keş təmizlənir... Bu bir az vaxt apara bilər.",
+                "recyclebinlabel": "Zibil qutusunu boşaldın",
+                "thumbcachelabel": "Miniatür önbelleğini təmizləyin"
             },
             "status": {
                 "uacwarn": "\"İstifadəçi hesabı nəzarətini (UAC) söndür\" funksiyasını aktivləşdirdikdə, Windows 11-də tapşırıq panelində sürüklə-burax (Drag-and-Drop) funksiyası işləmir. MakuTweaker-in bu problemlə əlaqəsi yoxdur. Həqiqətən davam etmək istəyirsiniz?"
@@ -233,7 +259,9 @@
                 "minb": "Min. məhsuldarlıq",
                 "maxb": "Maks. məhsuldarlıq",
                 "info": "MakuTweaker vasitəsilə prosessorun güc səviyyəsini proqramlı şəkildə məhdudlaşdıraraq noutbukun batareya ömrünü artıra bilərsiniz.\nStasionar PC-lərdə bu, qızmanın, enerji istehlakının və ventilyator səs-küyünün azalmasına kömək edir, sistemin işini daha sakit və stabil edir.\nFaizi nə qədər aşağı təyin etsəniz, məhsuldarlıq bir o qədər aşağı olacaq, lakin batareya ömrü bir o qədər uzun olacaq.\nNoutbuku şarjdan ayırdıqdan sonra limiti yenidən təyin etmək lazım ola bilər.",
-                "flyout": "Prosessorun məhsuldarlıq limiti təyin edildi: "
+                "flyout": "Prosessorun məhsuldarlıq limiti təyin edildi: ",
+                "sleeptimeout": "Yuxu və Ekran vaxt aşımını deaktiv edin",
+                "ultperf": "\"Ultimate Performance\" Enerji Planını aktivləşdirin"
             }
         },
         "per": {
@@ -306,7 +334,50 @@
                 "modeln": "Model",
                 "allvram": "Ümumi video yaddaş",
                 "devicemanu": "Cihaz istehsalçısı",
-                "tooltip": "Səhifənin məzmununu TXT faylına saxlamaq üçün F5 və ya Ctrl+S basın."
+                "tooltip": "Səhifənin məzmununu TXT faylına saxlamaq üçün F5 və ya Ctrl+S basın.",
+                "gpubench": "GPU Benchmark",
+                "gpubenchrun": "GPU etalonunun icrası: 3 hesablama + 3 yaddaş testi…",
+                "gpubenchfail": "GPU benchmark uğursuz oldu",
+                "png": "Xüsusiyyətləri PNG olaraq ixrac edin",
+                "smart": "S.M.A.R.T.",
+                "smartunavail": "S.M.A.R.T. data bu disk üçün mövcud deyil",
+                "exporttitle": "PC spesifikasiyalarını şəkil kimi ixrac edin",
+                "exportdesc": "Şəkil masaüstü divar kağızınızın bulanıq nüsxəsi üzərində çəkilib.",
+                "ratio": "Aspekt nisbəti",
+                "ratio169": "16:9 (1920×1080)",
+                "ratio11": "1:1 (1080×1080)",
+                "include": "Nə daxil edilməlidir",
+                "copyonly": "Şəkli yalnız panoya kopyalayın (fayl saxlamayın)",
+                "cancel": "Ləğv et",
+                "export": "İxrac",
+                "cat_all": "Bütün 5 kateqoriya",
+                "cat_cpu": "Yalnız prosessor",
+                "cat_ram": "Yalnız yaddaş",
+                "cat_mb": "Yalnız ana plata",
+                "cat_gpu": "Yalnız Qrafik / Video",
+                "cat_storage": "Yalnız yaddaş",
+                "allstorage": "Ümumi Saxlama Tutumu",
+                "loading": "Kompüterinizin texniki xüsusiyyətləri haqqında məlumat əldə edilir... Bu, bir dəqiqədən çox çəkməyəcək.",
+                "freespace": "Pulsuz:",
+                "gputype": "Video Yaddaş Tipi:",
+                "ratingtitle": "Spesifikasiya Reytinq",
+                "ratingrate": "Ümumi xal",
+                "systemdisk": "Sistem Diski:",
+                "testdisk": "Disk Sürət Testi",
+                "testdiskloading": "Disk Sürət Testi işə salınır... Əgər sürücü yavaşdırsa, bu bir qədər vaxt apara bilər.",
+                "testdiskstop": "Testi dayandırın",
+                "driverversion": "Sürücü versiyası:",
+                "driverdate": "Sürücü Tarixi:",
+                "disktype": "Sürücü növü:",
+                "ramstickspeed": "Sürət:",
+                "displtitle": "Monitor",
+                "resolution": "Qətnamə:",
+                "refreshrate": "Yeniləmə dərəcəsi:",
+                "monitormodel": "Monitor Modeli:",
+                "dispnoname": "Quraşdırılmış Ekran",
+                "save": "Tam PC spesifikasiyası hesabatını TXT faylında saxlayın",
+                "save_done": "PC spesifikasiyaları hesabatı uğurla yaradıldı!",
+                "clipboard": "Qısa PC spesifikasiyaları hesabatını panoya kopyalayın\n\nFormat:\nCPU (Nüvələr/Mövzular)\nRAM (Tutum və DDR növü)\nƏsas GPU (VRAM miqdarı)\nCihaz modeli / ana plata"
             }
         },
         "pmgr": {
@@ -341,7 +412,25 @@
                 "from300mb": "300 MB-dan",
                 "from500mb": "500 MB-dan",
                 "from1000mb": "1 GB-dan",
-                "from2000mb": "2 GB-dan"
+                "from2000mb": "2 GB-dan",
+                "suspend": "Prosesi dayandırın",
+                "resume": "Prosesi davam etdirin",
+                "columns": "Sütunlar",
+                "columnstitle": "Sütunları emal edin",
+                "col_cpu": "CPU istifadəsi (%)",
+                "col_mem": "Yaddaş",
+                "col_disk": "Disk fəaliyyəti",
+                "col_net": "Şəbəkə fəaliyyəti",
+                "col_pid": "PID",
+                "col_gpu": "GPU istifadəsi",
+                "col_vram": "Video yaddaş",
+                "monitoring": "Resurs Monitorinqi",
+                "backtoprocess": "Proseslərin İdarə Edilməsi",
+                "updspeed": "Məlumat yeniləmə dərəcəsi:",
+                "showsysproc": "Sistemi və qeyri-terminal prosesləri göstərin",
+                "milisec": "ms.",
+                "search": "Axtarış prosesi",
+                "loading": "Proseslər yüklənir…"
             }
         },
         "myan": {
@@ -352,7 +441,9 @@
                 "howitworks": "Bu necə işləyir?",
                 "banyandex": "Yandex-i blokla",
                 "clear": "Təmizlə",
-                "makutnah": "Məni bloklama!"
+                "makutnah": "Məni bloklama!",
+                "siteban": "MakuTweaker ilə siz Windows-da quraşdırılmış hostlar mexanizmindən istifadə edərək xüsusi veb-saytlara və bütün domenlərə girişi bloklaya bilərsiniz. Onları hər sətirdə bir siyahıya salın və proqram avtomatik olaraq məhdudiyyətləri tətbiq edəcək. Veb saytı və ya domeni blokdan çıxarmaq üçün onu siyahıdan çıxarın və dəyişiklikləri yadda saxlayın.",
+                "sitebandone": "Bloklanmış veb-saytların siyahısı uğurla yeniləndi."
             }
         },
         "ab": {
@@ -375,7 +466,12 @@
                 "cfg_error": "Faylı saxlayarkən xəta baş verdi.",
                 "cfg_error1": "Faylı oxuyarkən xəta baş verdi.",
                 "credL": "Versiya:\nİdeya və işlənmə:\nProqram ikonu:\nXüsusi təşəkkür:",
-                "atop": "Rəsmi sayt"
+                "atop": "Rəsmi sayt",
+                "showhiddentabs": "Gizli Nişanları göstərin",
+                "disabletelemetry": "Analitika Kolleksiyasını deaktiv edin",
+                "telemetryabt": "Proqramı mümkün qədər faydalı və rahat etmək üçün MakuTweaker az miqdarda texniki məlumat toplayır: ən çox istifadə etdiyiniz nişanlar və düzəlişlər, həmçinin onları MakuTweaker Benchmark-da işlədirsinizsə CPU testlərinizin nəticələri. Bu statistika bizə hansı funksiyaların təkmilləşdirilməsi və ya düzəlişlərə ehtiyacı olduğunu və hansıların az diqqət yetirildiyini anlamağa kömək edir.\n\nBiz sizin məxfiliyinizi yüksək qiymətləndiririk. MakuTweaker heç vaxt şəxsi məlumatlarınızı və ya proqramın işləməsi ilə əlaqəli olmayan hər hansı məlumatı toplamır. Biz sadəcə olaraq istifadəçilərimizin ehtiyaclarını daha yaxşı başa düşmək istəyirik ki, layihəni düzgün istiqamətdə inkişaf etdirək.\n\nMəlumatı paylaşmaq istəmirsinizsə, sadəcə olaraq qutuyu işarələyin. Bu halda, MakuTweaker statistik məlumat toplamağı dayandıracaq və heç bir sorğu göndərməyəcək. Məxfiliyiniz tamamilə sizin nəzarətinizdədir.",
+                "specialthanks": "Xüsusi Təşəkkürlər",
+                "specialthankstext": "MarkAdderly (Mark Adderly) — for the idea, the original MakuTweaker program, and for making its source code open.\n\nBruh_SomeBody - \"Tapşırıq meneceri\" səhifəsində Resursların Monitorinqi sisteminin inkişafı üçün.\n\nMegicalAmongus - Windows Update-in söndürülməsi funksiyasını təkmilləşdirmək və təkmilləşdirmək üçün.\n\nMrNikitori - proqram simvolu üçün.\nMassgrave - Windows və Office aktivləşdirmə skriptləri üçün.\nLave_alpha - analitik sistemin tətbiqində kömək üçün.\n\nİstifadə olunan kitabxanalar:"
             }
         },
         "tooltips": {
@@ -402,7 +498,149 @@
                 "bing": "Müasir Windows 10 və Windows 11 versiyalarında \"Başlat\" menyusunda axtarışda mətn daxil etdikdə sistem Bing-dən nəticələr təklif edir. Bu funksiyanı söndürsəniz, sağ tərəfdə tapılmış fayl haqqında məlumat göstəriləcək.",
                 "MakuTweakerProcessMGR": "\"Proseslərin idarə edilməsi\" tabı Windows Tapşırıq Menecerinin ən yaxşı analoqudur.\n\n yanaşma maksimum dərəcədə dostanədir: onsuz da bitirilməsi mümkün olmayan sistem prosesləri gizlədilib. Yalnız istifadəçinin özünün işə saldığı proseslər göstərilir.\n\nBütün proseslər avtomatik olaraq daha çox istehlakdan az istehlaka doğru sıralanır. Həmçinin prosesləri göstərmək üçün minimum yaddaş istehlakı həddini təyin etmək olar - 50 meqabaytdan 2 giqabayta qədər. Bu, siyahını filtrləmək və yalnız ən \"ağır\" prosesləri - məsələn, montaj proqramları, virtual maşınlar və ya oyunları saxlamaq üçün rahatdır.\n\nMakuTweaker-də proseslərin idarə edilməsinin əsas xüsusiyyəti - aşağıda \"Yalnız donmuş prosesləri göstər\" qutucuğu var. Əgər Windows-da pəncərə donmuş və ağarmış kimi işarələnibsə, yalnız belə pəncərələrin göstərilməsini aktivləşdirərək donmuş prosesi tez tapıb bitirə bilərsiniz.\n\nHəmçinin prosesin üzərinə sağ düymə ilə basaraq kontekst menyusunu aça bilərsiniz. Tapşırıq menecerindən fərqli olaraq, orada dərhal prosesin \"Faylın yerləşdiyi yer\"-ni aça bilərsiniz. \"Prosesi bitir\" düyməsinə basdıqda isə dərhal bütün proseslər ağacı bitirilir.\n\nMakuTweaker-də operativ yaddaş istehlakının hesablanması sistemi tapşırıq menecerindən fərqlənir - MakuTweaker-də dəyərlər daha realistdir.\nSöhbət ondadır ki, proqram sistemin istifadə olunan resurslarını, həmçinin tapşırıq menecerinin gizlətdiyi tətbiqlər tərəfindən ayrılmış artıq yaddaşı nəzərə alır. Bunun sayəsində, məsələn, videoların önizlənməsi üçün operativ yaddaş ayıran montaj proqramlarının faktiki istehlakını öyrənmək olar. Bu, istənilən proqrama aiddir.",
                 "MakuTweakerProcessMGR1": "Kömək pəncərəsini açmaq üçün düyməyə basın.",
-                "ttl": "Rusiya mobil operatorları (məsələn - MTS, Beeline, MegaFon, Tele2, Yota) tez-tez smartfondan PC-yə limitsiz internet paylaşımını bloklayır və ya əlavə ödəniş tələb edir. Onlar bunu Windows-da standart olaraq 128, telefonlarda isə 64 olan TTL parametri ilə izləyirlər.\nTTL-in 65 dəyərində fiksə edilməsi ona gətirib çıxaracaq ki, telefondan keçərkən dəyər 1 vahid azalacaq və operator 64 dəyəri ilə standart \"smartfon\" paketi alacaq. O, şəbəkənin kompüterə deyil, guya başqa smartfona paylandığını görəcək, buna görə də bu, əlavə hesab ödəmə tələbindən xilas edə bilər.\n\nMakuTweaker bunun işləyəcəyinə qətiyyən zəmanət vermir.\nRF-də bu reyestr parametri populyarlıq qazanır.\nBunu MakuTweaker-in Rusiyadan olan istifadəçiləri əlavə etməyi xahiş ediblər."
+                "ttl": "Rusiya mobil operatorları (məsələn - MTS, Beeline, MegaFon, Tele2, Yota) tez-tez smartfondan PC-yə limitsiz internet paylaşımını bloklayır və ya əlavə ödəniş tələb edir. Onlar bunu Windows-da standart olaraq 128, telefonlarda isə 64 olan TTL parametri ilə izləyirlər.\nTTL-in 65 dəyərində fiksə edilməsi ona gətirib çıxaracaq ki, telefondan keçərkən dəyər 1 vahid azalacaq və operator 64 dəyəri ilə standart \"smartfon\" paketi alacaq. O, şəbəkənin kompüterə deyil, guya başqa smartfona paylandığını görəcək, buna görə də bu, əlavə hesab ödəmə tələbindən xilas edə bilər.\n\nMakuTweaker bunun işləyəcəyinə qətiyyən zəmanət vermir.\nRF-də bu reyestr parametri populyarlıq qazanır.\nBunu MakuTweaker-in Rusiyadan olan istifadəçiləri əlavə etməyi xahiş ediblər.",
+                "hags": "Avadanlıq tərəfindən sürətləndirilmiş GPU planlaşdırması GPU-ya öz yaddaşını və planlaşdırmasını idarə etməyə imkan verir. Yenidən yükləmə və dəstəklənən GPU və sürücü tələb edir.",
+                "ultperf": "Gizli \"Ultimate Performance\" güc planını aktivləşdirir. O, əksər CPU enerjiyə qənaət funksiyalarını söndürərək sistemi daha həssas və daha sürətli edir. Bununla belə, bu da enerji istehlakını və istilik istehsalını artırır. Ən yaxşı masaüstü kompüterlər üçün uyğundur. Noutbuklarda bu, batareyanın ömrünü əhəmiyyətli dərəcədə azalda bilər."
+            }
+        },
+        "apps": {
+            "main": {
+                "label": "Tətbiq İdarəetmə",
+                "search": "Tətbiqləri və nəşriyyatları axtarın",
+                "uninstall": "Silin",
+                "openloc": "Fayl yerini açın",
+                "hidepublisher": "Bu naşirin bütün proqramlarını gizlədin",
+                "clearhidden": "Bütün naşirləri göstərin",
+                "showsystem": "Sistem komponentlərini və Microsoft xidmət qeydlərini göstərin",
+                "dblclick": "İki dəfə kliklə silin",
+                "export": "TXT-ə ixrac edin",
+                "refresh": "Yeniləyin",
+                "loading": "Quraşdırılmış proqramlar yüklənir...",
+                "shown": "{0} tətbiq göstərilib, cəmi {1} quraşdırılıb",
+                "exported": "{0} tətbiq {1} faylına eksport edildi",
+                "notfound": "Silindirici tapılmadı və ya işə salına bilmədi.",
+                "errorcode": "Silindirici xəta ilə tamamlandı (kod {0}).",
+                "cleanupq": "Tətbiq artıq silinmiş ola bilər. Bu giriş MakuTweaker siyahısından və Windows reyestrindən silinsin?",
+                "removed": "Qalan giriş silindi: {0}",
+                "removefail": "Reyestr qeydini silmək mümkün olmadı. MakuTweaker-i administrator olaraq işə salın.",
+                "uninstalled": "Silindi: {0}",
+                "locationna": "Fayl yeri bu proqram üçün əlçatan deyil.",
+                "hiddenpub_none": "Gizli naşirlər: heç biri",
+                "hiddenpub": "Gizli naşirlər ({0}): {1}",
+                "sort_az": "Ad (A–Z)",
+                "sort_za": "Ad (Z–A)",
+                "sort_new": "Ən yenisi əvvəlcə quraşdırılmışdır",
+                "sort_old": "Ən köhnə ilk quraşdırılmışdır",
+                "col_name": "Ərizə",
+                "col_publisher": "Nəşriyyatçı",
+                "col_date": "Quraşdırma tarixi",
+                "col_version": "Versiya"
+            }
+        },
+        "startup": {
+            "main": {
+                "label": "Avtomatik başlatma",
+                "search": "Başlanğıc elementlərini axtarın",
+                "sortname": "Ada görə çeşidləyin",
+                "sortstatus": "Status üzrə çeşidləyin",
+                "add": "Tətbiq əlavə edin",
+                "refresh": "Yeniləyin",
+                "delete": "Başlanğıcdan silin",
+                "openloc": "Fayl yerini açın",
+                "enabled": "Aktivdir",
+                "disabled": "Əlil",
+                "loading": "Başlanğıc elementləri toplanır...",
+                "status": "{0} başlanğıc elementi",
+                "added": "Başlanğıca əlavə edildi: {0}",
+                "addshortcut": "Başlanğıc üçün qısayol əlavə edildi: {0}",
+                "locationna": "Fayl yeri bu element üçün əlçatan deyil.",
+                "srcd_store": "Microsoft Mağazası",
+                "srcd_folder": "İstifadəçi qovluğu",
+                "srcd_allfolder": "Bütün istifadəçilər qovluğu",
+                "srcd_useronce": "İstifadəçi (bir dəfə)",
+                "srcd_allonce": "Bütün istifadəçilər (bir dəfə)",
+                "srcd_all": "Bütün istifadəçilər",
+                "srcd_all32": "Bütün istifadəçilər (32 bit)"
+            }
+        },
+        "wininfo": {
+            "main": {
+                "copyhint": "Kartın dəyərini kopyalamaq üçün üzərinə klikləyin. Ctrl düyməsini basıb saxlayın və bir neçə kartı basın, sonra onları birlikdə kopyalamaq üçün Ctrl+C düymələrini basın.",
+                "label": "Windows Məlumatı",
+                "status_on": "Aktivdir",
+                "status_off": "Əlil",
+                "name": "Əməliyyat sistemi",
+                "version": "Versiya",
+                "edition": "Nəşr",
+                "build": "qurmaq",
+                "install_date": "Quraşdırma tarixi",
+                "activation": "Aktivləşdirmə Vəziyyəti",
+                "locale_header": "Regional Parametrlər",
+                "isolation_header": "Virtuallaşdırma və İzolyasiya",
+                "protection_header": "Qoruyucu komponentlər",
+                "language": "Sistem dili",
+                "region": "Region",
+                "timezone": "Saat qurşağı",
+                "activated": "Aktivləşdirilib",
+                "not_activated": "Aktiv deyil",
+                "unknown": "Naməlum",
+                "not_supported": "Dəstəklənmir",
+                "present": "təqdim",
+                "working": "İşləyir",
+                "status_off_or_not_found": "Tapılmadı / Deaktiv edildi",
+                "on_enforced": "Aktiv edildi (məcburi)",
+                "on_audit": "Audit Rejimi (Audit)",
+                "on_not_working": "Aktivdir (lakin işləmir)",
+                "on_realtime": "Aktivləşdirildi (Real-Time)",
+                "coreisol": "Əsas izolyasiya",
+                "uac": "İstifadəçi Hesabına Nəzarət (UAC)",
+                "uac_off_no_prompt": "(Yüksəklik Yoxdur) Deaktivdir",
+                "uac_medium": "Orta (Səviyyə {0})"
+            }
+        },
+        "monitoring": {
+            "main": {
+                "CPU": "CPU",
+                "GPU": "GPU",
+                "RAM": "RAM",
+                "Network": "Şəbəkə",
+                "Disk": "Sürücülər",
+                "fetching": "Aşkarlanır...",
+                "allnetwork": "Bütün şəbəkə adapterləri",
+                "alldrives": "Bütün Disklər",
+                "other": "Digər",
+                "unknown": "Naməlum",
+                "sdc": "SD Kart",
+                "show": "Göstər",
+                "hide": "Gizlət",
+                "cpuusage": "CPU İstifadəsi",
+                "cpufreq": "Tezlik",
+                "proccount": "Proseslər",
+                "uptime": "İş vaxtı",
+                "gpuusage": "GPU İstifadəsi",
+                "gpumem": "GPU Yaddaş İstifadəsi",
+                "gpucod": "Kodlayıcıdan istifadə",
+                "ram": "Yaddaş İstifadəsi",
+                "rampafi": "Səhifə faylı",
+                "netload": "Yüklə",
+                "netusage": "Yüklə",
+                "ipv4": "IPv4 Ünvanı",
+                "ipad": "Xarici IP",
+                "mac": "MAC Ünvanı",
+                "diskusage": "Disk Fəaliyyəti",
+                "readspeed": "Oxuma sürəti",
+                "writespeed": "Yazma sürəti",
+                "capacity": "Tutum",
+                "freespace": "Boş yer",
+                "typedisk": "Disk növü",
+                "totalwrites": "Ümumi yazılar",
+                "totalreads": "Ümumi Oxumalar",
+                "state": "Vəziyyət",
+                "cpu_all": "Ümumi Qrafik",
+                "cpu_cores": "Əsas Qrafik",
+                "cpu_threads": "Mövzu Qrafiki",
+                "temp": "Temperatur",
+                "tdp": "TDP"
             }
         }
     }

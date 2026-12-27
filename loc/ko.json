@@ -50,7 +50,11 @@
                 "e8b": "수정",
                 "driveslabel": "'내 PC'에서 드라이브 문자 숨기기",
                 "choose": "선택",
-                "showall": "모든 문자 표시"
+                "showall": "모든 문자 표시",
+                "quickfreq": "Hide Frequently Used Folders in Quick Access",
+                "checkboxes": "Use Check Boxes to Select Items",
+                "recdocs": "Disable Recent Documents History",
+                "confirmdel": "Show a Confirmation Dialog When Deleting Files"
             },
             "status": {
                 "hdInfo1": "숨길 드라이브 문자를 선택하십시오.",
@@ -88,7 +92,9 @@
                 "wu6b": "차단",
                 "wu6u": "잠금 해제",
                 "status": "Windows 업데이트 캐시를 지우는 중... 이 작업은 시간이 조금 걸릴 수 있습니다.",
-                "statusdis": "Windows 업데이트 상태를 변경하는 중... 이 작업은 시간이 조금 걸릴 수 있습니다."
+                "statusdis": "Windows 업데이트 상태를 변경하는 중... 이 작업은 시간이 조금 걸릴 수 있습니다.",
+                "wu7": "Disable sending optional diagnostic data",
+                "wu8": "Block OEM component download in Windows Update"
             }
         },
         "uwp": {
@@ -122,7 +128,11 @@
                 "suredialogT2": "MakuTweaker를 사용합니다.",
                 "suredialogT3": "이 앱은 시스템에서 복구할 수 없으며,\n관련 구성 요소의 작동이 불안정해질 수 있음을 이해해야 합니다.",
                 "suredialogT4": "계속하려면 텍스트 상자에 ILOVEMAKUTWEAKER를 입력하고 확인을 누르십시오.",
-                "suredialogNS": "취소"
+                "suredialogNS": "취소",
+                "selectall": "Select all",
+                "removexbox": "Also remove all Xbox components",
+                "u38": "Notepad",
+                "u39": "Calculator"
             },
             "status": {
                 "noapps": "제거할 앱을 선택하지 않았습니다.",
@@ -198,7 +208,10 @@
                 "oldbootloader": "기존 시스템 부트로더 활성화",
                 "advancedboot": "부팅 시마다 고급 옵션 표시",
                 "swap": "페이징 파일 비활성화",
-                "ttl": "인터넷 테더링 제한 우회 활성화 (TTL 65)"
+                "ttl": "인터넷 테더링 제한 우회 활성화 (TTL 65)",
+                "hags": "Enable Hardware-Accelerated GPU Scheduling (HAGS)",
+                "sitebantitle": "Block Specific Websites and Domains",
+                "sitebanopen": "Open"
             }
         },
         "sr": {
@@ -220,7 +233,20 @@
                 "smartscreen": "SmartScreen 비활성화",
                 "chkdsk": "Chkdsk 타임아웃을 1분으로 설정",
                 "reportbutton": "보고서",
-                "telemetry": "모든 시스템 원격 분석 및 추적 비활성화"
+                "telemetry": "모든 시스템 원격 분석 및 추적 비활성화",
+                "shadercache": "Clean GPU shader cache (NVIDIA, AMD, Intel, Direct3D)",
+                "longpaths": "Remove the 255 character path length limit",
+                "transfer": "Move user data to another drive",
+                "transferinfo": "Desktop, Documents, Pictures, Videos and Downloads will be moved to the selected folder.",
+                "choosefolder": "Choose folder",
+                "movedata": "Move data",
+                "totalprogress": "Total progress",
+                "categoryprogress": "Current category",
+                "notarget": "Choose a target folder first.",
+                "pipcache": "Clear pip Cache",
+                "status": "Clearing Cache... This may take some time.",
+                "recyclebinlabel": "Empty Recycle Bin",
+                "thumbcachelabel": "Clean Thumbnail Cache"
             },
             "status": {
                 "uacwarn": "'사용자 계정 컨트롤(UAC) 비활성화' 옵션을 켜면 Windows 11에서 작업 표시줄의 드래그 앤 드롭 기능이 작동하지 않습니다. MakuTweaker는 이 문제와 관련이 없습니다. 정말로 계속하시겠습니까?"
@@ -233,7 +259,9 @@
                 "minb": "최소 성능",
                 "maxb": "최대 성능",
                 "info": "MakuTweaker를 사용하면 프로세서 전력 수준을 프로그래밍 방식으로 제한하여 노트북 배터리 수명을 늘릴 수 있습니다.\n데스크톱 PC에서는 발열, 전력 소비 및 팬 소음을 줄여 시스템을 더 조용하고 안정적으로 만듭니다.\n퍼센트를 낮게 설정할수록 성능은 낮아지지만 배터리 수명은 길어집니다.\n노트북 전원을 분리한 후에는 제한을 다시 설정해야 할 수도 있습니다.",
-                "flyout": "프로세서 성능 제한이 다음으로 설정됨: "
+                "flyout": "프로세서 성능 제한이 다음으로 설정됨: ",
+                "sleeptimeout": "Disable Sleep & Screen timeout",
+                "ultperf": "Enable \"Ultimate Performance\" Power Plan"
             }
         },
         "per": {
@@ -306,7 +334,50 @@
                 "modeln": "모델",
                 "allvram": "총 비디오 메모리",
                 "devicemanu": "장치 제조업체",
-                "tooltip": "페이지 내용을 TXT 파일로 저장하려면 F5 또는 Ctrl+S를 누르세요."
+                "tooltip": "페이지 내용을 TXT 파일로 저장하려면 F5 또는 Ctrl+S를 누르세요.",
+                "gpubench": "GPU Benchmark",
+                "gpubenchrun": "Running GPU benchmark: 3 compute + 3 memory tests…",
+                "gpubenchfail": "GPU benchmark failed",
+                "png": "Export specifications as PNG",
+                "smart": "S.M.A.R.T.",
+                "smartunavail": "S.M.A.R.T. data is not available for this drive",
+                "exporttitle": "Export PC specifications as image",
+                "exportdesc": "The image is drawn over a blurred copy of your desktop wallpaper.",
+                "ratio": "Aspect ratio",
+                "ratio169": "16:9 (1920×1080)",
+                "ratio11": "1:1 (1080×1080)",
+                "include": "What to include",
+                "copyonly": "Only copy the picture to the clipboard (do not save a file)",
+                "cancel": "Cancel",
+                "export": "Export",
+                "cat_all": "All 5 categories",
+                "cat_cpu": "Processor only",
+                "cat_ram": "Memory only",
+                "cat_mb": "Motherboard only",
+                "cat_gpu": "Graphics / Video only",
+                "cat_storage": "Storage only",
+                "allstorage": "Total Storage Capacity",
+                "loading": "Retrieving information about your PC specifications… This will take no more than a minute.",
+                "freespace": "Free:",
+                "gputype": "Video Memory Type:",
+                "ratingtitle": "Specification Rating",
+                "ratingrate": "Overall Score",
+                "systemdisk": "System Drive:",
+                "testdisk": "Disk Speed Test",
+                "testdiskloading": "Running Disk Speed Test... If the drive is slow, this may take some time.",
+                "testdiskstop": "Stop Test",
+                "driverversion": "Driver Version:",
+                "driverdate": "Driver Date:",
+                "disktype": "Drive Type:",
+                "ramstickspeed": "Speed:",
+                "displtitle": "Monitor",
+                "resolution": "Resolution:",
+                "refreshrate": "Refresh Rate:",
+                "monitormodel": "Monitor Model:",
+                "dispnoname": "Built-in Display",
+                "save": "Save full PC specifications report to TXT file",
+                "save_done": "PC specifications report was successfully created!",
+                "clipboard": "Copy short PC specifications report to clipboard\n\nFormat:\nCPU (Cores/Threads)\nRAM (Capacity and DDR type)\nMain GPU (VRAM amount)\nDevice Model / Motherboard"
             }
         },
         "pmgr": {
@@ -341,7 +412,25 @@
                 "from300mb": "300MB 이상",
                 "from500mb": "500MB 이상",
                 "from1000mb": "1GB 이상",
-                "from2000mb": "2GB 이상"
+                "from2000mb": "2GB 이상",
+                "suspend": "Suspend process",
+                "resume": "Resume process",
+                "columns": "Columns",
+                "columnstitle": "Process columns",
+                "col_cpu": "CPU usage (%)",
+                "col_mem": "Memory",
+                "col_disk": "Disk activity",
+                "col_net": "Network activity",
+                "col_pid": "PID",
+                "col_gpu": "GPU usage",
+                "col_vram": "Video memory",
+                "monitoring": "Resource Monitoring",
+                "backtoprocess": "Process Management",
+                "updspeed": "Information refresh rate:",
+                "showsysproc": "Show system and non-terminable processes",
+                "milisec": "ms.",
+                "search": "Process Search",
+                "loading": "프로세스 로딩 중…"
             }
         },
         "myan": {
@@ -352,7 +441,9 @@
                 "howitworks": "어떻게 작동하나요?",
                 "banyandex": "Yandex 차단",
                 "clear": "지우기",
-                "makutnah": "나를 차단하지 마세요!"
+                "makutnah": "나를 차단하지 마세요!",
+                "siteban": "With MakuTweaker, you can block access to specific websites and entire domains using the hosts mechanism built into Windows. List them one per line, and the program will automatically apply the restrictions. To unblock a website or domain, remove it from the list and save the changes.",
+                "sitebandone": "The list of blocked websites has been successfully updated."
             }
         },
         "ab": {
@@ -375,7 +466,12 @@
                 "cfg_error": "파일 저장 중 오류가 발생했습니다.",
                 "cfg_error1": "파일 읽기 중 오류가 발생했습니다.",
                 "credL": "버전:\n아이디어 및 개발:\n프로그램 아이콘:\n특별 감사:",
-                "atop": "공식 웹사이트"
+                "atop": "공식 웹사이트",
+                "showhiddentabs": "Show Hidden Tabs",
+                "disabletelemetry": "Disable Analytics Collection",
+                "telemetryabt": "To make the program as useful and convenient as possible, MakuTweaker collects a small amount of technical data: which tabs and tweaks you use most often, as well as the results of your CPU tests if you run them in MakuTweaker Benchmark. These statistics help us understand which features need improvement or fixes and which ones receive little attention.\n\nWe deeply value your privacy. MakuTweaker never collects your personal data or any information unrelated to the operation of the program. We simply want to better understand the needs of our users so we can develop the project in the right direction.\n\nIf you do not want to share data, simply check the box. In that case, MakuTweaker will stop collecting statistics and will not send any requests. Your privacy remains completely under your control.",
+                "specialthanks": "Special Thanks",
+                "specialthankstext": "MarkAdderly (Mark Adderly) — for the idea, the original MakuTweaker program, and for making its source code open.\n\nBruh_SomeBody - for developing the Resource Monitoring system on the \"Task Manager\" page.\n\nMegicalAmongus - for improving and enhancing the Windows Update disabling feature.\n\nMrNikitori - for the application icon.\nMassgrave - for the Windows and Office activation scripts.\nLave_alpha - for assistance with implementing the analytics system.\n\nLibraries used:"
             }
         },
         "tooltips": {
@@ -402,7 +498,149 @@
                 "bing": "시작 메뉴 검색 시 Bing 결과를 표시합니다. 비활성화하면 검색된 파일에 대한 정보가 오른쪽에 표시됩니다.",
                 "MakuTweakerProcessMGR": "'프로세스 관리' 탭은 Windows 작업 관리자의 최고의 대안입니다.\n\n시스템 프로세스는 숨겨져 있고 사용자가 직접 실행한 프로세스만 표시됩니다.\n\n프로세스는 메모리 사용량 순으로 정렬됩니다. 50MB에서 2GB까지 임계값을 설정하여 무거운 프로세스만 필터링할 수 있습니다.\n\n'응답 없는 프로세스만 표시' 옵션을 사용하면 멈춘 프로세스를 빠르게 찾아 종료할 수 있습니다.\n\n우클릭 메뉴에서 '파일 위치'를 바로 열 수 있으며, '프로세스 끝내기' 시 프로세스 트리 전체가 종료됩니다.\n\nMakuTweaker의 메모리 계산 방식은 작업 관리자보다 현실적입니다. 앱이 예약한 메모리까지 포함하여 실제 사용량을 보여줍니다.",
                 "MakuTweakerProcessMGR1": "도움말 창을 펼치려면 버튼을 클릭하십시오.",
-                "ttl": "러시아 이동통신사들은 스마트폰의 무제한 인터넷 테더링에 추가 요금을 요구하거나 차단합니다. 이는 Windows 기본 TTL(128)과 스마트폰(64)의 차이를 추적하기 때문입니다.\nTTL을 65로 고정하면 통신사는 스마트폰에서 나오는 신호로 인식하여 테더링 제한을 피할 수 있습니다.\n\nMakuTweaker는 이 방법이 항상 작동함을 보장하지 않습니다.\n러시아 사용자들의 요청으로 추가되었습니다."
+                "ttl": "러시아 이동통신사들은 스마트폰의 무제한 인터넷 테더링에 추가 요금을 요구하거나 차단합니다. 이는 Windows 기본 TTL(128)과 스마트폰(64)의 차이를 추적하기 때문입니다.\nTTL을 65로 고정하면 통신사는 스마트폰에서 나오는 신호로 인식하여 테더링 제한을 피할 수 있습니다.\n\nMakuTweaker는 이 방법이 항상 작동함을 보장하지 않습니다.\n러시아 사용자들의 요청으로 추가되었습니다.",
+                "hags": "Hardware-accelerated GPU scheduling lets the GPU manage its own memory and scheduling. Requires a reboot and a supported GPU and driver.",
+                "ultperf": "숨겨진 \"Ultimate Performance\" 전원 계획을 활성화합니다. 대부분의 CPU 절전 기능을 비활성화하여 시스템의 응답 속도를 높이고 더 빠르게 만듭니다. 그러나 이로 인해 전력 소비와 발열도 증가합니다. 데스크탑 PC에 가장 적합합니다. 노트북에서는 배터리 수명이 크게 단축될 수 있습니다."
+            }
+        },
+        "apps": {
+            "main": {
+                "label": "Application Management",
+                "search": "Search applications and publishers",
+                "uninstall": "Uninstall",
+                "openloc": "Open file location",
+                "hidepublisher": "Hide all apps of this publisher",
+                "clearhidden": "Show all publishers",
+                "showsystem": "Show system components and Microsoft service entries",
+                "dblclick": "Uninstall on double click",
+                "export": "Export to TXT",
+                "refresh": "Refresh",
+                "loading": "Loading installed applications…",
+                "shown": "{0} applications shown, {1} installed in total",
+                "exported": "Exported {0} applications to {1}",
+                "notfound": "The uninstaller was not found or could not be started.",
+                "errorcode": "The uninstaller finished with an error (code {0}).",
+                "cleanupq": "The application may have already been removed. Remove this entry from the MakuTweaker list and the Windows registry?",
+                "removed": "Removed leftover entry: {0}",
+                "removefail": "Could not remove the registry entry. Run MakuTweaker as administrator.",
+                "uninstalled": "Uninstalled: {0}",
+                "locationna": "File location is not available for this application.",
+                "hiddenpub_none": "Hidden publishers: none",
+                "hiddenpub": "Hidden publishers ({0}): {1}",
+                "sort_az": "Name (A–Z)",
+                "sort_za": "Name (Z–A)",
+                "sort_new": "Newest installed first",
+                "sort_old": "Oldest installed first",
+                "col_name": "Application",
+                "col_publisher": "Publisher",
+                "col_date": "Install date",
+                "col_version": "Version"
+            }
+        },
+        "startup": {
+            "main": {
+                "label": "자동 시작",
+                "search": "Search startup items",
+                "sortname": "Sort by name",
+                "sortstatus": "Sort by status",
+                "add": "Add application",
+                "refresh": "Refresh",
+                "delete": "Delete from startup",
+                "openloc": "Open file location",
+                "enabled": "Enabled",
+                "disabled": "Disabled",
+                "loading": "Collecting startup items…",
+                "status": "{0} startup items",
+                "added": "Added to startup: {0}",
+                "addshortcut": "Added shortcut to startup: {0}",
+                "locationna": "File location is not available for this item.",
+                "srcd_store": "Microsoft Store",
+                "srcd_folder": "User folder",
+                "srcd_allfolder": "All users folder",
+                "srcd_useronce": "User (once)",
+                "srcd_allonce": "All users (once)",
+                "srcd_all": "All users",
+                "srcd_all32": "All users (32-bit)"
+            }
+        },
+        "wininfo": {
+            "main": {
+                "copyhint": "Click a card to copy its value. Hold Ctrl and click several cards, then press Ctrl+C to copy them together.",
+                "label": "Windows Information",
+                "status_on": "Enabled",
+                "status_off": "Disabled",
+                "name": "Operating System",
+                "version": "Version",
+                "edition": "Edition",
+                "build": "Build",
+                "install_date": "Install Date",
+                "activation": "Activation Status",
+                "locale_header": "Regional Settings",
+                "isolation_header": "Virtualization and Isolation",
+                "protection_header": "Protection Components",
+                "language": "System Language",
+                "region": "Region",
+                "timezone": "Time Zone",
+                "activated": "Activated",
+                "not_activated": "Not Activated",
+                "unknown": "Unknown",
+                "not_supported": "Not Supported",
+                "present": "Present",
+                "working": "Working",
+                "status_off_or_not_found": "Not Found / Disabled",
+                "on_enforced": "Enabled (Enforced)",
+                "on_audit": "Audit Mode (Audit)",
+                "on_not_working": "Enabled (but not working)",
+                "on_realtime": "Enabled (Real-Time)",
+                "coreisol": "Core Isolation",
+                "uac": "User Account Control (UAC)",
+                "uac_off_no_prompt": "(No Elevation) Disabled",
+                "uac_medium": "Medium (Level {0})"
+            }
+        },
+        "monitoring": {
+            "main": {
+                "CPU": "CPU",
+                "GPU": "GPU",
+                "RAM": "RAM",
+                "Network": "Network",
+                "Disk": "Drives",
+                "fetching": "Detecting...",
+                "allnetwork": "All Network Adapters",
+                "alldrives": "All Drives",
+                "other": "Other",
+                "unknown": "Unknown",
+                "sdc": "SD Card",
+                "show": "Show",
+                "hide": "Hide",
+                "cpuusage": "CPU Usage",
+                "cpufreq": "Frequency",
+                "proccount": "Processes",
+                "uptime": "Uptime",
+                "gpuusage": "GPU Usage",
+                "gpumem": "GPU Memory Usage",
+                "gpucod": "Encoder Usage",
+                "ram": "Memory Usage",
+                "rampafi": "Page File",
+                "netload": "Download",
+                "netusage": "Upload",
+                "ipv4": "IPv4 Address",
+                "ipad": "External IP",
+                "mac": "MAC Address",
+                "diskusage": "Disk Activity",
+                "readspeed": "Read Speed",
+                "writespeed": "Write Speed",
+                "capacity": "Capacity",
+                "freespace": "Free Space",
+                "typedisk": "Disk Type",
+                "totalwrites": "Total Writes",
+                "totalreads": "Total Reads",
+                "state": "Status",
+                "cpu_all": "Overall Graph",
+                "cpu_cores": "Core Graph",
+                "cpu_threads": "Thread Graph",
+                "temp": "Temperature",
+                "tdp": "TDP"
             }
         }
     }

@@ -5,7 +5,9 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Management;
 using System.Net.NetworkInformation;
 using System.Net.Http;
@@ -293,14 +295,14 @@ namespace MakuTweakerNew
                     await Task.Delay(50);
                 }
 
-                mw.MinWidth = 1150;
-                mw.MaxWidth = 1150;
-                mw.Width = 1150;
-                mw.MinHeight = 710;
-                mw.MaxHeight = 710;
-                mw.Height = 710;
-                mw.ResizeMode = ResizeMode.CanMinimize;
-                if (chrome != null) chrome.ResizeBorderThickness = new Thickness(0);
+                mw.MinWidth = 900;
+                mw.MaxWidth = double.PositiveInfinity;
+                mw.Width = 1200;
+                mw.MinHeight = 560;
+                mw.MaxHeight = double.PositiveInfinity;
+                mw.Height = 756;
+                mw.ResizeMode = ResizeMode.CanResize;
+                if (chrome != null) chrome.ResizeBorderThickness = new Thickness(6);
 
                 mw.WindowState = WindowState.Normal;
                 mw.Left = SystemParameters.WorkArea.Left + (SystemParameters.WorkArea.Width - mw.Width) / 2;
@@ -566,6 +568,24 @@ namespace MakuTweakerNew
             {
                 get => icon;
                 set { if (icon != value) { icon = value; OnPropertyChanged(nameof(Icon)); } }
+            }
+
+            private string metricsText = "";
+            public string MetricsText
+            {
+                get => metricsText;
+                set { if (metricsText != value) { metricsText = value; OnPropertyChanged(nameof(MetricsText)); } }
+            }
+            public double CpuPercent { get; set; }
+            public double DiskBytesPerSec { get; set; }
+            public double NetBytesPerSec { get; set; }
+            public double GpuPercent { get; set; }
+            public double VramMB { get; set; }
+            private int loadLevel;
+            public int LoadLevel
+            {
+                get => loadLevel;
+                set { if (loadLevel != value) { loadLevel = value; OnPropertyChanged(nameof(LoadLevel)); } }
             }
 
             public override string ToString() => $"{Name} ({MemoryUsage})";
@@ -891,8 +911,15 @@ namespace MakuTweakerNew
                 mw.SizeChanged += MainWindow_SizeChanged;
                 mw.LocationChanged += MainWindow_LocationChanged;
                 mw.Closing += Mw_Closing;
+                mw.StateChanged += MwStateChanged;
             }
 
+            InitGpuSelector();
+            if (_items.Count == 0 && ProcessLoadingOverlay != null)
+            {
+                try { ProcessLoadingText.Text = pmgrLang["main"]["loading"].ToString(); } catch { }
+                ProcessLoadingOverlay.Visibility = Visibility.Visible;
+            }
             RefreshProcessList();
             _timer.Start();
 
@@ -1143,7 +1170,7 @@ namespace MakuTweakerNew
             _cpuInitDone = true;
 
             int currentSpeedMs = Properties.Settings.Default.GraphUpdateSpeedMs;
-            if (currentSpeedMs < 500) currentSpeedMs = 1000;
+            if (currentSpeedMs < 250) currentSpeedMs = 1000;
 
             _performanceTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(currentSpeedMs) };
             _performanceTimer.Tick += PerformanceTimer_Tick;
@@ -1824,10 +1851,29 @@ namespace MakuTweakerNew
                     if (hasTotalWrites) DiskTotalWritesValue.Text = totalWritesStr;
                 }
 
+                string smartText = "";
+                bool hasSmart = false;
+                if (selectedInstance != TotalDiskInstance)
+                {
+                    string[] sp = selectedInstance.Split(' ');
+                    if (sp.Length > 0 && int.TryParse(sp[0], out int smartDiskNum))
+                    {
+                        smartText = GetSmartTextForDisk(smartDiskNum);
+                        hasSmart = !string.IsNullOrEmpty(smartText);
+                    }
+                    if (SystemHelpers.IsVirtualMachine()) hasSmart = false;
+                }
+                if (DiskSmartHoursPanel != null)
+                {
+                    DiskSmartHoursPanel.Visibility = hasSmart ? Visibility.Visible : Visibility.Collapsed;
+                    if (hasSmart) DiskSmartHoursValue.Text = smartText;
+                }
                 if (DiskSMARTGrid != null)
                 {
-                    DiskSMARTGrid.Visibility = (hasHealth || hasTotalReads || hasTotalWrites) ? Visibility.Visible : Visibility.Collapsed;
+                    DiskSMARTGrid.Visibility = (hasHealth || hasTotalReads || hasTotalWrites || hasSmart) ? Visibility.Visible : Visibility.Collapsed;
                 }
+                if (SystemHelpers.IsVirtualMachine() && Chart_DiskTemp != null)
+                    Chart_DiskTemp.Visibility = Visibility.Collapsed;
 
                 if (_diskNavGraph != null) _diskNavGraph.Add(diskUsage);
                 DiskNavValue.Text = FormatPercentValue(diskUsage);
@@ -2502,13 +2548,186 @@ namespace MakuTweakerNew
             return Math.Max(min, Math.Min(max, value));
         }
 
-        private void Timer_Tick(object sender, EventArgs e) => RefreshProcessList();
-
-        private void RefreshProcessList()
+        [StructLayout(LayoutKind.Sequential)]
+        private struct IO_COUNTERS
         {
-            if (_isUpdatingPaused) return;
+            public ulong ReadOperationCount, WriteOperationCount, OtherOperationCount;
+            public ulong ReadTransferCount, WriteTransferCount, OtherTransferCount;
+        }
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern bool GetProcessIoCounters(IntPtr hProcess, out IO_COUNTERS counters);
+
+        private class ProcStat { public TimeSpan Cpu; public DateTime Time; public ulong Read, Write, Other; }
+        private readonly Dictionary<int, ProcStat> _procStats = new Dictionary<int, ProcStat>();
+        private readonly Dictionary<int, (double gpu, double vram)> _gpuProcCache = new Dictionary<int, (double, double)>();
+        private DateTime _gpuProcCacheTime = DateTime.MinValue;
+
+        private void UpdateGpuProcessCache()
+        {
+            var cols = AppPrefs.Data.ProcessColumns ?? new List<string>();
+            if (!cols.Contains("GPU") && !cols.Contains("VRAM")) return;
+            if (_gpuProcCacheTime > DateTime.Now.AddSeconds(-4)) return;
+            var map = new Dictionary<int, (double gpu, double vram)>();
+            string luid = AppPrefs.Data.GpuLuid;
             try
             {
+                var cat = new PerformanceCounterCategory("GPU Engine");
+                foreach (var inst in cat.GetInstanceNames())
+                {
+                    if (!string.IsNullOrEmpty(luid) && !inst.ToLowerInvariant().Contains(luid)) continue;
+                    int p1 = inst.IndexOf("pid_", StringComparison.OrdinalIgnoreCase);
+                    if (p1 < 0) continue;
+                    string pidStr = new string(inst.Substring(p1 + 4).TakeWhile(char.IsDigit).ToArray());
+                    if (!int.TryParse(pidStr, out int pid)) continue;
+                    try
+                    {
+                        using var c = new PerformanceCounter("GPU Engine", "Utilization Percentage", inst, true);
+                        double v = c.NextValue();
+                        map.TryGetValue(pid, out var cur);
+                        map[pid] = (cur.gpu + v, cur.vram);
+                    }
+                    catch { }
+                }
+            }
+            catch { }
+            try
+            {
+                var cat = new PerformanceCounterCategory("GPU Process Memory");
+                foreach (var inst in cat.GetInstanceNames())
+                {
+                    if (!inst.ToLowerInvariant().Contains("dedicated")) continue;
+                    if (!string.IsNullOrEmpty(luid) && !inst.ToLowerInvariant().Contains(luid)) continue;
+                    int p1 = inst.IndexOf("pid_", StringComparison.OrdinalIgnoreCase);
+                    if (p1 < 0) continue;
+                    string pidStr = new string(inst.Substring(p1 + 4).TakeWhile(char.IsDigit).ToArray());
+                    if (!int.TryParse(pidStr, out int pid)) continue;
+                    try
+                    {
+                        using var c = new PerformanceCounter("GPU Process Memory", "Dedicated Usage", inst, true);
+                        double bytes = c.NextValue();
+                        map.TryGetValue(pid, out var cur);
+                        map[pid] = (cur.gpu, bytes / 1048576.0);
+                    }
+                    catch { }
+                }
+            }
+            catch { }
+            _gpuProcCache.Clear();
+            foreach (var kv in map) _gpuProcCache[kv.Key] = kv.Value;
+            _gpuProcCacheTime = DateTime.Now;
+        }
+
+        private void EnrichMetrics(List<ProcessItem> list, bool grouped)
+        {
+            UpdateGpuProcessCache();
+            int cores = Environment.ProcessorCount;
+            DateTime now = DateTime.Now;
+            foreach (var item in list)
+            {
+                if (grouped) { item.MetricsText = BuildMetrics(item); continue; }
+                try
+                {
+                    using var p = Process.GetProcessById(item.Id);
+                    if (!_procStats.TryGetValue(item.Id, out var st))
+                    {
+                        st = new ProcStat { Cpu = p.TotalProcessorTime, Time = now };
+                        try { if (GetProcessIoCounters(p.Handle, out var ioc)) { st.Read = ioc.ReadTransferCount; st.Write = ioc.WriteTransferCount; st.Other = ioc.OtherTransferCount; } } catch { }
+                        _procStats[item.Id] = st;
+                    }
+                    else
+                    {
+                        double dt = Math.Max(0.05, (now - st.Time).TotalSeconds);
+                        double cpuDelta = Math.Max(0, (p.TotalProcessorTime - st.Cpu).TotalSeconds);
+                        item.CpuPercent = Math.Clamp(cpuDelta / dt / cores * 100, 0, 100);
+                        try
+                        {
+                            if (GetProcessIoCounters(p.Handle, out var ioc))
+                            {
+                                item.DiskBytesPerSec = Math.Max(0, ((ioc.ReadTransferCount - st.Read) + (ioc.WriteTransferCount - st.Write)) / dt);
+                                item.NetBytesPerSec = Math.Max(0, (ioc.OtherTransferCount - st.Other) / dt);
+                                st.Read = ioc.ReadTransferCount; st.Write = ioc.WriteTransferCount; st.Other = ioc.OtherTransferCount;
+                            }
+                        }
+                        catch { }
+                        st.Cpu = p.TotalProcessorTime;
+                        st.Time = now;
+                    }
+                    if (_gpuProcCache.TryGetValue(item.Id, out var g))
+                    {
+                        item.GpuPercent = g.gpu;
+                        item.VramMB = g.vram;
+                    }
+                }
+                catch { }
+                int level = 0;
+                if (item.CpuPercent >= 10 || item.GpuPercent >= 20 || item.RawMemory >= 536870912) level = 1;
+                if (item.CpuPercent >= 30 || item.GpuPercent >= 50 || item.RawMemory >= 1073741824) level = 2;
+                if (item.CpuPercent >= 60 || item.GpuPercent >= 80 || item.RawMemory >= 2147483648) level = 3;
+                item.LoadLevel = level;
+                item.MetricsText = BuildMetrics(item);
+            }
+        }
+
+        private static string BuildMetrics(ProcessItem item)
+        {
+            var cols = AppPrefs.Data.ProcessColumns ?? new List<string>();
+            var parts = new List<string>();
+            foreach (var c in cols)
+            {
+                switch (c)
+                {
+                    case "CPU": parts.Add($"CPU {item.CpuPercent:0}%"); break;
+                    case "Memory": parts.Add($"RAM {item.MemoryUsage}"); break;
+                    case "Disk": parts.Add($"Disk {item.DiskBytesPerSec / 1048576.0:0.0} MB/s"); break;
+                    case "Network": parts.Add($"Net {item.NetBytesPerSec / 1048576.0:0.0} MB/s"); break;
+                    case "PID": parts.Add($"PID {item.Id}"); break;
+                    case "GPU": parts.Add($"GPU {item.GpuPercent:0}%"); break;
+                    case "VRAM": parts.Add($"VRAM {item.VramMB:0} MB"); break;
+                }
+            }
+            return string.Join("  •  ", parts);
+        }
+
+        private void SortTargetList(List<ProcessItem> list)
+        {
+            string col = AppPrefs.Data.ProcessSortColumn ?? "Memory";
+            bool asc = AppPrefs.Data.ProcessSortAsc;
+            IEnumerable<ProcessItem> q = col switch
+            {
+                "Name" => asc ? list.OrderBy(x => x.Name, StringComparer.OrdinalIgnoreCase) : list.OrderByDescending(x => x.Name, StringComparer.OrdinalIgnoreCase),
+                "CPU" => asc ? list.OrderBy(x => x.CpuPercent) : list.OrderByDescending(x => x.CpuPercent),
+                "Disk" => asc ? list.OrderBy(x => x.DiskBytesPerSec) : list.OrderByDescending(x => x.DiskBytesPerSec),
+                "Network" => asc ? list.OrderBy(x => x.NetBytesPerSec) : list.OrderByDescending(x => x.NetBytesPerSec),
+                "PID" => asc ? list.OrderBy(x => x.Id) : list.OrderByDescending(x => x.Id),
+                "GPU" => asc ? list.OrderBy(x => x.GpuPercent) : list.OrderByDescending(x => x.GpuPercent),
+                "VRAM" => asc ? list.OrderBy(x => x.VramMB) : list.OrderByDescending(x => x.VramMB),
+                _ => asc ? list.OrderBy(x => x.RawMemory) : list.OrderByDescending(x => x.RawMemory)
+            };
+            var sorted = q.ToList();
+            list.Clear();
+            list.AddRange(sorted);
+        }
+
+        private void Timer_Tick(object sender, EventArgs e) => RefreshProcessList();
+
+        private bool _refreshBusy;
+
+        private async void RefreshProcessList()
+        {
+            if (_isUpdatingPaused || _refreshBusy) return;
+            _refreshBusy = true;
+            try
+            {
+                bool showOnlyHung = OnlyNotRespondingCheck?.IsChecked ?? false;
+                bool groupProcesses = GroupProcessesCheck?.IsChecked ?? false;
+                bool showHidden = Properties.Settings.Default.ShowHidden_processMGR;
+                long threshold = _dynamicMemoryThreshold;
+                if (MemoryLimitCombo?.SelectedItem is ComboBoxItem filterComboItem)
+                    threshold = long.Parse(filterComboItem.Tag.ToString());
+                string searchQuery = _currentSearchQuery;
+                var targetList = await Task.Run(() =>
+                {
                 string[] criticalExclusions = {
                     "registry", "smss", "csrss", "wininit", "services", "lsass", "winlogon", "shellhost", "useroobebroker", "shellexperiencehost", "runtimebroker", "makutweaker",
                     "dwm", "system", "idle", "memory compression", "secure system", "rundll32", "dllhost", "svchost", "sihost", "smartscreen", "fontdrvhost"
@@ -2537,14 +2756,6 @@ namespace MakuTweakerNew
                     : Enumerable.Empty<string>();
 
                 var finalStandardExclusions = standardExclusions.Concat(userExclusions).Distinct().ToList();
-                long threshold = _dynamicMemoryThreshold;
-
-                bool showOnlyHung = OnlyNotRespondingCheck?.IsChecked ?? false;
-                bool groupProcesses = GroupProcessesCheck?.IsChecked ?? false;
-                bool showHidden = Properties.Settings.Default.ShowHidden_processMGR;
-
-                if (MemoryLimitCombo?.SelectedItem is ComboBoxItem comboItem)
-                    threshold = long.Parse(comboItem.Tag.ToString());
 
                 var allValidProcesses = Process.GetProcesses()
                     .Where(p =>
@@ -2645,18 +2856,34 @@ namespace MakuTweakerNew
                         .ToList();
                 }
 
-                if (!string.IsNullOrWhiteSpace(_currentSearchQuery))
+                if (!string.IsNullOrWhiteSpace(searchQuery))
                 {
                     targetList = targetList.Where(p =>
-                        (p.Name != null && p.Name.ToLower().Contains(_currentSearchQuery)) ||
-                        (p.RawName != null && p.RawName.ToLower().Contains(_currentSearchQuery))
+                        (p.Name != null && p.Name.ToLower().Contains(searchQuery)) ||
+                        (p.RawName != null && p.RawName.ToLower().Contains(searchQuery))
                     ).ToList();
                 }
+
+                EnrichMetrics(targetList, groupProcesses);
+                SortTargetList(targetList);
 
                 long totalVisibleMemory = targetList.Sum(x => x.RawMemory);
                 foreach (var item in targetList)
                 {
                     item.MemoryPercentage = totalVisibleMemory > 0 ? ((double)item.RawMemory / totalVisibleMemory * 100) : 0;
+                }
+
+                return targetList;
+                });
+
+                MEMORYSTATUSEX ms = new MEMORYSTATUSEX();
+                ms.dwLength = (uint)Marshal.SizeOf(typeof(MEMORYSTATUSEX));
+                if (GlobalMemoryStatusEx(ms) && totalRamText != null)
+                {
+                    double usedGb = (ms.ullTotalPhys - ms.ullAvailPhys) / 1073741824.0;
+                    double totalGb = ms.ullTotalPhys / 1073741824.0;
+                    string ramText = $"RAM {usedGb:0.0} / {totalGb:0.0} GB ({ms.dwMemoryLoad}%)";
+                    totalRamText.Dispatcher.Invoke(() => totalRamText.Text = ramText);
                 }
 
                 Application.Current.Dispatcher.BeginInvoke(() =>
@@ -2677,6 +2904,14 @@ namespace MakuTweakerNew
                                 item.MemoryPercentage = p.MemoryPercentage;
                                 item.Id = p.Id;
                                 item.Icon = p.Icon;
+                                item.CpuPercent = p.CpuPercent;
+                                item.DiskBytesPerSec = p.DiskBytesPerSec;
+                                item.NetBytesPerSec = p.NetBytesPerSec;
+                                item.GpuPercent = p.GpuPercent;
+                                item.VramMB = p.VramMB;
+                                item.MetricsText = p.MetricsText;
+                                item.LoadLevel = p.LoadLevel;
+                                item.RawMemory = p.RawMemory;
                             }
                             else
                             {
@@ -2699,6 +2934,7 @@ namespace MakuTweakerNew
                                 if (index != i) _items.Move(index, i);
                             }
                         }
+                        if (ProcessLoadingOverlay != null) ProcessLoadingOverlay.Visibility = Visibility.Collapsed;
                     }
                     catch
                     {
@@ -2708,7 +2944,9 @@ namespace MakuTweakerNew
             catch (Exception ex)
             {
                 Debug.WriteLine(ex.Message);
+                if (ProcessLoadingOverlay != null) ProcessLoadingOverlay.Visibility = Visibility.Collapsed;
             }
+            finally { _refreshBusy = false; }
         }
 
         private async void KillProcess_Click(object sender, RoutedEventArgs e)
@@ -2733,12 +2971,24 @@ namespace MakuTweakerNew
             {
                 try
                 {
+                    bool grouped = GroupProcessesCheck?.IsChecked ?? false;
                     foreach (var target in targets)
                     {
-                        var processesToKill = Process.GetProcessesByName(target.RawName);
-                        foreach (var proc in processesToKill)
+                        if (grouped)
                         {
-                            try { proc.Kill(); } catch { }
+                            foreach (var proc in Process.GetProcessesByName(target.RawName))
+                            {
+                                try { proc.Kill(); } catch { }
+                            }
+                        }
+                        else
+                        {
+                            try
+                            {
+                                using var proc = Process.GetProcessById(target.Id);
+                                proc.Kill();
+                            }
+                            catch { }
                         }
                     }
 
@@ -2753,6 +3003,130 @@ namespace MakuTweakerNew
                 {
                     iNKORE.UI.WPF.Modern.Controls.MessageBox.Show(ex.Message, "MakuTweaker", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
+            }
+        }
+
+        private void ContextProcessItem()
+        {
+            if (ProcessListView.SelectedItems.Count > 0 && ProcessListView.SelectedItems[0] is ProcessItem it) return;
+        }
+
+        private void SuspendProcess_Click(object sender, RoutedEventArgs e) => ChangeFrozenState(true);
+        private void ResumeProcess_Click(object sender, RoutedEventArgs e) => ChangeFrozenState(false);
+
+        private async void ChangeFrozenState(bool suspend)
+        {
+            bool group = GroupProcessesCheck?.IsChecked ?? false;
+            foreach (var sel in ProcessListView.SelectedItems)
+            {
+                if (sel is not ProcessItem item) continue;
+                try
+                {
+                    if (group)
+                    {
+                        foreach (var p in Process.GetProcessesByName(item.RawName))
+                            if (suspend) SystemHelpers.SuspendProcess(p); else SystemHelpers.ResumeProcess(p);
+                    }
+                    else
+                    {
+                        using var p = Process.GetProcessById(item.Id);
+                        if (suspend) SystemHelpers.SuspendProcess(p); else SystemHelpers.ResumeProcess(p);
+                    }
+                }
+                catch { }
+            }
+            await Task.Delay(100);
+            RefreshProcessList();
+        }
+
+        private void ColumnsBtn_Click(object sender, RoutedEventArgs e)
+        {
+            var win = new ProcessColumnsWindow { Owner = Application.Current.MainWindow };
+            win.ShowDialog();
+            RefreshProcessList();
+        }
+
+        private void SortCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (sortCombo?.SelectedItem is ComboBoxItem ci && ci.Tag != null)
+            {
+                string col = ci.Tag.ToString();
+                if (AppPrefs.Data.ProcessSortColumn == col) AppPrefs.Data.ProcessSortAsc = !AppPrefs.Data.ProcessSortAsc;
+                else { AppPrefs.Data.ProcessSortColumn = col; AppPrefs.Data.ProcessSortAsc = false; }
+                AppPrefs.Save();
+                RefreshProcessList();
+            }
+        }
+
+        private void InitGpuSelector()
+        {
+            try
+            {
+                gpuSelector.Items.Clear();
+                var adapters = GpuBenchmark.GetAdapters();
+                foreach (var (name, luid) in adapters)
+                    gpuSelector.Items.Add(new DeviceOption { DisplayName = name, Tag = luid });
+                gpuSelector.Items.Add(new DeviceOption { DisplayName = "All GPUs", Tag = "" });
+                var saved = adapters.FirstOrDefault(a => a.luid == AppPrefs.Data.GpuLuid);
+                if (!string.IsNullOrEmpty(saved.luid))
+                {
+                    foreach (var item in gpuSelector.Items)
+                        if (item is DeviceOption o && (o.Tag as string) == saved.luid) { gpuSelector.SelectedItem = item; break; }
+                }
+                else if (gpuSelector.Items.Count > 0) gpuSelector.SelectedIndex = 0;
+                _gpuProcCacheTime = DateTime.MinValue;
+            }
+            catch { }
+        }
+
+        private void GpuSelector_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (gpuSelector.SelectedItem is DeviceOption o)
+            {
+                AppPrefs.Data.GpuLuid = o.Tag as string ?? "";
+                AppPrefs.Save();
+                _gpuProcCacheTime = DateTime.MinValue;
+            }
+        }
+
+        private string _smartCacheText = "";
+        private int _smartCacheIndex = -1;
+        private DateTime _smartCacheAt = DateTime.MinValue;
+
+        private string GetSmartTextForDisk(int diskIndex)
+        {
+            if (_smartCacheIndex == diskIndex && _smartCacheAt > DateTime.Now.AddSeconds(-30)) return _smartCacheText;
+            string text = "";
+            try
+            {
+                var disks = SystemHelpers.GetDisksWithSmart(true);
+                var d = disks.FirstOrDefault(x => x.Index == diskIndex);
+                if (d != null && d.Smart != null && d.Smart.Available)
+                {
+                    string hours = d.Smart.PowerOnHours >= 0 ? $"{d.Smart.PowerOnHours} h" : "—";
+                    string starts = d.Smart.PowerOnCount >= 0 ? d.Smart.PowerOnCount.ToString() : "—";
+                    text = $"{d.Smart.HealthText} ({d.Smart.HealthPercent}%) • {hours} • {starts}";
+                }
+            }
+            catch { }
+            _smartCacheText = text;
+            _smartCacheIndex = diskIndex;
+            _smartCacheAt = DateTime.Now;
+            return text;
+        }
+
+        private void MwStateChanged(object sender, EventArgs e)
+        {
+            if (mw == null) return;
+            if (mw.WindowState == WindowState.Minimized)
+            {
+                _timer?.Stop();
+                _performanceTimer?.Stop();
+            }
+            else if (PauseIcon?.Symbol == iNKORE.UI.WPF.Modern.Controls.Symbol.Pause)
+            {
+                if (_timer != null && !_timer.IsEnabled) _timer.Start();
+                if (_performanceTimer != null && _performanceVisible && !_performanceTimer.IsEnabled) _performanceTimer.Start();
             }
         }
 
@@ -2871,6 +3245,23 @@ namespace MakuTweakerNew
             DiskFreeSpaceLabel.Text = monitoringLang["main"]["freespace"];
             DiskTypeLabel.Text = monitoringLang["main"]["typedisk"];
             DiskHealthLabel.Text = monitoringLang["main"]["state"];
+            try
+            {
+                var pm = pmgrLang["main"];
+                columnsBtn.Content = pm["columns"] ?? "Columns";
+                if (Resources["ItemContextMenu"] is ContextMenu cm)
+                {
+                    foreach (var mi in cm.Items.OfType<MenuItem>())
+                    {
+                        string h = mi.Header?.ToString() ?? "";
+                        if (h.Contains("Suspend")) mi.Header = pm["suspend"] ?? "Suspend process";
+                        else if (h.Contains("Resume")) mi.Header = pm["resume"] ?? "Resume process";
+                        else if (h.Contains("End process") || h.Contains("Завершить")) mi.Header = pm["endprocess"] ?? h;
+                        else if (h.Contains("Open file")) mi.Header = pm["location"] ?? h;
+                    }
+                }
+            }
+            catch { }
             DiskTotalReadsLabel.Text = monitoringLang["main"]["totalreads"];
             DiskTotalWritesLabel.Text = monitoringLang["main"]["totalwrites"];
             DiskTempLabel.Text = monitoringLang["main"]["temp"];
@@ -2933,7 +3324,7 @@ namespace MakuTweakerNew
             if (_performanceTimer != null)
             {
                 int newSpeedMs = Properties.Settings.Default.GraphUpdateSpeedMs;
-                if (newSpeedMs < 500) newSpeedMs = 1000;
+                if (newSpeedMs < 250) newSpeedMs = 1000;
 
                 _performanceTimer.Interval = TimeSpan.FromMilliseconds(newSpeedMs);
             }

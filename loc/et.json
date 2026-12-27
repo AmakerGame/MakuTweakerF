@@ -50,7 +50,11 @@
                 "e8b": "Paranda",
                 "driveslabel": "Peida kettatähed jaotises 'See arvuti'",
                 "choose": "Vali",
-                "showall": "Näita kõiki tähti"
+                "showall": "Näita kõiki tähti",
+                "quickfreq": "Peida kiirjuurdepääsus sageli kasutatavad kaustad",
+                "checkboxes": "Kasutage üksuste valimiseks märkeruutusid",
+                "recdocs": "Keela hiljutiste dokumentide ajalugu",
+                "confirmdel": "Failide kustutamisel kuvage kinnitusdialoog"
             },
             "status": {
                 "hdInfo1": "Valige kettatähed, mida soovite peita.",
@@ -88,7 +92,9 @@
                 "wu6b": "Blokeerida",
                 "wu6u": "Avada lukustus",
                 "status": "Tühjendatakse Windows Update'i vahemälu... See võib veidi aega võtta.",
-                "statusdis": "Muudetakse Windows Update'i olekut... See võib veidi aega võtta."
+                "statusdis": "Muudetakse Windows Update'i olekut... See võib veidi aega võtta.",
+                "wu7": "Keela valikuliste diagnostikaandmete saatmine",
+                "wu8": "Blokeerige OEM-komponentide allalaadimine Windows Update'is"
             }
         },
         "uwp": {
@@ -121,8 +127,12 @@
                 "suredialogT1": "Olete valinud kustutamise",
                 "suredialogT2": "MakuTweakeride abil.",
                 "suredialogT3": "Peate mõistma, et seda rakendust ei ole võimalik süsteemi tagasi tuua,\nja nendega seotud töö võib olla ebastabiilne.",
-                "suredialogT4": "Jätkamiseks sisesta tekstiväljale ILOVEMAKUTWEAKER ja vajuta OK.",
-                "suredialogNS": "Tühista"
+                "suredialogT4": "Jätkamiseks tippige tekstiväljale DELETE ja vajutage nuppu OK.",
+                "suredialogNS": "Tühista",
+                "selectall": "Valige kõik",
+                "removexbox": "Eemaldage ka kõik Xboxi komponendid",
+                "u38": "Märkmik",
+                "u39": "Kalkulaator"
             },
             "status": {
                 "noapps": "Te ei vali kustutatavaid rakendusi.",
@@ -198,7 +208,10 @@
                 "oldbootloader": "Luba vana Windowsi alglaadur",
                 "advancedboot": "Kuva iga käivituse ajal täpsemad alglaadimisvalikud",
                 "swap": "Keela saalefail",
-                "ttl": "Luba interneti jagamise piirangute ümbersõit (TTL 65)"
+                "ttl": "Luba interneti jagamise piirangute ümbersõit (TTL 65)",
+                "hags": "Luba riistvaraga kiirendatud GPU ajastamine (HAGS)",
+                "sitebantitle": "Blokeerige konkreetsed veebisaidid ja domeenid",
+                "sitebanopen": "Avatud"
             }
         },
         "sr": {
@@ -220,7 +233,20 @@
                 "smartscreen": "Keela SmartScreen",
                 "chkdsk": "Määra Chkdsk taimeriks 1 minut",
                 "reportbutton": "Aruanne",
-                "telemetry": "Keela kogu telemeetria ja jälgimine süsteemis"
+                "telemetry": "Keela kogu telemeetria ja jälgimine süsteemis",
+                "shadercache": "Puhastage GPU varjutaja vahemälu (NVIDIA, AMD, Intel, Direct3D)",
+                "longpaths": "Eemaldage 255 tähemärgi pikkuse limiit",
+                "transfer": "Teisaldage kasutajaandmed teisele draivile",
+                "transferinfo": "Töölaud, dokumendid, pildid, videod ja allalaaditavad failid teisaldatakse valitud kausta.",
+                "choosefolder": "Valige kaust",
+                "movedata": "Andmete teisaldamine",
+                "totalprogress": "Täielik edasiminek",
+                "categoryprogress": "Praegune kategooria",
+                "notarget": "Esmalt valige sihtkaust.",
+                "pipcache": "Tühjendage pip vahemälu",
+                "status": "Vahemälu tühjendamine... See võib veidi aega võtta.",
+                "recyclebinlabel": "Tühjenda prügikast",
+                "thumbcachelabel": "Puhastage pisipiltide vahemälu"
             },
             "status": {
                 "uacwarn": "Kui lubate valiku \"Keela kasutajakonto kontroll (UAC)\", ei tööta Windows 11-s enam failide lohistamine tegumiribale. See ei ole seotud MakuTweakeriga. Kas soovite jätkata?"
@@ -233,7 +259,9 @@
                 "minb": "Minimaalne jõudlus",
                 "maxb": "Maksimaalne jõudlus",
                 "info": "MakuTweaker võimaldab suurendada sülearvuti aku tööaega, piirates tarkvaraliselt protsessori võimsust.\nLauaarvutites aitab see vähendada kuumenemist, energiatarvet ja ventilaatorite müra, muutes süsteemi vaiksemaks ja stabiilsemaks.\nMida väiksema protsendi määrate, seda madalam on jõudlus, kuid seda pikem on aku tööaeg.\nPärast sülearvuti laadijast eemaldamist võib olla vajalik piirang uuesti määrata.",
-                "flyout": "Protsessori jõudluse piirang on määratud väärtusele "
+                "flyout": "Protsessori jõudluse piirang on määratud väärtusele ",
+                "sleeptimeout": "Unerežiimi ja ekraani ajalõpu keelamine",
+                "ultperf": "Lubage \"Ultimate Performance\" energiaplaan"
             }
         },
         "per": {
@@ -306,7 +334,50 @@
                 "modeln": "Mudel",
                 "allvram": "Kogu videomälu",
                 "devicemanu": "Seadme tootja",
-                "tooltip": "Vajutage F5 või Ctrl+S, et salvestada lehe sisu TXT-failina."
+                "tooltip": "Vajutage F5 või Ctrl+S, et salvestada lehe sisu TXT-failina.",
+                "gpubench": "GPU võrdlusalus",
+                "gpubenchrun": "GPU etalon töötab: 3 arvutust + 3 mälutesti…",
+                "gpubenchfail": "GPU etalon ebaõnnestus",
+                "png": "Ekspordi spetsifikatsioonid PNG-vormingus",
+                "smart": "S.M.A.R.T.",
+                "smartunavail": "S.M.A.R.T. andmed pole selle draivi jaoks saadaval",
+                "exporttitle": "Ekspordi arvuti spetsifikatsioonid pildina",
+                "exportdesc": "Kujutis joonistatakse üle teie töölaua taustapildi häguse koopia.",
+                "ratio": "Kuvasuhe",
+                "ratio169": "16:9 (1920 × 1080)",
+                "ratio11": "1:1 (1080 × 1080)",
+                "include": "Mida lisada",
+                "copyonly": "Kopeerige pilt ainult lõikepuhvrisse (ärge salvestage faili)",
+                "cancel": "Tühista",
+                "export": "Ekspordi",
+                "cat_all": "Kõik 5 kategooriat",
+                "cat_cpu": "Ainult protsessor",
+                "cat_ram": "Ainult mälu",
+                "cat_mb": "Ainult emaplaat",
+                "cat_gpu": "Ainult graafika/video",
+                "cat_storage": "Ainult ladustamine",
+                "allstorage": "Kogu salvestusmaht",
+                "loading": "Teie arvuti spetsifikatsioonide kohta teabe hankimine… See ei kesta kauem kui minut.",
+                "freespace": "Tasuta:",
+                "gputype": "Videomälu tüüp:",
+                "ratingtitle": "Spetsifikatsiooni reiting",
+                "ratingrate": "Üldskoor",
+                "systemdisk": "Süsteemi draiv:",
+                "testdisk": "Ketta kiiruse test",
+                "testdiskloading": "Ketta kiiruse testi käivitamine... Kui draiv on aeglane, võib see veidi aega võtta.",
+                "testdiskstop": "Lõpeta test",
+                "driverversion": "Draiveri versioon:",
+                "driverdate": "Juhi kuupäev:",
+                "disktype": "Ajami tüüp:",
+                "ramstickspeed": "Kiirus:",
+                "displtitle": "Monitor",
+                "resolution": "Resolutsioon:",
+                "refreshrate": "Värskendussagedus:",
+                "monitormodel": "Monitori mudel:",
+                "dispnoname": "Sisseehitatud ekraan",
+                "save": "Salvestage täielik arvuti spetsifikatsioonide aruanne TXT-faili",
+                "save_done": "Arvuti spetsifikatsioonide aruanne on edukalt loodud!",
+                "clipboard": "Kopeerige lühike arvuti spetsifikatsioonide aruanne lõikelauale\n\nVorming:\nCPU (südamikud/lõimed)\nRAM (mahutavus ja DDR-tüüp)\nPeamine GPU (VRAM-i maht)\nSeadme mudel / emaplaat"
             }
         },
         "pmgr": {
@@ -341,7 +412,25 @@
                 "from300mb": "alates 300 MB",
                 "from500mb": "alates 500 MB",
                 "from1000mb": "alates 1 GB",
-                "from2000mb": "alates 2 GB"
+                "from2000mb": "alates 2 GB",
+                "suspend": "Protsessi peatamine",
+                "resume": "Jätkake protsessi",
+                "columns": "Veerud",
+                "columnstitle": "Töötle veerud",
+                "col_cpu": "CPU kasutus (%)",
+                "col_mem": "Mälu",
+                "col_disk": "Ketta tegevus",
+                "col_net": "Võrgutegevus",
+                "col_pid": "PID",
+                "col_gpu": "GPU kasutamine",
+                "col_vram": "Videomälu",
+                "monitoring": "Ressursi jälgimine",
+                "backtoprocess": "Protsessi juhtimine",
+                "updspeed": "Teabe värskendussagedus:",
+                "showsysproc": "Kuva süsteemi ja mittelõpetatavad protsessid",
+                "milisec": "ms.",
+                "search": "Protsessi otsing",
+                "loading": "Protsesside laadimine…"
             }
         },
         "myan": {
@@ -352,7 +441,9 @@
                 "howitworks": "Kuidas see töötab?",
                 "banyandex": "Blokeeri Yandex",
                 "clear": "Tühjenda",
-                "makutnah": "Ära blokeeri mind!"
+                "makutnah": "Ära blokeeri mind!",
+                "siteban": "MakuTweakeri abil saate blokeerida juurdepääsu konkreetsetele veebisaitidele ja tervetele domeenidele, kasutades Windowsi sisseehitatud hostimehhanismi. Loetlege need üks rea kohta ja programm rakendab piirangud automaatselt. Veebisaidi või domeeni blokeeringu tühistamiseks eemaldage see loendist ja salvestage muudatused.",
+                "sitebandone": "Blokeeritud veebisaitide loend on edukalt värskendatud."
             }
         },
         "ab": {
@@ -375,7 +466,12 @@
                 "cfg_error": "Faili salvestamisel tekkis viga.",
                 "cfg_error1": "Faili lugemisel tekkis viga.",
                 "credL": "Versioon:\nIdee ja arendus:\nProgrammi ikoon:\nEriline tänu:",
-                "atop": "Ametlik veebisait"
+                "atop": "Ametlik veebisait",
+                "showhiddentabs": "Kuva peidetud vahelehed",
+                "disabletelemetry": "Keela Analyticsi kogumine",
+                "telemetryabt": "Programmi võimalikult kasulikuks ja mugavaks muutmiseks kogub MakuTweaker väikese hulga tehnilisi andmeid: milliseid vahekaarte ja näpunäiteid te kõige sagedamini kasutate, samuti protsessoritestide tulemusi, kui käivitate need MakuTweaker Benchmarkis. See statistika aitab meil mõista, millised funktsioonid vajavad täiustamist või parandamist ja millistele vähe tähelepanu.\n\nHindame väga teie privaatsust. MakuTweaker ei kogu kunagi teie isikuandmeid ega programmi toimimisega mitteseotud teavet. Tahame lihtsalt paremini mõista oma kasutajate vajadusi, et saaksime projekti õiges suunas edasi arendada.\n\nKui te ei soovi andmeid jagada, märkige lihtsalt ruut. Sel juhul lõpetab MakuTweaker statistika kogumise ega saada päringuid. Teie privaatsus jääb täielikult teie kontrolli alla.",
+                "specialthanks": "Eriline tänu",
+                "specialthankstext": "MarkAdderly (Mark Adderly) — for the idea, the original MakuTweaker program, and for making its source code open.\n\nBruh_SomeBody – ressursside jälgimise süsteemi arendamiseks lehel \"Task Manager\".\n\nMegicalAmongus – Windows Update'i keelamisfunktsiooni täiustamiseks ja täiustamiseks.\n\nMrNikitori – rakenduse ikooni jaoks.\nMassgrave – Windowsi ja Office'i aktiveerimisskriptide jaoks.\nLave_alpha – abi eest analüüsisüsteemi juurutamisel.\n\nKasutatud raamatukogud:"
             }
         },
         "tooltips": {
@@ -402,7 +498,149 @@
                 "bing": "Windows 10 ja Windows 11 uuemates versioonides pakub süsteem „Start“-menüü otsingusse teksti sisestamisel tulemusi Bingist. Kui see funktsioon välja lülitada, kuvatakse paremal pool teavet leitud faili kohta.",
                 "MakuTweakerProcessMGR": "Vahekaart \"Protsessi juhtimine\" - on parim analoog Windowsi ülesannete haldurile.\nLahendus on võimalikult kasutajasõbralik: süsteemiprotsessid, mida niikuinii ei saa lõpetada, on peidetud. Näidatakse ainult neid protsesse, mille kasutaja on ise käivitanud.\nKõik protsessid sorteeritakse automaatselt suuremast mälukasutusest väiksema poole. Samuti on võimalik määrata protsesside kuvamiseks minimaalne mälukasutuse künnis – alates 50 megabaitist kuni 2 gigabaitini. See on mugav, et filtreerida nimekirja ja jätta alles ainult kõige \"raskemad\"  protsessid – näiteks monteerimisprogrammid, virtuaalmasinad või mängud. \nMakuTweakeri protsesside haldamise peamine trikk on allosas olev märkeruut\"Kuva ainult hangunud protsessid\". Kui Windowsis on aken märgitud hangununa ja muutunud valgeks, saab sisse lülitada ainult selliste akende kuvamise, et kiiresti leida hangunud protsess ja see lõpetada.\nSamuti saate protsessi parema hiireklõpsuga avada kontekstimenüü. Selles saab erinevalt ülesannete haldurist kohe avada protsessi \"Faili asukoha\". Ja kui vajutada \"Lõpeta protsess\" - lõpetatakse kohe kogu protsesside puu.\n\nMakuTweakeris kasutatava operatiivmälu tarbimise arvestussüsteem erineb ülesannete haldurist - MakuTweakeris on väärtused realistlikumad.\nAsi on selles, et programm võtab arvesse kasutatavaid süsteemiressursse, aga ka rakenduste poolt reserveeritud üleliigset mälu, mida ülesannete haldur varjab. Tänu sellele on näiteks võimalik teada saada videomontaažiprogrammide tegelikku mälukasutust, mis reserveerivad operatiivmälu videoklippide eelvaatamiseks. See kehtib mis tahes programmide kohta.",
                 "MakuTweakerProcessMGR1": "Klõpsake nuppu, et avada abiakna.",
-                "ttl": "Venemaa mobiilsideoperaatorid (nt MTS, Beeline, MegaFon, Tele2, Yota) blokeerivad sageli või nõuavad lisatasu piiramatu interneti jagamise eest nutitelefonilt arvutile. Nad jälgivad seda TTL-parameetri abil, mille vaikimisi väärtus on Windowsis 128 ja telefonides 64. TTL-i väärtuse fikseerimine 65-le toob kaasa selle, et telefoni läbimisel väheneb väärtus 1 võrra ja operaator saab standardse „nutitelefoni” paketi väärtusega 64. Ta näeb, et võrk jagatakse väidetavalt teisele nutitelefonile, mitte arvutile, mistõttu võib see päästa liigsest nõudest arve tasuda.\nMakuTweaker ei garanteeri mingil juhul, et see toimib.\nVenemaal on see registri parameeter muutumas üha populaarsemaks.\nSelle lisamist palusid MakuTweakeri kasutajad Venemaalt."
+                "ttl": "Venemaa mobiilsideoperaatorid (nt MTS, Beeline, MegaFon, Tele2, Yota) blokeerivad sageli või nõuavad lisatasu piiramatu interneti jagamise eest nutitelefonilt arvutile. Nad jälgivad seda TTL-parameetri abil, mille vaikimisi väärtus on Windowsis 128 ja telefonides 64. TTL-i väärtuse fikseerimine 65-le toob kaasa selle, et telefoni läbimisel väheneb väärtus 1 võrra ja operaator saab standardse „nutitelefoni” paketi väärtusega 64. Ta näeb, et võrk jagatakse väidetavalt teisele nutitelefonile, mitte arvutile, mistõttu võib see päästa liigsest nõudest arve tasuda.\nMakuTweaker ei garanteeri mingil juhul, et see toimib.\nVenemaal on see registri parameeter muutumas üha populaarsemaks.\nSelle lisamist palusid MakuTweakeri kasutajad Venemaalt.",
+                "hags": "Riistvarakiirendusega GPU ajastamine võimaldab GPU-l ise oma mälu ja ajastamist hallata. Nõuab taaskäivitamist ning toetatud GPU-d ja draiverit.",
+                "ultperf": "Lubab peidetud \"Ultimate Performance\" toiteplaani. See keelab enamiku protsessori energiasäästufunktsioone, muutes süsteemi tundlikumaks ja kiiremaks. See aga suurendab ka elektritarbimist ja soojuse tootmist. Sobib kõige paremini lauaarvutitele. Sülearvutitel võib see aku tööiga märkimisväärselt lühendada."
+            }
+        },
+        "apps": {
+            "main": {
+                "label": "Rakenduste haldamine",
+                "search": "Otsige rakendusi ja väljaandjaid",
+                "uninstall": "Desinstallige",
+                "openloc": "Ava faili asukoht",
+                "hidepublisher": "Peida kõik selle väljaandja rakendused",
+                "clearhidden": "Kuva kõik väljaandjad",
+                "showsystem": "Kuva süsteemikomponendid ja Microsofti teenusekirjed",
+                "dblclick": "Desinstallige topeltklõpsuga",
+                "export": "Ekspordi TXT-sse",
+                "refresh": "Värskenda",
+                "loading": "Installitud rakenduste laadimine…",
+                "shown": "Näidatud on {0} rakendust, kokku {1} installitud",
+                "exported": "Eksporditi {0} rakendust asukohta {1}",
+                "notfound": "Desinstallerit ei leitud või seda ei saanud käivitada.",
+                "errorcode": "Desinstallija lõpetas veaga (kood {0}).",
+                "cleanupq": "Rakendus võib olla juba eemaldatud. Kas eemaldada see kirje MakuTweakeri loendist ja Windowsi registrist?",
+                "removed": "Ülejäänud kirje eemaldatud: {0}",
+                "removefail": "Registrikirjet ei saanud eemaldada. Käivitage MakuTweaker administraatorina.",
+                "uninstalled": "Desinstallitud: {0}",
+                "locationna": "Faili asukoht pole selle rakenduse jaoks saadaval.",
+                "hiddenpub_none": "Varjatud väljaandjad: puuduvad",
+                "hiddenpub": "Varjatud avaldajad ({0}): {1}",
+                "sort_az": "Nimi (A–Z)",
+                "sort_za": "Nimi (Z–A)",
+                "sort_new": "Uusim installitud esimesena",
+                "sort_old": "Vanim paigaldatud esimesena",
+                "col_name": "Rakendus",
+                "col_publisher": "Kirjastaja",
+                "col_date": "Installimise kuupäev",
+                "col_version": "Versioon"
+            }
+        },
+        "startup": {
+            "main": {
+                "label": "Autostart",
+                "search": "Otsige käivitusüksusi",
+                "sortname": "Sorteeri nime järgi",
+                "sortstatus": "Sorteeri oleku järgi",
+                "add": "Lisa rakendus",
+                "refresh": "Värskenda",
+                "delete": "Kustuta käivitamisest",
+                "openloc": "Ava faili asukoht",
+                "enabled": "Lubatud",
+                "disabled": "Keelatud",
+                "loading": "Käivitusüksuste kogumine…",
+                "status": "{0} käivitusüksust",
+                "added": "Lisatud käivitamisse: {0}",
+                "addshortcut": "Lisatud käivitamise otsetee: {0}",
+                "locationna": "Faili asukoht pole selle üksuse jaoks saadaval.",
+                "srcd_store": "Microsofti pood",
+                "srcd_folder": "Kasutaja kaust",
+                "srcd_allfolder": "Kõigi kasutajate kaust",
+                "srcd_useronce": "Kasutaja (üks kord)",
+                "srcd_allonce": "Kõik kasutajad (üks kord)",
+                "srcd_all": "Kõik kasutajad",
+                "srcd_all32": "Kõik kasutajad (32-bitine)"
+            }
+        },
+        "wininfo": {
+            "main": {
+                "copyhint": "Klõpsake kaardil selle väärtuse kopeerimiseks. Hoidke all klahvi Ctrl ja klõpsake mitut kaarti, seejärel vajutage nende kokku kopeerimiseks klahvikombinatsiooni Ctrl+C.",
+                "label": "Windowsi teave",
+                "status_on": "Lubatud",
+                "status_off": "Keelatud",
+                "name": "Operatsioonisüsteem",
+                "version": "Versioon",
+                "edition": "väljaanne",
+                "build": "Ehitada",
+                "install_date": "Installimise kuupäev",
+                "activation": "Aktiveerimise olek",
+                "locale_header": "Piirkondlikud sätted",
+                "isolation_header": "Virtualiseerimine ja isoleerimine",
+                "protection_header": "Kaitsekomponendid",
+                "language": "Süsteemi keel",
+                "region": "Piirkond",
+                "timezone": "Ajavöönd",
+                "activated": "Aktiveeritud",
+                "not_activated": "Pole aktiveeritud",
+                "unknown": "Tundmatu",
+                "not_supported": "Ei toetata",
+                "present": "kohal",
+                "working": "Töötab",
+                "status_off_or_not_found": "Ei leitud / keelatud",
+                "on_enforced": "Lubatud (jõustatud)",
+                "on_audit": "Auditirežiim (audit)",
+                "on_not_working": "Lubatud (kuid ei tööta)",
+                "on_realtime": "Lubatud (reaalajas)",
+                "coreisol": "Südamiku isoleerimine",
+                "uac": "Kasutajakonto kontroll (UAC)",
+                "uac_off_no_prompt": "(Kõrgus puudub) Keelatud",
+                "uac_medium": "Keskmine (tase {0})"
+            }
+        },
+        "monitoring": {
+            "main": {
+                "CPU": "CPU",
+                "GPU": "GPU",
+                "RAM": "RAM",
+                "Network": "Võrk",
+                "Disk": "Ajamid",
+                "fetching": "Tuvastamine...",
+                "allnetwork": "Kõik võrguadapterid",
+                "alldrives": "Kõik draivid",
+                "other": "muud",
+                "unknown": "Tundmatu",
+                "sdc": "SD-kaart",
+                "show": "Näita",
+                "hide": "Peida",
+                "cpuusage": "CPU kasutamine",
+                "cpufreq": "Sagedus",
+                "proccount": "Protsessid",
+                "uptime": "Tööaeg",
+                "gpuusage": "GPU kasutamine",
+                "gpumem": "GPU mälukasutus",
+                "gpucod": "Kodeerija kasutamine",
+                "ram": "Mälu kasutamine",
+                "rampafi": "Lehekülje fail",
+                "netload": "Laadi alla",
+                "netusage": "Laadi üles",
+                "ipv4": "IPv4 aadress",
+                "ipad": "Väline IP",
+                "mac": "MAC-aadress",
+                "diskusage": "Ketta tegevus",
+                "readspeed": "Lugemiskiirus",
+                "writespeed": "Kirjutamise kiirus",
+                "capacity": "Mahutavus",
+                "freespace": "Vaba ruum",
+                "typedisk": "Ketta tüüp",
+                "totalwrites": "Kokkukirjutusi",
+                "totalreads": "Lugemisi kokku",
+                "state": "Olek",
+                "cpu_all": "Üldine graafik",
+                "cpu_cores": "Põhigraafik",
+                "cpu_threads": "Lõimegraafik",
+                "temp": "Temperatuur",
+                "tdp": "TDP"
             }
         }
     }

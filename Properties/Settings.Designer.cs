@@ -338,18 +338,6 @@ namespace MakuTweakerNew.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("False")]
-        public bool disableTelemetry {
-            get {
-                return ((bool)(this["disableTelemetry"]));
-            }
-            set {
-                this["disableTelemetry"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("False")]
         public bool showhiddentabs {
             get {
                 return ((bool)(this["showhiddentabs"]));

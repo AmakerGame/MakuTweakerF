@@ -28,16 +28,36 @@ namespace MakuTweakerNew
     public partial class Perf : Page
     {
         bool isLoaded = false;
+        private bool _initializing = true;
         public Perf()
         {
             InitializeComponent();
             LoadLang();
-            checkReg();
             this.Loaded += Perf_Loaded;
-            var languageCode = Properties.Settings.Default.lang ?? "en";
-            var perfor = MainWindow.Localization.LoadLocalization(languageCode, "perfor");
-            isLoaded = true;
+            _ = InitAsync();
+        }
 
+        private async Task InitAsync()
+        {
+            try
+            {
+                var (video, sleep, ultimate) = await Task.Run(() =>
+                {
+                    string v = GetCmdOutput("powercfg", "/q SCHEME_CURRENT SUB_VIDEO VIDEOIDLE");
+                    string s = GetCmdOutput("powercfg", "/q SCHEME_CURRENT SUB_SLEEP STANDBYIDLE");
+                    bool u = false;
+                    try { u = IsUltimatePerformanceActive(); } catch { }
+                    return (v, s, u);
+                });
+                sleeptimeout.IsOn = IsPowerSettingZero(video) && IsPowerSettingZero(sleep);
+                ultperf.IsOn = ultimate;
+            }
+            catch { }
+            finally
+            {
+                _initializing = false;
+                isLoaded = true;
+            }
         }
 
         private string GetCmdOutput(string command, string arguments)
@@ -214,7 +234,7 @@ namespace MakuTweakerNew
 
         private void sleeptimeout_Toggled(object sender, RoutedEventArgs e)
         {
-            if (isLoaded)
+            if (isLoaded && !_initializing)
             {
                 RunCmdCommand("powercfg", $"-change -monitor-timeout-ac {(sleeptimeout.IsOn ? "0" : "10")}");
                 RunCmdCommand("powercfg", $"-change -monitor-timeout-dc {(sleeptimeout.IsOn ? "0" : "5")}");
@@ -225,7 +245,7 @@ namespace MakuTweakerNew
 
         private void ultperf_Toggled(object sender, RoutedEventArgs e)
         {
-            if (!isLoaded)
+            if (!isLoaded || _initializing)
                 return;
 
             try
@@ -265,11 +285,13 @@ namespace MakuTweakerNew
 
 
 
-        private void Perf_Loaded(object sender, RoutedEventArgs e)
+        private async void Perf_Loaded(object sender, RoutedEventArgs e)
         {
-            RunPowerCfg("-attributes SUB_PROCESSOR PROCTHROTTLEMAX -ATTRIB_HIDE");
-
-            int percent = GetCurrentThrottlePercent();
+            int percent = await Task.Run(() =>
+            {
+                RunPowerCfg("-attributes SUB_PROCESSOR PROCTHROTTLEMAX -ATTRIB_HIDE");
+                return GetCurrentThrottlePercent();
+            });
 
             if (percent >= 1 && percent <= 100)
                 percentslider.Value = percent / 10.0;

@@ -118,8 +118,10 @@ namespace MakuTweakerNew
             InitializeComponent();
             this.PreviewKeyDown += PCI_PreviewKeyDown;
             LoadLang();
-            Loaded += async (_, __) => await LoadSystemInfoAsync();
+            Loaded += async (_, __) => { if (!_infoLoaded) { _infoLoaded = true; await LoadSystemInfoAsync(); } };
         }
+
+        private bool _infoLoaded;
 
         private async Task LoadSystemInfoAsync()
         {
@@ -147,7 +149,40 @@ namespace MakuTweakerNew
             await LoadGpuListAsync();
             await LoadStorageListAsync();
             await HideProgressSmoothAsync();
+            ApplyVmSafeMode();
             _ = UpdateFreeSpaceInBackgroundAsync();
+        }
+
+        private void ApplyVmSafeMode()
+        {
+            try
+            {
+                if (!SystemHelpers.IsVirtualMachine()) return;
+                static IEnumerable<T> FindAll<T>(DependencyObject root) where T : DependencyObject
+                {
+                    int n = VisualTreeHelper.GetChildrenCount(root);
+                    for (int i = 0; i < n; i++)
+                    {
+                        var child = VisualTreeHelper.GetChild(root, i);
+                        if (child is T t) yield return t;
+                        foreach (var inner in FindAll<T>(child)) yield return inner;
+                    }
+                }
+                string[] unknown = { UnknownStr, "—", "", "N/A", "Unknown", "Неизвестно" };
+                foreach (var card in FindAll<iNKORE.UI.WPF.Modern.Controls.SettingsCard>(MainScrollViewer))
+                {
+                    bool hasValue = false, hasKnown = false;
+                    foreach (var tb in FindAll<TextBlock>(card))
+                    {
+                        if (tb.Name == null || !(tb.Name.EndsWith("Value") || tb.Name.Contains("Text") || tb.Name == "videon" || tb.Name == "vram")) continue;
+                        hasValue = true;
+                        string txt = tb.Text?.Trim() ?? "";
+                        if (!unknown.Contains(txt)) hasKnown = true;
+                    }
+                    if (hasValue && !hasKnown) card.Visibility = Visibility.Collapsed;
+                }
+            }
+            catch { }
         }
 
         private async Task RunRatingSingleBenchmarkAsync()
@@ -403,6 +438,9 @@ namespace MakuTweakerNew
             gpudriverdatel.Header = _pci["main"]["driverdate"];
 
             benchmarkLabel.Text = _pci["main"]["benchtitle"];
+            gpuBench.Content = _pci["main"]["gpubench"] ?? "GPU Benchmark";
+            ssdsmartl.Header = _pci["main"]["smart"] ?? "S.M.A.R.T.";
+            exportBtn.ToolTip = _pci["main"]["png"] ?? "Export specifications as PNG";
             singleBench.Content = _pci["main"]["benchbutton"];
             multiBench.Content = _pci["main"]["benchbutton2"];
             benchmarkResultText.Text = _pci["main"]["benchtip"];
@@ -810,6 +848,88 @@ namespace MakuTweakerNew
             {
                 ssdFreeProgress.Visibility = Visibility.Visible;
                 ssdfreeValue.Text = "";
+            }
+
+            try
+            {
+                var smart = SystemHelpers.GetDisksWithSmart(true);
+                var match = smart.FirstOrDefault(d => !string.IsNullOrEmpty(storage.Name) &&
+                    (d.Model.Equals(storage.Name, StringComparison.OrdinalIgnoreCase) ||
+                     storage.Name.StartsWith(d.Model, StringComparison.OrdinalIgnoreCase) ||
+                     d.Model.StartsWith(storage.Name, StringComparison.OrdinalIgnoreCase)));
+                if (match == null && smart.Count == _storageDevices.Count)
+                    match = smart[Math.Min(index, smart.Count - 1)];
+                if (match == null)
+                {
+                    ssdSmartValue.Text = _pci["main"]["smartunavail"] ?? "S.M.A.R.T. data is not available for this drive";
+                }
+                else
+                {
+                    var si = match.Smart;
+                    string health = !si.Available ? "N/A" : $"{si.HealthText} ({si.HealthPercent}%)";
+                    string hours = si.PowerOnHours >= 0 ? $"{si.PowerOnHours} h" : "—";
+                    string starts = si.PowerOnCount >= 0 ? si.PowerOnCount.ToString() : "—";
+                    ssdSmartValue.Text = $"Health: {health}   •   Power-on hours: {hours}   •   Power-on count: {starts}";
+                }
+                var meta = SystemHelpers.GetPhysicalDiskMeta(match?.Index ?? 0);
+                if (match != null && (meta.bus > 0 || meta.media > 0))
+                    ssdtypeValue.Text = SystemHelpers.DescribeBusType(meta.bus, meta.media, match.Model, match.BusType);
+            }
+            catch { ssdSmartValue.Text = _pci["main"]["smartunavail"] ?? "S.M.A.R.T. data is not available"; }
+        }
+
+        private async void gpuBench_Click(object sender, RoutedEventArgs e)
+        {
+            gpuBench.IsEnabled = false;
+            gpuBenchResult.Text = _pci["main"]["gpubenchrun"] ?? "Running GPU benchmark: 3 compute + 3 memory tests…";
+            try
+            {
+                var res = await GpuBenchmark.RunAsync(AppPrefs.Data.GpuLuid);
+                if (!res.Success)
+                {
+                    gpuBenchResult.Text = (_pci["main"]["gpubenchfail"] ?? "GPU benchmark failed") + ": " + res.Error;
+                }
+                else
+                {
+                    gpuBenchResult.Text = $"{res.AdapterName}: compute {res.ComputeGFlops:0} GFLOPS, memory bandwidth {res.MemoryBandwidthGBs:0.0} GB/s — average score {res.AverageScore:0.0} / 100";
+                }
+            }
+            catch (Exception ex) { gpuBenchResult.Text = (_pci["main"]["gpubenchfail"] ?? "GPU benchmark failed") + ": " + ex.Message; }
+            finally { gpuBench.IsEnabled = true; }
+        }
+
+        private async void ExportImage_Click(object sender, RoutedEventArgs e)
+        {
+            var dlg = new ExportImageWindow { Owner = Window.GetWindow(this) };
+            if (dlg.ShowDialog() != true) return;
+            try
+            {
+                var bitmap = SpecImageRenderer.Render(this, dlg.Square, dlg.Category);
+                if (dlg.CopyOnly)
+                {
+                    Clipboard.SetImage(bitmap);
+                    iNKORE.UI.WPF.Modern.Controls.MessageBox.Show("The picture was copied to the clipboard.", "MakuTweaker", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                else
+                {
+                    var sfd = new Microsoft.Win32.SaveFileDialog
+                    {
+                        Filter = "PNG image (*.png)|*.png",
+                        FileName = dlg.Square ? "MakuTweaker PC Info (1x1).png" : "MakuTweaker PC Info (16x9).png"
+                    };
+                    if (sfd.ShowDialog() == true)
+                    {
+                        var encoder = new PngBitmapEncoder();
+                        encoder.Frames.Add(BitmapFrame.Create(bitmap));
+                        using var fs = File.Create(sfd.FileName);
+                        encoder.Save(fs);
+                        iNKORE.UI.WPF.Modern.Controls.MessageBox.Show("Saved: " + sfd.FileName, "MakuTweaker", MessageBoxButton.OK, MessageBoxImage.Information);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                iNKORE.UI.WPF.Modern.Controls.MessageBox.Show(ex.Message, "MakuTweaker", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -1234,39 +1354,43 @@ namespace MakuTweakerNew
         {
             return await Task.Run(() =>
             {
+                string tempFile = Path.Combine(Path.GetTempPath(), "MakuTweaker_Disk_Bench.tmp");
                 try
                 {
-                    string tempFile = Path.Combine(Path.GetTempPath(), "MakuTweaker_Disk_Bench.tmp");
-                    int bufferSize = 1024 * 1024 * 32;
-                    int chunks = 8;
-                    byte[] data = new byte[bufferSize];
-                    new Random().NextBytes(data);
+                    const int blockSize = 16 * 1024 * 1024;
+                    const int blocks = 4;
+                    byte[] data = new byte[blockSize];
+                    new Random(1337).NextBytes(data);
+                    const FileOptions noBuffering = (FileOptions)0x20000000;
 
-                    Stopwatch sw = new Stopwatch();
-                    const FileOptions NoBuffering = (FileOptions)0x20000000;
-
-                    using (FileStream fs = new FileStream(tempFile, FileMode.Create, FileAccess.Write, FileShare.None, 4096, FileOptions.WriteThrough | NoBuffering))
+                    var writeSw = Stopwatch.StartNew();
+                    using (var fs = new FileStream(tempFile, FileMode.Create, FileAccess.Write, FileShare.None, 1 << 20, noBuffering | FileOptions.WriteThrough))
                     {
-                        for (int i = 0; i < chunks; i++)
-                            fs.Write(data, 0, data.Length);
+                        for (int i = 0; i < blocks; i++) fs.Write(data, 0, data.Length);
+                        fs.Flush(true);
                     }
+                    writeSw.Stop();
 
-                    sw.Start();
-                    using (FileStream fs = new FileStream(tempFile, FileMode.Open, FileAccess.Read, FileShare.None, 4096, FileOptions.SequentialScan | NoBuffering))
+                    var readSw = Stopwatch.StartNew();
+                    long totalRead = 0;
+                    using (var fs = new FileStream(tempFile, FileMode.Open, FileAccess.Read, FileShare.Read, 1 << 20, FileOptions.SequentialScan | noBuffering))
                     {
                         int bytesRead;
-                        while ((bytesRead = fs.Read(data, 0, data.Length)) > 0) { }
+                        while ((bytesRead = fs.Read(data, 0, data.Length)) > 0) totalRead += bytesRead;
                     }
-                    sw.Stop();
+                    readSw.Stop();
 
-                    File.Delete(tempFile);
-                    double readTime = sw.Elapsed.TotalSeconds;
-                    double readSpeedMBps = 256.0 / readTime;
-                    return readSpeedMBps;
+                    double readMBps = totalRead / 1048576.0 / Math.Max(0.001, readSw.Elapsed.TotalSeconds);
+                    double writeMBps = (double)blockSize * blocks / 1048576.0 / Math.Max(0.001, writeSw.Elapsed.TotalSeconds);
+                    return (readMBps + writeMBps) / 2.0;
                 }
                 catch
                 {
                     return 0.0;
+                }
+                finally
+                {
+                    try { if (File.Exists(tempFile)) File.Delete(tempFile); } catch { }
                 }
             });
         }
@@ -1296,20 +1420,18 @@ namespace MakuTweakerNew
             rateRamScore.Text = $"{ramScore:F1} / 10";
             rateRamDetails.Text = ramDetails;
 
+            var gpuBenchTask = GpuBenchmark.RunAsync(AppPrefs.Data.GpuLuid);
             double gpuScore = 0;
             string gpuDetails = "";
             try
             {
                 ulong totalVramBytes = (ulong)_gpus.Sum(g => (long)g.VRamBytes);
                 double vramGb = totalVramBytes / (1024.0 * 1024 * 1024);
-                gpuScore = Math.Clamp(vramGb * (10.0 / 16.0), 0, 10.0);
-
                 string gpuName = _gpus.OrderByDescending(g => g.VRamBytes).FirstOrDefault()?.Name ?? UnknownStr;
                 gpuDetails = $"{gpuName} / {summaryVramText.Text}";
             }
             catch { gpuScore = 0.0; }
-
-            rateGpuScore.Text = $"{gpuScore:F1} / 10";
+            rateGpuScore.Text = "…";
             rateGpuDetails.Text = gpuDetails;
 
             rateStorageScore.Visibility = Visibility.Collapsed;
@@ -1438,12 +1560,35 @@ namespace MakuTweakerNew
                 return cpuScore;
             }
 
+            async Task<double> UpdateGpuAsync()
+            {
+                try
+                {
+                    var gres = await gpuBenchTask;
+                    if (gres.Success)
+                    {
+                        gpuScore = Math.Clamp(gres.AverageScore / 10.0, 0, 10.0);
+                        gpuDetails = $"{gres.AdapterName} / {gres.MemoryBandwidthGBs:0} GB/s";
+                    }
+                    else
+                    {
+                        ulong totalVramBytes = (ulong)_gpus.Sum(g => (long)g.VRamBytes);
+                        gpuScore = Math.Clamp(totalVramBytes / 1073741824.0 * (10.0 / 16.0), 0, 10.0);
+                    }
+                }
+                catch { gpuScore = 0; }
+                rateGpuScore.Text = $"{gpuScore:F1} / 10";
+                rateGpuDetails.Text = gpuDetails;
+                return gpuScore;
+            }
+
             var storageTask = UpdateStorageAsync();
             var cpuTask = UpdateCpuAsync();
-            await Task.WhenAll(storageTask, cpuTask);
+            var gpuTask = UpdateGpuAsync();
+            await Task.WhenAll(storageTask, cpuTask, gpuTask);
 
             rateTotalRing.Visibility = Visibility.Collapsed;
-            double totalScore = (cpuTask.Result + ramScore + gpuScore + storageTask.Result) / 4.0;
+            double totalScore = (cpuTask.Result + ramScore + gpuTask.Result + storageTask.Result) / 4.0;
             rateTotalText.Text = $"{totalScore:F1} / 10";
         }
 

@@ -50,7 +50,11 @@
                 "e8b": "修復",
                 "driveslabel": "隱藏「本機」中的磁碟機代號",
                 "choose": "選擇",
-                "showall": "顯示所有代號"
+                "showall": "顯示所有代號",
+                "quickfreq": "在快速存取中隱藏常用資料夾",
+                "checkboxes": "使用複選框選擇項目",
+                "recdocs": "停用最近文檔歷史記錄",
+                "confirmdel": "刪除檔案時顯示確認對話框"
             },
             "status": {
                 "hdInfo1": "選擇您想要隱藏的磁碟機代號。",
@@ -88,7 +92,9 @@
                 "wu6b": "封鎖",
                 "wu6u": "解鎖",
                 "status": "正在清除 Windows Update 快取... 這可能需要一些時間。",
-                "statusdis": "正在變更 Windows Update 狀態... 這可能需要一些時間。"
+                "statusdis": "正在變更 Windows Update 狀態... 這可能需要一些時間。",
+                "wu7": "停用發送可選診斷數據",
+                "wu8": "在 Windows 更新中阻止 OEM 元件下載"
             }
         },
         "uwp": {
@@ -121,8 +127,12 @@
                 "suredialogT1": "您選擇了移除",
                 "suredialogT2": "使用 MakuTweaker。",
                 "suredialogT3": "您必須了解，這些應用程式一旦移除將無法還原，\n且與這些元件相關的功能可能會變得不穩定。",
-                "suredialogT4": "若要繼續，請在文字欄位輸入 ILOVEMAKUTWEAKER 並點擊確定。",
-                "suredialogNS": "取消"
+                "suredialogT4": "若要繼續，請在文字方塊中鍵入 DELETE，然後按確定。",
+                "suredialogNS": "取消",
+                "selectall": "選擇全部",
+                "removexbox": "同時刪除所有 Xbox 組件",
+                "u38": "記事本",
+                "u39": "計算機"
             },
             "status": {
                 "noapps": "您未選擇任何要移除的應用程式。",
@@ -198,7 +208,10 @@
                 "oldbootloader": "啟用傳統系統開機載入程式",
                 "advancedboot": "每次開機時顯示進階選項",
                 "swap": "停用分頁檔",
-                "ttl": "啟用網路共享限制繞過 (TTL 65)"
+                "ttl": "啟用網路共享限制繞過 (TTL 65)",
+                "hags": "啟用硬體加速 GPU 調度 (HAGS)",
+                "sitebantitle": "阻止特定網站和網域",
+                "sitebanopen": "打開"
             }
         },
         "sr": {
@@ -220,7 +233,20 @@
                 "smartscreen": "停用 SmartScreen",
                 "chkdsk": "將 Chkdsk 超時設定為 1 分鐘",
                 "reportbutton": "報告",
-                "telemetry": "停用系統中所有遙測與追蹤"
+                "telemetry": "停用系統中所有遙測與追蹤",
+                "shadercache": "清理 GPU 著色器快取（NVIDIA、AMD、Intel、Direct3D）",
+                "longpaths": "刪除 255 個字元的路徑長度限制",
+                "transfer": "將用戶資料移動到另一個驅動器",
+                "transferinfo": "桌面、文件、圖片、影片和下載將移至所選資料夾。",
+                "choosefolder": "選擇資料夾",
+                "movedata": "行動數據",
+                "totalprogress": "總進度",
+                "categoryprogress": "目前類別",
+                "notarget": "首先選擇一個目標資料夾。",
+                "pipcache": "清除點快取",
+                "status": "清除快取...這可能需要一些時間。",
+                "recyclebinlabel": "清空回收站",
+                "thumbcachelabel": "清理縮圖緩存"
             },
             "status": {
                 "uacwarn": "啟用「停用使用者帳戶控制 (UAC)」選項後，Windows 11 的工作列拖放功能將會失效。MakuTweaker 與此問題無關。您確定要繼續嗎？"
@@ -233,7 +259,9 @@
                 "minb": "最低效能",
                 "maxb": "最高效能",
                 "info": "透過 MakuTweaker，您可以透過軟體限制處理器功率等級，藉此延長筆記型電腦的電池續航力。\n在桌上型電腦上，這有助於降低發熱、功耗與風扇噪音，使系統運作更安靜穩定。\n百分比設定越低，效能越低，但電池續航力越長。\n筆記型電腦拔除電源後，可能需要重新設定限制。",
-                "flyout": "處理器效能限制已設定為 "
+                "flyout": "處理器效能限制已設定為 ",
+                "sleeptimeout": "禁用睡眠和螢幕超時",
+                "ultperf": "啟用“終極效能”電源計劃"
             }
         },
         "per": {
@@ -306,7 +334,50 @@
                 "modeln": "型號",
                 "allvram": "總顯示記憶體",
                 "devicemanu": "設備製造商",
-                "tooltip": "按下 F5 或 Ctrl+S 以將頁面內容儲存為 TXT 檔案。"
+                "tooltip": "按下 F5 或 Ctrl+S 以將頁面內容儲存為 TXT 檔案。",
+                "gpubench": "GPU 基準測試",
+                "gpubenchrun": "執行 GPU 基準測試：3 項計算 + 3 項記憶體測試...",
+                "gpubenchfail": "GPU 基準測試失敗",
+                "png": "將規格導出為 PNG",
+                "smart": "聰明",
+                "smartunavail": "聰明該驅動器沒有可用數據",
+                "exporttitle": "將 PC 規格匯出為影像",
+                "exportdesc": "該圖像繪製在桌面壁紙的模糊副本上。",
+                "ratio": "縱橫比",
+                "ratio169": "16:9(1920×1080)",
+                "ratio11": "1:1（1080×1080）",
+                "include": "包括什麼",
+                "copyonly": "僅將圖片複製到剪貼簿（不儲存檔案）",
+                "cancel": "取消",
+                "export": "出口",
+                "cat_all": "所有 5 個類別",
+                "cat_cpu": "僅處理器",
+                "cat_ram": "僅內存",
+                "cat_mb": "僅主機板",
+                "cat_gpu": "僅圖形/視頻",
+                "cat_storage": "僅儲存",
+                "allstorage": "總儲存容量",
+                "loading": "正在檢索有關您的電腦規格的資訊...這將花費不超過一分鐘的時間。",
+                "freespace": "免費：",
+                "gputype": "視訊記憶體類型：",
+                "ratingtitle": "規格等級",
+                "ratingrate": "總分",
+                "systemdisk": "系統驅動器：",
+                "testdisk": "磁碟速度測試",
+                "testdiskloading": "執行磁碟速度測試...如果磁碟機速度慢，這可能需要一些時間。",
+                "testdiskstop": "停止測試",
+                "driverversion": "驅動版本：",
+                "driverdate": "司機日期：",
+                "disktype": "驅動器類型：",
+                "ramstickspeed": "速度：",
+                "displtitle": "監視器",
+                "resolution": "解析度：",
+                "refreshrate": "刷新率：",
+                "monitormodel": "顯示器型號：",
+                "dispnoname": "內建顯示器",
+                "save": "將完整的 PC 規格報告儲存到 TXT 文件",
+                "save_done": "PC規格報告已成功建立！",
+                "clipboard": "將簡短的 PC 規格報告複製到剪貼簿\n\n格式：\nCPU（核心/執行緒）\nRAM（容量和DDR類型）\n主 GPU（VRAM 數量）\n設備型號/主機板"
             }
         },
         "pmgr": {
@@ -341,7 +412,25 @@
                 "from300mb": "300 MB 以上",
                 "from500mb": "500 MB 以上",
                 "from1000mb": "1 GB 以上",
-                "from2000mb": "2 GB 以上"
+                "from2000mb": "2 GB 以上",
+                "suspend": "暫停進程",
+                "resume": "復原行程",
+                "columns": "專欄",
+                "columnstitle": "工藝塔",
+                "col_cpu": "CPU 使用率 (%)",
+                "col_mem": "記憶體",
+                "col_disk": "磁碟活動",
+                "col_net": "網路活動",
+                "col_pid": "PID",
+                "col_gpu": "GPU使用率",
+                "col_vram": "視訊記憶體",
+                "monitoring": "資源監控",
+                "backtoprocess": "流程管理",
+                "updspeed": "資訊刷新率：",
+                "showsysproc": "顯示系統和不可終止的進程",
+                "milisec": "女士。",
+                "search": "流程搜尋",
+                "loading": "正在載入處理程序…"
             }
         },
         "myan": {
@@ -352,7 +441,9 @@
                 "howitworks": "這是如何運作的？",
                 "banyandex": "封鎖 Yandex",
                 "clear": "清除",
-                "makutnah": "不要封鎖我！"
+                "makutnah": "不要封鎖我！",
+                "siteban": "透過 MakuTweaker，您可以使用 Windows 內建的主機機制來封鎖對特定網站和整個網域的存取。每行列出一個，程式將自動套用這些限制。若要取消封鎖網站或網域，請將其從清單中刪除並儲存變更。",
+                "sitebandone": "被封鎖網站清單已成功更新。"
             }
         },
         "ab": {
@@ -375,7 +466,12 @@
                 "cfg_error": "儲存檔案時發生錯誤。",
                 "cfg_error1": "讀取檔案時發生錯誤。",
                 "credL": "版本\n構思與開發:\n程式圖示:\n特別感謝:",
-                "atop": "官方網站"
+                "atop": "官方網站",
+                "showhiddentabs": "顯示隱藏的選項卡",
+                "disabletelemetry": "禁用分析收集",
+                "telemetryabt": "為了讓程式盡可能有用且方便，MakuTweaker 收集了少量技術資料：您最常使用哪些標籤和調整，以及在 MakuTweaker Benchmark 中執行 CPU 測試的結果。這些統計數據幫助我們了解哪些功能需要改進或修復，哪些功能很少受到關注。\n\n我們非常重視您的隱私權。 MakuTweaker 絕不會收集您的個人資料或任何與程式運作無關的資訊。我們只是想更了解用戶的需求，以便我們能夠朝著正確的方向開發專案。\n\n如果您不想共享數據，只需選中該框即可。在這種情況下，MakuTweaker 將停止收集統計數據，並且不會發送任何請求。您的隱私完全由您控制。",
+                "specialthanks": "特別感謝",
+                "specialthankstext": "MarkAdderly (Mark Adderly) — for the idea, the original MakuTweaker program, and for making its source code open.\n\nBruh_SomeBody - 用於在「任務管理器」頁面上開發資源監控系統。\n\nMegicalAmongus - 用於改進和增強 Windows 更新停用功能。\n\nMrNikitori - 用於應用程式圖示。\nMassgrave - 用於 Windows 和 Office 啟動腳本。\nLave_alpha - 協助實施分析系統。\n\n使用的函式庫："
             }
         },
         "tooltips": {
@@ -402,7 +498,149 @@
                 "bing": "在現代 Windows 10 和 11 版本中，在「開始」功能表搜尋時，系統會提供來自 Bing 的結果。停用此功能後，右側將顯示找到的檔案資訊。",
                 "MakuTweakerProcessMGR": "「處理程序管理」索引標籤是 Windows 工作管理員的最佳替代方案。\n\n設計非常友善：無法結束的系統處理程序會被隱藏。僅顯示使用者自行啟動的處理程序。\n\n所有處理程序會自動按資源消耗量排序。您也可以設定顯示處理程序的最低記憶體閾值（從 50 MB 到 2 GB）。這有助於過濾清單，僅保留最「吃資源」的處理程序，例如剪輯軟體、虛擬機器或遊戲。\n\nMakuTweaker 處理程序管理的主要特色是下方有一個「僅顯示無回應的處理程序」核取方塊。如果 Windows 視窗標記為無回應且變白，您可以啟用此選項，快速找到並結束該處理程序。\n\n此外，在處理程序上按右鍵可開啟右鍵選單。與工作管理員不同，您可以直接開啟處理程序的「檔案位置」。點擊「結束處理程序」時，會直接結束整個處理程序樹狀結構。\n\nMakuTweaker 的記憶體消耗計算方式與工作管理員不同，數值更為真實。\n這是因為程式考慮了系統使用的資源，以及應用程式預留但工作管理員隱藏的記憶體。因此，您可以得知剪輯軟體為預覽影片所預留的實際記憶體消耗。這適用於任何程式。",
                 "MakuTweakerProcessMGR1": "點擊按鈕以展開說明視窗。",
-                "ttl": "俄羅斯行動電信商（例如 MTS, Beeline, MegaFon, Tele2, Yota）經常封鎖或要求額外費用以分享智慧型手機的無限網路給電腦。他們透過 TTL 參數進行追蹤，Windows 預設為 128，而手機為 64。\n將 TTL 固定為 65 會導致封包經過手機時數值減 1，電信商收到的將是標準的「手機」封包（數值 64）。他們會認為網路是分享給另一支手機而非電腦，這可能有助於避免額外的費用要求。\n\nMakuTweaker 不保證此方法一定有效。\n此登錄檔參數在俄羅斯非常流行。\n這是 MakuTweaker 的俄羅斯使用者要求加入的功能。"
+                "ttl": "俄羅斯行動電信商（例如 MTS, Beeline, MegaFon, Tele2, Yota）經常封鎖或要求額外費用以分享智慧型手機的無限網路給電腦。他們透過 TTL 參數進行追蹤，Windows 預設為 128，而手機為 64。\n將 TTL 固定為 65 會導致封包經過手機時數值減 1，電信商收到的將是標準的「手機」封包（數值 64）。他們會認為網路是分享給另一支手機而非電腦，這可能有助於避免額外的費用要求。\n\nMakuTweaker 不保證此方法一定有效。\n此登錄檔參數在俄羅斯非常流行。\n這是 MakuTweaker 的俄羅斯使用者要求加入的功能。",
+                "hags": "硬體加速 GPU 調度讓 GPU 管理自己的記憶體和調度。需要重新啟動並需要支援的 GPU 和驅動程式。",
+                "ultperf": "啟用隱藏的“終極效能”電源計劃。它會停用大多數 CPU 節能功能，使系統反應更快、更快。然而，這也增加了功耗和發熱。最適合桌上型電腦。在筆記型電腦上，它可能會顯著縮短電池壽命。"
+            }
+        },
+        "apps": {
+            "main": {
+                "label": "應用程式管理",
+                "search": "搜尋應用程式和發布者",
+                "uninstall": "解除安裝",
+                "openloc": "開啟文件位置",
+                "hidepublisher": "隱藏該發布者的所有應用",
+                "clearhidden": "顯示所有發布商",
+                "showsystem": "顯示系統元件和 Microsoft 服務項目",
+                "dblclick": "按兩下解除安裝",
+                "export": "匯出至 TXT",
+                "refresh": "重新整理",
+                "loading": "正在載入已安裝的應用程式...",
+                "shown": "顯示了 {0} 個應用程序，總共安裝了 {1} 個應用程式",
+                "exported": "已將 {0} 個應用程式匯出到 {1}",
+                "notfound": "找不到卸載程式或無法啟動卸載程式。",
+                "errorcode": "卸載程式完成時出現錯誤（代碼 {0}）。",
+                "cleanupq": "該應用程式可能已被刪除。從 MakuTweaker 清單和 Windows 登錄中刪除此項目嗎？",
+                "removed": "已刪除剩餘條目：{0}",
+                "removefail": "無法刪除註冊表項。以管理員身份執行 MakuTweaker。",
+                "uninstalled": "已卸載：{0}",
+                "locationna": "文件位置對此應用程式不可用。",
+                "hiddenpub_none": "隱藏出版商：無",
+                "hiddenpub": "隱藏的發布者 ({0})：{1}",
+                "sort_az": "姓名（A-Z）",
+                "sort_za": "姓名（Z-A）",
+                "sort_new": "首先安裝最新的",
+                "sort_old": "最舊的安裝最先",
+                "col_name": "應用",
+                "col_publisher": "出版商",
+                "col_date": "安裝日期",
+                "col_version": "版本"
+            }
+        },
+        "startup": {
+            "main": {
+                "label": "自動啟動",
+                "search": "搜尋啟動項",
+                "sortname": "按名稱排序",
+                "sortstatus": "按狀態排序",
+                "add": "新增應用程式",
+                "refresh": "重新整理",
+                "delete": "從啟動中刪除",
+                "openloc": "開啟文件位置",
+                "enabled": "啟用",
+                "disabled": "殘障人士",
+                "loading": "收集啟動項目...",
+                "status": "{0} 個啟動項",
+                "added": "新增到啟動項目：{0}",
+                "addshortcut": "新增了啟動快捷方式：{0}",
+                "locationna": "文件位置不適用於該項目。",
+                "srcd_store": "微軟商店",
+                "srcd_folder": "使用者資料夾",
+                "srcd_allfolder": "所有使用者資料夾",
+                "srcd_useronce": "用戶（一次）",
+                "srcd_allonce": "所有使用者（一次）",
+                "srcd_all": "所有用戶",
+                "srcd_all32": "所有使用者（32 位元）"
+            }
+        },
+        "wininfo": {
+            "main": {
+                "copyhint": "按一下一張卡以複製其值。按住 Ctrl 並點擊多張卡，然後按 Ctrl+C 將它們複製在一起。",
+                "label": "視窗資訊",
+                "status_on": "啟用",
+                "status_off": "殘障人士",
+                "name": "作業系統",
+                "version": "版本",
+                "edition": "版本",
+                "build": "建構",
+                "install_date": "安裝日期",
+                "activation": "啟動狀態",
+                "locale_header": "區域設置",
+                "isolation_header": "虛擬化和隔離",
+                "protection_header": "保護元件",
+                "language": "系統語言",
+                "region": "地區",
+                "timezone": "時區",
+                "activated": "已啟用",
+                "not_activated": "未啟用",
+                "unknown": "未知",
+                "not_supported": "不支援",
+                "present": "現在",
+                "working": "工作",
+                "status_off_or_not_found": "未找到/已停用",
+                "on_enforced": "已啟用（強制）",
+                "on_audit": "審核模式（Audit）",
+                "on_not_working": "已啟用（但不工作）",
+                "on_realtime": "啟用（即時）",
+                "coreisol": "核心隔離",
+                "uac": "使用者帳戶控制 (UAC)",
+                "uac_off_no_prompt": "（無海拔）已停用",
+                "uac_medium": "中（等級{0}）"
+            }
+        },
+        "monitoring": {
+            "main": {
+                "CPU": "中央處理器",
+                "GPU": "圖形處理器",
+                "RAM": "記憶體",
+                "Network": "網路",
+                "Disk": "驅動器",
+                "fetching": "檢測...",
+                "allnetwork": "所有網路介面卡",
+                "alldrives": "所有驅動器",
+                "other": "其他",
+                "unknown": "未知",
+                "sdc": "SD卡",
+                "show": "顯示",
+                "hide": "隱藏",
+                "cpuusage": "中央處理器使用率",
+                "cpufreq": "頻率",
+                "proccount": "流程",
+                "uptime": "正常運作時間",
+                "gpuusage": "GPU 使用狀況",
+                "gpumem": "GPU 記憶體使用情況",
+                "gpucod": "編碼器使用",
+                "ram": "記憶體使用情況",
+                "rampafi": "頁面文件",
+                "netload": "下載",
+                "netusage": "上傳",
+                "ipv4": "IPv4位址",
+                "ipad": "外部IP",
+                "mac": "MAC位址",
+                "diskusage": "磁碟活動",
+                "readspeed": "讀取速度",
+                "writespeed": "寫入速度",
+                "capacity": "容量",
+                "freespace": "自由空間",
+                "typedisk": "磁碟類型",
+                "totalwrites": "總寫入次數",
+                "totalreads": "總閱讀數",
+                "state": "狀態",
+                "cpu_all": "整體圖",
+                "cpu_cores": "核心圖",
+                "cpu_threads": "執行緒圖",
+                "temp": "溫度",
+                "tdp": "TDP"
             }
         }
     }

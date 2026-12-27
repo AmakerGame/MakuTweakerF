@@ -108,10 +108,9 @@ namespace MakuTweakerNew
 
             var languageCode = Properties.Settings.Default.lang ?? "en";
             var quick = MainWindow.Localization.LoadLocalization(languageCode, "quick");
-            if (Application.Current.MainWindow is MainWindow mainWindow)
+            if (Application.Current.MainWindow is MainWindow mainWindow && mainWindow.c6 != null)
             {
-                bool shouldHide = !Properties.Settings.Default.showhiddentabs && (visibleCount < 5);
-                mainWindow.c6.Visibility = shouldHide ? Visibility.Collapsed : Visibility.Visible;
+                mainWindow.c6.Visibility = Visibility.Visible;
             }
 
             if (visibleCount == 0)
@@ -307,7 +306,7 @@ namespace MakuTweakerNew
             {
                 if (!IsToggleEffectivelyVisible(toggle))
                 {
-                    toggle.IsOn = false;
+                    toggle.IsChecked = false;
                 }
             }
             CheckIfTweaksFinished();
@@ -318,7 +317,7 @@ namespace MakuTweakerNew
             bool anySelected = false;
             foreach (var toggle in GetAllToggles())
             {
-                if (toggle.IsVisible && toggle.IsOn)
+                if (toggle.IsVisible && toggle.IsChecked == true)
                 {
                     anySelected = true;
                     break;
@@ -342,22 +341,22 @@ namespace MakuTweakerNew
             {
                 Dispatcher.Invoke(() =>
                 {
-                    if (quick_hidden_t.IsOn == true && quick_hidden.IsVisible)
+                    if (quick_hidden_t.IsChecked == true && quick_hidden.IsVisible)
                     {
                         Registry.CurrentUser.CreateSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced").SetValue("Hidden", 1);
                         HideAppliedToggle((FrameworkElement)quick_hidden);
                     }
-                    if (quick_ext_t.IsOn == true && quick_ext.IsVisible)
+                    if (quick_ext_t.IsChecked == true && quick_ext.IsVisible)
                     {
                         Registry.CurrentUser.CreateSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced").SetValue("HideFileExt", 0);
                         HideAppliedToggle((FrameworkElement)quick_ext);
                     }
-                    if (quick_pchome_t.IsOn == true && quick_pchome.IsVisible)
+                    if (quick_pchome_t.IsChecked == true && quick_pchome.IsVisible)
                     {
                         Registry.CurrentUser.CreateSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced").SetValue("LaunchTo", 1);
                         HideAppliedToggle((FrameworkElement)quick_pchome);
                     }
-                    if (quick_expfix_t.IsOn == true && quick_expfix.IsVisible)
+                    if (quick_expfix_t.IsChecked == true && quick_expfix.IsVisible)
                     {
                         try
                         {
@@ -367,12 +366,12 @@ namespace MakuTweakerNew
                         }
                         catch { }
                     }
-                    if (quick_showpc_t.IsOn == true && quick_showpc.IsVisible)
+                    if (quick_showpc_t.IsChecked == true && quick_showpc.IsVisible)
                     {
                         Registry.CurrentUser.CreateSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel").SetValue("{20D04FE0-3AEA-1069-A2D8-08002B30309D}", 0);
                         HideAppliedToggle((FrameworkElement)quick_showpc);
                     }
-                    if (quick_desktopend_t.IsOn == true && quick_desktopend.IsVisible)
+                    if (quick_desktopend_t.IsChecked == true && quick_desktopend.IsVisible)
                     {
                         try
                         {
@@ -382,7 +381,7 @@ namespace MakuTweakerNew
                         }
                         catch { }
                     }
-                    if (quick_hidewidget_t.IsOn == true && quick_hidewidget.IsVisible)
+                    if (quick_hidewidget_t.IsChecked == true && quick_hidewidget.IsVisible)
                     {
                         try { Registry.CurrentUser.CreateSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced").SetValue("ShowTaskViewButton", 0); } catch { }
                         try { Registry.CurrentUser.CreateSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced").SetValue("TaskbarDa", 0); } catch { }
@@ -390,83 +389,83 @@ namespace MakuTweakerNew
 
                         HideAppliedToggle((FrameworkElement)quick_hidewidget);
                     }
-                    if (quick_removeads_t.IsOn == true && quick_removeads.IsVisible)
+                    if (quick_removeads_t.IsChecked == true && quick_removeads.IsVisible)
                     {
                         Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\SearchSettings").SetValue("IsDynamicSearchBoxEnabled", 0);
                         HideAppliedToggle((FrameworkElement)quick_removeads);
                     }
-                    if (quick_bingoff_t.IsOn == true && quick_bingoff.IsVisible)
+                    if (quick_bingoff_t.IsChecked == true && quick_bingoff.IsVisible)
                     {
                         Registry.CurrentUser.CreateSubKey(@"Software\Policies\Microsoft\Windows\Explorer").SetValue("DisableSearchBoxSuggestions", 1);
                         HideAppliedToggle((FrameworkElement)quick_bingoff);
                     }
-                    if (quick_winupd_t.IsOn == true && quick_winupd.IsVisible)
+                    if (quick_winupd_t.IsChecked == true && quick_winupd.IsVisible)
                     {
                         Process.Start("cmd.exe", "/c \"reg add HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings /v ActiveHoursStart /t REG_DWORD /d 9 /f && reg add HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings /v ActiveHoursEnd /t REG_DWORD /d 2 /f && reg add HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings /v PauseFeatureUpdatesStartTime /t REG_SZ /d \"2015-01-01T00:00:00Z\" /f && reg add HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings /v PauseQualityUpdatesStartTime /t REG_SZ /d \"2015-01-01T00:00:00Z\" /f && reg add HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings /v PauseUpdatesExpiryTime /t REG_SZ /d \"2077-01-01T00:00:00Z\" /f && reg add HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings /v PauseFeatureUpdatesEndTime /t REG_SZ /d \"2077-01-01T00:00:00Z\" /f && reg add HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings /v PauseQualityUpdatesEndTime /t REG_SZ /d \"2077-01-01T00:00:00Z\" /f && reg add HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings /v PauseUpdatesStartTime /t REG_SZ /d \"2015-01-01T00:00:00Z\" /f\"");
                         HideAppliedToggle((FrameworkElement)quick_winupd);
                     }
-                    if (quick_sticky_t.IsOn == true && quick_sticky.IsVisible)
+                    if (quick_sticky_t.IsChecked == true && quick_sticky.IsVisible)
                     {
                         Registry.CurrentUser.CreateSubKey(@"Control Panel\Accessibility\StickyKeys").SetValue("Flags", "506");
                         Registry.CurrentUser.CreateSubKey(@"Control Panel\Accessibility\Keyboard Response").SetValue("Flags", "122");
                         Registry.CurrentUser.CreateSubKey(@"Control Panel\Accessibility\ToggleKeys").SetValue("Flags", "58");
                         HideAppliedToggle((FrameworkElement)quick_sticky);
                     }
-                    if (quick_clipboard_t.IsOn == true && quick_clipboard.IsVisible)
+                    if (quick_clipboard_t.IsChecked == true && quick_clipboard.IsVisible)
                     {
                         Registry.CurrentUser.CreateSubKey(@"SOFTWARE\Microsoft\Clipboard").SetValue("EnableClipboardHistory", 1);
                         HideAppliedToggle((FrameworkElement)quick_clipboard);
                     }
-                    if (quick_contdelay_t.IsOn == true && quick_contdelay.IsVisible)
+                    if (quick_contdelay_t.IsChecked == true && quick_contdelay.IsVisible)
                     {
                         Registry.CurrentUser.CreateSubKey(@"Control Panel\Desktop").SetValue("MenuShowDelay", "50");
                         HideAppliedToggle((FrameworkElement)quick_contdelay);
                     }
-                    if (quick_chkdsk_t.IsOn == true && quick_chkdsk.IsVisible)
+                    if (quick_chkdsk_t.IsChecked == true && quick_chkdsk.IsVisible)
                     {
                         Registry.LocalMachine.CreateSubKey(@"SYSTEM\CurrentControlSet\Control\Session Manager").SetValue("AutoChkTimeout", 60);
                         HideAppliedToggle((FrameworkElement)quick_chkdsk);
                     }
-                    if (quick_directplay_t.IsOn && quick_directplay.IsVisible)
+                    if (quick_directplay_t.IsChecked == true && quick_directplay.IsVisible)
                     {
                         Process.Start("powershell.exe", "-Command \"& dism /online /Enable-Feature /FeatureName:DirectPlay /All\"");
                         HideAppliedToggle((FrameworkElement)quick_directplay);
                     }
-                    if (quick_bitlockeroff_t.IsOn == true && quick_bitlockeroff.IsVisible)
+                    if (quick_bitlockeroff_t.IsChecked == true && quick_bitlockeroff.IsVisible)
                     {
                         Registry.LocalMachine.CreateSubKey(@"SYSTEM\CurrentControlSet\Control\BitLocker").SetValue("PreventDeviceEncryption", 1, RegistryValueKind.DWord);
                         HideAppliedToggle((FrameworkElement)quick_bitlockeroff);
                     }
-                    if (quick_gallery_t.IsOn == true && quick_gallery.IsVisible)
+                    if (quick_gallery_t.IsChecked == true && quick_gallery.IsVisible)
                     {
                         Registry.CurrentUser.CreateSubKey(@"SOFTWARE\Classes\CLSID\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}").SetValue("System.IsPinnedToNameSpaceTree", 0);
                         HideAppliedToggle((FrameworkElement)quick_gallery);
                     }
-                    if (quick_coreisol_t.IsOn == true && quick_coreisol.IsVisible)
+                    if (quick_coreisol_t.IsChecked == true && quick_coreisol.IsVisible)
                     {
                         Registry.LocalMachine.CreateSubKey(@"SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios").SetValue("HypervisorEnforcedCodeIntegrity", 0);
                         HideAppliedToggle((FrameworkElement)quick_coreisol);
                     }
-                    if (quick_uac_t.IsOn == true && quick_uac.IsVisible)
+                    if (quick_uac_t.IsChecked == true && quick_uac.IsVisible)
                     {
                         Registry.LocalMachine.CreateSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System").SetValue("EnableLUA", 0);
                         Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Policies\Attachments")?.SetValue("SaveZoneInformation", 1, RegistryValueKind.DWord);
                         Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Policies\Associations")?.SetValue("LowRiskFileTypes", ".exe;.msi;.bat;", RegistryValueKind.String);
                         HideAppliedToggle((FrameworkElement)quick_uac);
                     }
-                    if (quick_smartscreen_t.IsOn == true && quick_smartscreen.IsVisible)
+                    if (quick_smartscreen_t.IsChecked == true && quick_smartscreen.IsVisible)
                     {
                         Registry.LocalMachine.CreateSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System").SetValue("EnableSmartScreen", 0);
                         Registry.LocalMachine.CreateSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer").SetValue("SmartScreenEnabled", "Off", RegistryValueKind.String);
                         Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Policies\Attachments").SetValue("SaveZoneInformation", 1, RegistryValueKind.DWord);
                         HideAppliedToggle((FrameworkElement)quick_smartscreen);
                     }
-                    if (quick_hybern_t.IsOn == true && quick_hybern.IsVisible)
+                    if (quick_hybern_t.IsChecked == true && quick_hybern.IsVisible)
                     {
                         Process.Start("cmd.exe", "/C powercfg /h off");
                         HideAppliedToggle((FrameworkElement)quick_hybern);
                     }
-                    if (quick_telemetry_t.IsOn == true && quick_telemetry.IsVisible)
+                    if (quick_telemetry_t.IsChecked == true && quick_telemetry.IsVisible)
                     {
                         Registry.LocalMachine.CreateSubKey(@"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Policies\DataCollection").SetValue("AllowTelemetry", 0);
                         Registry.LocalMachine.CreateSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection").SetValue("AllowTelemetry", 0);
@@ -481,23 +480,23 @@ namespace MakuTweakerNew
                         Registry.LocalMachine.CreateSubKey(@"SOFTWARE\Policies\Microsoft\Windows\AppCompat").SetValue("DisableUAR", 1);
                         HideAppliedToggle((FrameworkElement)quick_telemetry);
                     }
-                    if (quick_endtask_t.IsOn == true && quick_endtask.IsVisible)
+                    if (quick_endtask_t.IsChecked == true && quick_endtask.IsVisible)
                     {
                         Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings").SetValue("TaskbarEndTask", 1);
                         HideAppliedToggle((FrameworkElement)quick_endtask);
                     }
-                    if (quick_verbose_t.IsOn == true && quick_verbose.IsVisible)
+                    if (quick_verbose_t.IsChecked == true && quick_verbose.IsVisible)
                     {
                         Registry.LocalMachine.CreateSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System").SetValue("verbosestatus", 1);
                         HideAppliedToggle((FrameworkElement)quick_verbose);
                     }
-                    if (quick_oldcont_t.IsOn == true && quick_oldcont.IsVisible)
+                    if (quick_oldcont_t.IsChecked == true && quick_oldcont.IsVisible)
                     {
                         Process.Start("cmd.exe", "/c \"reg.exe add \"HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32\" /f /ve\"");
                         Registry.CurrentUser.CreateSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel").SetValue("{20D04FE0-3AEA-1069-A2D8-08002B30309D}", 0);
                         HideAppliedToggle((FrameworkElement)quick_oldcont);
                     }
-                    if (quick_vbs_t.IsOn == true && quick_vbs.IsVisible)
+                    if (quick_vbs_t.IsChecked == true && quick_vbs.IsVisible)
                     {
                         try
                         {
@@ -581,14 +580,9 @@ namespace MakuTweakerNew
             sys_tooltip_verbose.Content = tooltips["main"]["advanced"];
             sys_tooltip_directplay.Content = tooltips["main"]["directplay"];
 
-            foreach (var toggle in GetAllToggles())
-            {
-                toggle.OnContent = onText;
-                toggle.OffContent = offText;
-            }
         }
 
-        private IEnumerable<iNKORE.UI.WPF.Modern.Controls.ToggleSwitch> GetAllToggles()
+        private IEnumerable<System.Windows.Controls.CheckBox> GetAllToggles()
         {
             var expanders = new[] { expander, expander2 };
 
@@ -596,11 +590,38 @@ namespace MakuTweakerNew
             {
                 foreach (var item in exp.Items)
                 {
-                    if (item is SettingsCard card && card.Content is iNKORE.UI.WPF.Modern.Controls.ToggleSwitch toggle)
+                    if (item is SettingsCard card && card.Content is System.Windows.Controls.CheckBox toggle)
                     {
                         yield return toggle;
                     }
                 }
+            }
+        }
+
+        private void QuickCheck_Click(object sender, RoutedEventArgs e)
+        {
+        }
+
+        private void QuickCard_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            if (e.Handled) return;
+            try
+            {
+                DependencyObject cur = e.OriginalSource as DependencyObject;
+                int guard = 0;
+                while (cur != null && guard++ < 200)
+                {
+                    if (cur is System.Windows.Controls.CheckBox || cur is System.Windows.Controls.Primitives.ButtonBase) return;
+                    cur = cur is System.Windows.Media.Visual || cur is System.Windows.Media.Media3D.Visual3D
+                        ? System.Windows.Media.VisualTreeHelper.GetParent(cur)
+                        : LogicalTreeHelper.GetParent(cur);
+                }
+            }
+            catch { }
+            if (sender is SettingsCard card && card.IsEnabled && card.Visibility == Visibility.Visible &&
+                card.Content is System.Windows.Controls.CheckBox cb && cb.IsEnabled)
+            {
+                cb.IsChecked = cb.IsChecked != true;
             }
         }
 
@@ -625,11 +646,11 @@ namespace MakuTweakerNew
             {
                 foreach (var item in expander.Items)
                 {
-                    if (item is SettingsCard card && card.Content is iNKORE.UI.WPF.Modern.Controls.ToggleSwitch childToggle)
+                    if (item is SettingsCard card && card.Content is System.Windows.Controls.CheckBox childToggle)
                     {
                         if (childToggle.IsEnabled && card.Visibility == Visibility.Visible)
                         {
-                            childToggle.IsOn = targetState;
+                            childToggle.IsChecked = targetState;
                         }
                     }
                 }
@@ -642,20 +663,20 @@ namespace MakuTweakerNew
             {
                 if (toggle.IsEnabled && IsToggleEffectivelyVisible(toggle))
                 {
-                    toggle.IsOn = false;
+                    toggle.IsChecked = false;
                 }
             }
 
-            if (IsToggleEffectivelyVisible(quick_pchome_t)) quick_pchome_t.IsOn = true;
-            if (IsToggleEffectivelyVisible(quick_hidden_t)) quick_hidden_t.IsOn = true;
-            if (IsToggleEffectivelyVisible(quick_ext_t)) quick_ext_t.IsOn = true;
-            if (IsToggleEffectivelyVisible(quick_showpc_t)) quick_showpc_t.IsOn = true;
-            if (IsToggleEffectivelyVisible(quick_removeads_t)) quick_removeads_t.IsOn = true;
-            if (IsToggleEffectivelyVisible(quick_bitlockeroff_t)) quick_bitlockeroff_t.IsOn = true;
-            if (IsToggleEffectivelyVisible(quick_sticky_t)) quick_sticky_t.IsOn = true;
-            if (IsToggleEffectivelyVisible(quick_contdelay_t)) quick_contdelay_t.IsOn = true;
-            if (IsToggleEffectivelyVisible(quick_telemetry_t)) quick_telemetry_t.IsOn = true;
-            if (IsToggleEffectivelyVisible(quick_hidewidget_t)) quick_hidewidget_t.IsOn = true;
+            if (IsToggleEffectivelyVisible(quick_pchome_t)) quick_pchome_t.IsChecked = true;
+            if (IsToggleEffectivelyVisible(quick_hidden_t)) quick_hidden_t.IsChecked = true;
+            if (IsToggleEffectivelyVisible(quick_ext_t)) quick_ext_t.IsChecked = true;
+            if (IsToggleEffectivelyVisible(quick_showpc_t)) quick_showpc_t.IsChecked = true;
+            if (IsToggleEffectivelyVisible(quick_removeads_t)) quick_removeads_t.IsChecked = true;
+            if (IsToggleEffectivelyVisible(quick_bitlockeroff_t)) quick_bitlockeroff_t.IsChecked = true;
+            if (IsToggleEffectivelyVisible(quick_sticky_t)) quick_sticky_t.IsChecked = true;
+            if (IsToggleEffectivelyVisible(quick_contdelay_t)) quick_contdelay_t.IsChecked = true;
+            if (IsToggleEffectivelyVisible(quick_telemetry_t)) quick_telemetry_t.IsChecked = true;
+            if (IsToggleEffectivelyVisible(quick_hidewidget_t)) quick_hidewidget_t.IsChecked = true;
         }
     }
 }

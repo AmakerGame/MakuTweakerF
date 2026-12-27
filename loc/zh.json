@@ -77,7 +77,9 @@
                 "wu6b": "锁定",
                 "wu6u": "解锁",
                 "status": "正在清理 Windows Update 缓存... 这可能需要一些时间。",
-                "statusdis": "正在更改 Windows Update 状态... 这可能需要一些时间。"
+                "statusdis": "正在更改 Windows Update 状态... 这可能需要一些时间。",
+                "wu7": "禁用发送可选诊断数据",
+                "wu8": "在 Windows 更新中阻止 OEM 组件下载"
             }
         },
         "uwp": {
@@ -111,8 +113,10 @@
                 "suredialogT1": "您选择了卸载",
                 "suredialogT2": "使用 MakuTweaker。",
                 "suredialogT3": "您必须明白，这些应用一旦卸载将无法恢复，\n且与这些组件相关的系统功能可能会变得不稳定。",
-                "suredialogT4": "要继续，请在文本框中输入 ILOVEMAKUTWEAKER 并点击确定。",
-                "suredialogNS": "取消"
+                "suredialogT4": "要继续，请在文本框中键入 DELETE，然后按确定。",
+                "suredialogNS": "取消",
+                "selectall": "选择全部",
+                "removexbox": "同时删除所有 Xbox 组件"
             },
             "status": {
                 "noapps": "您未选择任何要卸载的应用。",
@@ -190,7 +194,8 @@
                 "oldbootloader": "启用旧版系统引导加载程序",
                 "advancedboot": "每次启动时显示高级启动选项",
                 "swap": "禁用虚拟内存 (页面文件)",
-                "ttl": "启用网络共享限制绕过 (TTL 65)"
+                "ttl": "启用网络共享限制绕过 (TTL 65)",
+                "hags": "启用硬件加速 GPU 调度 (HAGS)"
             }
         },
         "sr": {
@@ -215,7 +220,16 @@
                 "smartscreen": "禁用 Smart Screen",
                 "chkdsk": "将 Chkdsk 超时时间设置为 1 分钟",
                 "reportbutton": "报告",
-                "telemetry": "禁用系统中的所有遥测和追踪"
+                "telemetry": "禁用系统中的所有遥测和追踪",
+                "shadercache": "清理 GPU 着色器缓存（NVIDIA、AMD、Intel、Direct3D）",
+                "longpaths": "删除 255 个字符的路径长度限制",
+                "transfer": "将用户数据移动到另一个驱动器",
+                "transferinfo": "桌面、文档、图片、视频和下载将移动到所选文件夹。",
+                "choosefolder": "选择文件夹",
+                "movedata": "移动数据",
+                "totalprogress": "总进度",
+                "categoryprogress": "当前类别",
+                "notarget": "首先选择一个目标文件夹。"
             },
             "status": {
                 "uacwarn": "启用“禁用用户账户控制 (UAC)”选项后，Windows 11 的任务栏拖放功能将失效。MakuTweaker 与此问题无关。您确定要继续吗？"
@@ -323,7 +337,28 @@
                 "dispnoname": "内置显示器",
                 "save": "将完整的电脑规格报告保存为 TXT 文件",
                 "save_done": "电脑规格报告已成功创建！",
-                "clipboard": "将简短的电脑规格报告复制到剪贴板\n\n格式：\n处理器（核心/线程）\n内存（容量和 DDR 类型）\n主显卡（显存容量）\n设备型号 / 主板"
+                "clipboard": "将简短的电脑规格报告复制到剪贴板\n\n格式：\n处理器（核心/线程）\n内存（容量和 DDR 类型）\n主显卡（显存容量）\n设备型号 / 主板",
+                "gpubench": "GPU 基准测试",
+                "gpubenchrun": "运行 GPU 基准测试：3 项计算 + 3 项内存测试...",
+                "gpubenchfail": "GPU 基准测试失败",
+                "png": "将规格导出为 PNG",
+                "smart": "聪明",
+                "smartunavail": "聪明该驱动器没有可用数据",
+                "exporttitle": "将 PC 规格导出为图像",
+                "exportdesc": "该图像绘制在桌面壁纸的模糊副本上。",
+                "ratio": "纵横比",
+                "ratio169": "16:9(1920×1080)",
+                "ratio11": "1:1（1080×1080）",
+                "include": "包括什么",
+                "copyonly": "仅将图片复制到剪贴板（不保存文件）",
+                "cancel": "取消",
+                "export": "出口",
+                "cat_all": "所有 5 个类别",
+                "cat_cpu": "仅处理器",
+                "cat_ram": "仅内存",
+                "cat_mb": "仅主板",
+                "cat_gpu": "仅图形/视频",
+                "cat_storage": "仅存储"
             }
         },
         "wininfo": {
@@ -357,7 +392,8 @@
                 "coreisol": "核心隔离",
                 "uac": "用户账户控制 (UAC)",
                 "uac_off_no_prompt": "(无提升) 已禁用",
-                "uac_medium": "中等 (级别 {0})"
+                "uac_medium": "中等 (级别 {0})",
+                "copyhint": "单击一张卡以复制其值。按住 Ctrl 并单击多张卡，然后按 Ctrl+C 将它们复制在一起。"
             }
         },
         "pmgr": {
@@ -397,7 +433,19 @@
                 "from300mb": "300 MB 以上",
                 "from500mb": "500 MB 以上",
                 "from1000mb": "1 GB 以上",
-                "from2000mb": "2 GB 以上"
+                "from2000mb": "2 GB 以上",
+                "suspend": "暂停进程",
+                "resume": "恢复进程",
+                "columns": "专栏",
+                "columnstitle": "工艺塔",
+                "col_cpu": "CPU 使用率 (%)",
+                "col_mem": "内存",
+                "col_disk": "磁盘活动",
+                "col_net": "网络活动",
+                "col_pid": "PID",
+                "col_gpu": "GPU使用率",
+                "col_vram": "视频内存",
+                "loading": "正在加载进程…"
             }
         },
         "monitoring": {
@@ -482,7 +530,7 @@
                 "telemetryabt": "为了让程序尽可能实用且易于使用，MakuTweaker 会收集少量技术数据：您最常使用的选项卡和优化项目，以及您在 MakuTweaker Benchmark 中运行处理器测试时的测试结果。这些统计信息有助于我们了解哪些功能需要改进或修复，以及哪些功能较少受到关注。\n\n我们非常重视您的隐私。MakuTweaker 绝不会收集您的个人数据或任何与程序运行无关的信息。我们只是希望更好地了解用户的需求，以便朝着正确的方向发展项目。\n\n如果您不想分享数据，只需勾选复选框即可。在这种情况下，MakuTweaker 将停止收集统计信息，并且不会发送任何请求。您的使用隐私始终完全由您自己掌控。",
                 "credL": "版本\n创意与开发:",
                 "specialthanks": "特别鸣谢",
-                "specialthankstext": "Bruh_SomeBody - 感谢其开发了“任务管理器”页面中的资源监控系统。\n\nMegicalAmongus - 感谢其改进和增强了禁用 Windows 更新功能。\n\nMrNikitori - 感谢其设计了程序图标。\nMassgrave - 感谢其提供了 Windows 和 Office 激活脚本。\nLave_alpha - 感谢其协助实现分析系统。\n\n使用的库：",
+                "specialthankstext": "MarkAdderly (Mark Adderly) — for the idea, the original MakuTweaker program, and for making its source code open.\n\nBruh_SomeBody - 感谢其开发了“任务管理器”页面中的资源监控系统。\n\nMegicalAmongus - 感谢其改进和增强了禁用 Windows 更新功能。\n\nMrNikitori - 感谢其设计了程序图标。\nMassgrave - 感谢其提供了 Windows 和 Office 激活脚本。\nLave_alpha - 感谢其协助实现分析系统。\n\n使用的库：",
                 "atop": "官方网站"
             }
         },
@@ -511,7 +559,68 @@
                 "MakuTweakerProcessMGR": "“进程管理”选项卡是 Windows 任务管理器的最佳替代品。\n\n设计非常友好：无法结束的系统进程被隐藏，仅显示用户启动的进程。\n\n所有进程按内存占用从高到低排序。您可以设置最小内存阈值（50 MB 到 2 GB），以便过滤掉轻量级进程，专注于剪辑软件、虚拟机或游戏等“重型”程序。\n\nMakuTweaker 进程管理的一大亮点是底部的“仅显示无响应进程”复选框。如果窗口变白且无响应，勾选此项即可快速找到并结束它。\n\n右键点击进程可打开上下文菜单，与任务管理器不同，您可以直接打开“文件位置”。点击“结束进程”将直接结束整个进程树。\n\nMakuTweaker 的内存统计比任务管理器更真实，因为它考虑了系统资源和应用程序预留的内存。这对于查看剪辑软件的实际内存占用非常有用。",
                 "MakuTweakerProcessMGR1": "点击按钮展开帮助窗口。",
                 "ultperf": "启用隐藏的 “卓越性能” 电源计划。该计划会关闭大部分处理器节能机制，使系统运行更加快速和流畅。但同时也会增加功耗和发热量。最适合台式电脑使用。在笔记本电脑上可能会明显缩短电池续航时间。",
-                "ttl": "俄罗斯移动运营商（如 MTS, Beeline, MegaFon, Tele2, Yota）经常限制或要求额外付费才能在电脑上共享手机流量。他们通过 TTL 参数进行追踪，Windows 默认为 128，手机为 64。\n将 TTL 固定为 65 后，经过手机时值会减 1，运营商会收到标准的“手机”包（值为 64），从而绕过限制。\nMakuTweaker 不保证此方法一定有效，但这在俄罗斯用户中很受欢迎。"
+                "ttl": "俄罗斯移动运营商（如 MTS, Beeline, MegaFon, Tele2, Yota）经常限制或要求额外付费才能在电脑上共享手机流量。他们通过 TTL 参数进行追踪，Windows 默认为 128，手机为 64。\n将 TTL 固定为 65 后，经过手机时值会减 1，运营商会收到标准的“手机”包（值为 64），从而绕过限制。\nMakuTweaker 不保证此方法一定有效，但这在俄罗斯用户中很受欢迎。",
+                "hags": "硬件加速 GPU 调度让 GPU 管理自己的内存和调度。需要重新启动并需要支持的 GPU 和驱动程序。"
+            }
+        },
+        "apps": {
+            "main": {
+                "label": "应用管理",
+                "search": "搜索应用程序和发布者",
+                "uninstall": "卸载",
+                "openloc": "打开文件位置",
+                "hidepublisher": "隐藏该发布者的所有应用",
+                "clearhidden": "显示所有发布商",
+                "showsystem": "显示系统组件和 Microsoft 服务条目",
+                "dblclick": "双击卸载",
+                "export": "导出至 TXT",
+                "refresh": "刷新",
+                "loading": "正在加载已安装的应用程序...",
+                "shown": "显示了 {0} 个应用程序，总共安装了 {1} 个应用程序",
+                "exported": "已将 {0} 个应用程序导出到 {1}",
+                "notfound": "找不到卸载程序或无法启动卸载程序。",
+                "errorcode": "卸载程序完成时出现错误（代码 {0}）。",
+                "cleanupq": "该应用程序可能已被删除。从 MakuTweaker 列表和 Windows 注册表中删除此条目吗？",
+                "removed": "已删除剩余条目：{0}",
+                "removefail": "无法删除注册表项。以管理员身份运行 MakuTweaker。",
+                "uninstalled": "已卸载：{0}",
+                "locationna": "文件位置对此应用程序不可用。",
+                "hiddenpub_none": "隐藏出版商：无",
+                "hiddenpub": "隐藏的发布商 ({0})：{1}",
+                "sort_az": "姓名（A-Z）",
+                "sort_za": "姓名（Z-A）",
+                "sort_new": "首先安装最新的",
+                "sort_old": "最旧的安装最先",
+                "col_name": "应用",
+                "col_publisher": "出版商",
+                "col_date": "安装日期",
+                "col_version": "版本"
+            }
+        },
+        "startup": {
+            "main": {
+                "label": "自动启动",
+                "search": "搜索启动项",
+                "sortname": "按名称排序",
+                "sortstatus": "按状态排序",
+                "add": "添加应用程序",
+                "refresh": "刷新",
+                "delete": "从启动中删除",
+                "openloc": "打开文件位置",
+                "enabled": "启用",
+                "disabled": "残疾人",
+                "loading": "收集启动项...",
+                "status": "{0} 个启动项",
+                "added": "添加到启动项：{0}",
+                "addshortcut": "添加了启动快捷方式：{0}",
+                "locationna": "文件位置不适用于该项目。",
+                "srcd_store": "微软商店",
+                "srcd_folder": "用户文件夹",
+                "srcd_allfolder": "所有用户文件夹",
+                "srcd_useronce": "用户（一次）",
+                "srcd_allonce": "所有用户（一次）",
+                "srcd_all": "所有用户",
+                "srcd_all32": "所有用户（32 位）"
             }
         }
     }

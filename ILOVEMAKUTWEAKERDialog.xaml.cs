@@ -55,7 +55,7 @@ namespace MakuTweakerNew
 
         private void TextBox_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if(ILOVEMAKUTWEAKER.Text == "ILOVEMAKUTWEAKER")
+            if (ILOVEMAKUTWEAKER.Text.Trim().Equals("DELETE", System.StringComparison.OrdinalIgnoreCase))
             {
                 this.PrimaryButtonText = "OK";
             }

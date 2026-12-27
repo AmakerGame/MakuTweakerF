@@ -295,50 +295,42 @@ namespace MakuTweakerNew
             var languageCode = Settings.Default.lang ?? "en";
             var wul = MainWindow.Localization.LoadLocalization(languageCode, "wu");
 
+            // index: TargetReleaseVersionInfo, ProductVersion
+            var targets = new (string info, string product)[]
+            {
+                ("1607", "Windows 10"), ("1709", "Windows 10"), ("1809", "Windows 10"),
+                ("1909", "Windows 10"), ("2004", "Windows 10"), ("20H2", "Windows 10"),
+                ("21H2", "Windows 10"), ("22H2", "Windows 10"), ("23H2", "Windows 11"),
+                ("24H2", "Windows 11"), ("25H2", "Windows 11"), ("26H2", "Windows 11")
+            };
+
             if (!isUpdatesBlocked)
             {
-                string targetVersion = "unknown";
-                switch (wu4.SelectedIndex)
+                if (wu4.SelectedIndex < 0 || wu4.SelectedIndex >= targets.Length)
                 {
-                    case 0: targetVersion = "1607"; break;
-                    case 1: targetVersion = "1709"; break;
-                    case 2: targetVersion = "1809"; break;
-                    case 3: targetVersion = "1909"; break;
-                    case 4: targetVersion = "2004"; break;
-                    case 5: targetVersion = "20H2"; break;
-                    case 6: targetVersion = "21H2"; break;
-                    case 7: targetVersion = "22H2"; break;
-                    case 8: targetVersion = "23H2"; break;
-                    case 9: targetVersion = "24H2"; break;
-                    case 10: targetVersion = "25H2"; break;
-                    case 11: targetVersion = "26H2"; break;
+                    iNKORE.UI.WPF.Modern.Controls.MessageBox.Show("Select a Windows version first.", "MakuTweaker", MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
                 }
-
                 try
                 {
+                    var target = targets[wu4.SelectedIndex];
                     var wuKey = Registry.LocalMachine.CreateSubKey(@"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate");
-                    switch (wu4.SelectedIndex)
-                    {
-                        case 0: wuKey.SetValue("TargetReleaseVersionInfo", "1607"); break;
-                        case 1: wuKey.SetValue("TargetReleaseVersionInfo", "1709"); break;
-                        case 2: wuKey.SetValue("TargetReleaseVersionInfo", "1809"); break;
-                        case 3: wuKey.SetValue("TargetReleaseVersionInfo", "1909"); break;
-                        case 4: wuKey.SetValue("TargetReleaseVersionInfo", "2004"); break;
-                        case 5: wuKey.SetValue("TargetReleaseVersionInfo", "20H2"); break;
-                        case 6: wuKey.SetValue("TargetReleaseVersionInfo", "21H2"); break;
-                        case 7: wuKey.SetValue("TargetReleaseVersionInfo", "22H2"); break;
-                        case 8: wuKey.SetValue("TargetReleaseVersionInfo", "23H2"); break;
-                        case 9: wuKey.SetValue("TargetReleaseVersionInfo", "24H2"); break;
-                        case 10: wuKey.SetValue("TargetReleaseVersionInfo", "25H2"); break;
-                        case 11: wuKey.SetValue("TargetReleaseVersionInfo", "26H2"); break;
-                    }
-                    string productVersion = checkWinVer() >= 22000 ? "Windows 11" : "Windows 10";
-                    wuKey.SetValue("ProductVersion", productVersion);
+                    wuKey.SetValue("TargetReleaseVersion", 1, RegistryValueKind.DWord);
+                    wuKey.SetValue("TargetReleaseVersionInfo", target.info, RegistryValueKind.String);
+                    wuKey.SetValue("ProductVersion", target.product, RegistryValueKind.String);
+                    wuKey.SetValue("DisableOSUpgrade", 1, RegistryValueKind.DWord);
+                    // Блокируем и через WindowsUpdate\UX, иначе Win11 продолжает обновляться
+                    var ux = Registry.LocalMachine.CreateSubKey(@"SOFTWARE\Microsoft\WindowsUpdate\UX\Settings");
+                    ux.SetValue("TargetReleaseVersion", 1, RegistryValueKind.DWord);
+                    ux.SetValue("TargetReleaseVersionInfo", target.info, RegistryValueKind.String);
+                    ux.SetValue("ProductVersion", target.product, RegistryValueKind.String);
+                    isUpdatesBlocked = true;
+                    block.Content = wul["main"]["wu6u"];
                 }
-                catch { }
-
-                isUpdatesBlocked = true;
-                block.Content = wul["main"]["wu6u"];
+                catch (Exception ex)
+                {
+                    iNKORE.UI.WPF.Modern.Controls.MessageBox.Show(ex.Message, "MakuTweaker", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
             }
             else
             {
@@ -348,8 +340,19 @@ namespace MakuTweakerNew
                     {
                         if (key != null)
                         {
+                            key.DeleteValue("TargetReleaseVersion", false);
                             key.DeleteValue("TargetReleaseVersionInfo", false);
                             key.DeleteValue("ProductVersion", false);
+                            key.DeleteValue("DisableOSUpgrade", false);
+                        }
+                    }
+                    using (var ux = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\WindowsUpdate\UX\Settings", true))
+                    {
+                        if (ux != null)
+                        {
+                            ux.DeleteValue("TargetReleaseVersion", false);
+                            ux.DeleteValue("TargetReleaseVersionInfo", false);
+                            ux.DeleteValue("ProductVersion", false);
                         }
                     }
                 }
@@ -359,6 +362,45 @@ namespace MakuTweakerNew
                 block.Content = wul["main"]["wu6b"];
             }
             mw.RebootNotify(1);
+        }
+
+        private void wu7_Toggled(object sender, RoutedEventArgs e)
+        {
+            if (!isLoaded) return;
+            try
+            {
+                string[] keys =
+                {
+                    @"SOFTWARE\Policies\Microsoft\Windows\DataCollection",
+                    @"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection",
+                    @"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Policies\DataCollection"
+                };
+                foreach (var k in keys)
+                {
+                    using var key = Registry.LocalMachine.CreateSubKey(k);
+                    key.SetValue("AllowTelemetry", wu7.IsOn ? 1 : 3, RegistryValueKind.DWord);
+                    key.SetValue("LimitDiagnosticLogCollection", wu7.IsOn ? 1 : 0, RegistryValueKind.DWord);
+                    key.SetValue("DisableOneSettingsDownloads", wu7.IsOn ? 1 : 0, RegistryValueKind.DWord);
+                }
+                using var dc = Registry.LocalMachine.CreateSubKey(@"SOFTWARE\Policies\Microsoft\Windows\DataCollection");
+                dc.SetValue("DoNotShowFeedbackNotifications", wu7.IsOn ? 1 : 0, RegistryValueKind.DWord);
+                dc.SetValue("AllowDeviceNameInTelemetry", wu7.IsOn ? 0 : 1, RegistryValueKind.DWord);
+            }
+            catch { }
+        }
+
+        private void wu8_Toggled(object sender, RoutedEventArgs e)
+        {
+            if (!isLoaded) return;
+            try
+            {
+                using var wu = Registry.LocalMachine.CreateSubKey(@"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate");
+                wu.SetValue("DisableOEMComponents", wu8.IsOn ? 1 : 0, RegistryValueKind.DWord);
+                using var ux = Registry.LocalMachine.CreateSubKey(@"SOFTWARE\Microsoft\WindowsUpdate\UX\Settings");
+                ux.SetValue("AllowOptionalContent", wu8.IsOn ? 0 : 1, RegistryValueKind.DWord);
+                ux.SetValue("DisableOEMComponents", wu8.IsOn ? 1 : 0, RegistryValueKind.DWord);
+            }
+            catch { }
         }
 
         private void pause_Click(object sender, RoutedEventArgs e)
@@ -400,6 +442,8 @@ namespace MakuTweakerNew
             wu1.Header = wu["main"]["wu1"];
             wu2.Header = wu["main"]["wu3"];
             wu6.Header = wu["main"]["wu6"];
+            wu7.Header = wu.ContainsKey("main") && wu["main"].ContainsKey("wu7") ? wu["main"]["wu7"] : "Disable sending optional diagnostic data";
+            wu8.Header = wu.ContainsKey("main") && wu["main"].ContainsKey("wu8") ? wu["main"]["wu8"] : "Block OEM components in Windows Update";
             pausel.Text = wu["main"]["wu5"];
             blockL.Text = wu["main"]["wu2"];
             l7.Text = wu["main"]["wu4"];
@@ -482,6 +526,8 @@ namespace MakuTweakerNew
             wu1,
             wu2,
             wu6,
+            wu7,
+            wu8,
         };
 
         private void MarkApplied(Button btn)
@@ -502,6 +548,8 @@ namespace MakuTweakerNew
             wu1.IsOn = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU")?.GetValue("NoAutoUpdate")?.Equals(1) ?? false;
             wu2.IsOn = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate")?.GetValue("ExcludeWUDriversInQualityUpdate")?.Equals(1) ?? false;
             wu6.IsOn = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\ReserveManager")?.GetValue("ShippedWithReserves")?.Equals(0) ?? false;
+            wu7.IsOn = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Policies\Microsoft\Windows\DataCollection")?.GetValue("AllowTelemetry")?.Equals(1) ?? false;
+            wu8.IsOn = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate")?.GetValue("DisableOEMComponents")?.Equals(1) ?? false;
 
             string targetVersion = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate")?.GetValue("TargetReleaseVersionInfo")?.ToString();
             isUpdatesBlocked = !string.IsNullOrEmpty(targetVersion);

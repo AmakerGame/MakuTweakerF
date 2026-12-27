@@ -25,6 +25,17 @@ namespace MakuTweakerNew
             checkReg();
             LoadLang(Properties.Settings.Default.lang);
             isLoaded = true;
+            _ = CheckHyperVAsync();
+        }
+
+        private async Task CheckHyperVAsync()
+        {
+            try
+            {
+                string bcdOutput = await Task.Run(() => GetCmdOutput("bcdedit", ""));
+                hypervdis.IsEnabled = string.IsNullOrEmpty(bcdOutput) || !bcdOutput.Contains("hypervisorlaunchtype    Off");
+            }
+            catch { hypervdis.IsEnabled = true; }
         }
 
         private void checkReg()
@@ -44,15 +55,6 @@ namespace MakuTweakerNew
                 pv.IsEnabled = (key?.GetValue(".jpg")?.ToString() != "PhotoViewer.FileAssoc.Tiff");
             }
 
-            try
-            {
-                string bcdOutput = GetCmdOutput("bcdedit", "");
-                hypervdis.IsEnabled = !bcdOutput.Contains("hypervisorlaunchtype    Off");
-            }
-            catch
-            {
-                hypervdis.IsEnabled = true;
-            }
         }
 
         private string GetCmdOutput(string command, string arguments)
