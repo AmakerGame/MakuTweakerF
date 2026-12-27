@@ -38,13 +38,12 @@ License: MIT, Copyright (c) 2026 Edytor Studio.
 <details open>
 <summary><b>Русский (Russian)</b></summary>
 
-## MakuTweaker [RU]
+## MakuTweakerF [RU]
 Самый дружелюбный и полезный твикер для Windows.
 
-В этой программе вы можете гибко настроить и персонализировать систему, а так же управлять процессами и посмотреть подробную информацию о характеристиках вашего ПК.
-Также, вы можете выполнить быструю настройку Windows, управлять установкой системных компонентов и избавиться от системного мусора.
-
-В MakuTweaker доступно несколько тем оформления, благодаря которым вы можете настроить программу на свой вкус. Дизайн построен на базе **MicaWPF** для полной интеграции с дизайном Windows 11.
+В этой программе можно гибко настроить и персонализировать систему, управлять процессами и просматривать подробную информацию о комплектующих ПК.
+Также доступны быстрая настройка Windows, управление установкой системных компонентов и удаление системного мусора.
+Для полной интеграции с дизайном Windows 11 доступны темы оформления на базе **MicaWPF**.
 
 <p align="center">
   <img src="previewimg/ru/1.png" width="32%"> <img src="previewimg/ru/2.png" width="32%"> <img src="previewimg/ru/3.png" width="32%">
@@ -65,13 +64,12 @@ License: MIT, Copyright (c) 2026 Edytor Studio.
 <details>
 <summary><b>English</b></summary>
 
-## MakuTweaker [EN]
+## MakuTweakerF [EN]
 The most user-friendly and useful tweaker for Windows.
 
-With this program, you can flexibly configure and personalize the system, manage processes, and view detailed information about your PC’s specifications.
-You can also perform a quick Windows setup, manage the installation of system components, and remove system bloatware.
-
-MakuTweaker offers several interface themes that allow you to customize the program to your taste. The design built on the **MicaWPF** framework for full integration with the Windows 11 design language.
+With this program, you can flexibly configure and personalize the system, manage processes, and view detailed information about your PC components.
+You can also quickly configure Windows, manage the installation of system components, and remove system junk.
+Several interface themes based on **MicaWPF** are available for full integration with the Windows 11 design.
 
 <p align="center">
   <img src="previewimg/en/1.png" width="32%"> <img src="previewimg/en/2.png" width="32%"> <img src="previewimg/en/3.png" width="32%">
@@ -92,11 +90,12 @@ The "Windows Activation" page is absent from this version of the source code for
 <details>
 <summary><b>中文 (Chinese Simplified)</b></summary>
 
-## MakuTweaker [ZH]
+## MakuTweakerF [ZH]
 最友好且实用的 Windows 优化工具。
 
-通过此程序，您可以灵活地配置和个性化系统、管理进程并查看有关电脑规格的详细信息。
-MakuTweaker 提供多种主题界面。设计基于 **MicaWPF** 框架，与 Windows 11 设计语言完美融合。
+通过此程序，您可以灵活地配置和个性化系统、管理进程，并查看有关电脑组件的详细信息。
+此外，还可以快速配置 Windows、管理系统组件的安装并清理系统垃圾。
+基于 **MicaWPF** 的多种主题界面可与 Windows 11 设计完美融合。
 
 <p align="center">
   <img src="previewimg/zh/1.png" width="32%"> <img src="previewimg/zh/2.png" width="32%"> <img src="previewimg/zh/3.png" width="32%">
@@ -117,11 +116,12 @@ MakuTweaker 提供多种主题界面。设计基于 **MicaWPF** 框架，与 Win
 <details>
 <summary><b>Deutsch (German)</b></summary>
 
-## MakuTweaker [DE]
+## MakuTweakerF [DE]
 Der benutzerfreundlichste und nützlichste Tweaker für Windows.
 
-Mit diesem Programm können Sie das System flexibel konfigurieren und personalisieren, Prozesse verwalten und detaillierte Informationen über Ihre PC-Spezifikationen anzeigen.
-MakuTweaker bietet verschiedene Design-Themen an, basierend auf dem **MicaWPF**-Framework für Windows 11.
+Mit diesem Programm können Sie das System flexibel konfigurieren und personalisieren, Prozesse verwalten und detaillierte Informationen über die Komponenten Ihres PCs anzeigen.
+Außerdem stehen eine schnelle Windows-Konfiguration, die Verwaltung der Installation von Systemkomponenten und das Entfernen von Systemabfall zur Verfügung.
+Für eine vollständige Integration in das Windows-11-Design stehen verschiedene Themen auf Basis von **MicaWPF** zur Verfügung.
 
 <p align="center">
   <img src="previewimg/de/1.png" width="32%"> <img src="previewimg/de/2.png" width="32%"> <img src="previewimg/de/3.png" width="32%">
@@ -142,11 +142,12 @@ Die Seite „Windows-Aktivierung“ fehlt in dieser Version des Quellcodes aus r
 <details>
 <summary><b>हिन्दी (Hindi)</b></summary>
 
-## MakuTweaker [HI]
+## MakuTweakerF [HI]
 Windows के लिए सबसे उपयोगकर्ता के अनुकूल और उपयोगी ट्वीकर।
 
-इस प्रोग्राम के साथ, आप सिस्टम को लचीले ढंग से कॉन्फ़िगर और वैयक्तिकृत कर सकते हैं।
-MakuTweaker कई थीम प्रदान करता है। यह डिज़ाइन Windows 11 के साथ पूर्ण एकीकरण के लिए **MicaWPF** फ्रेमवर्क पर बनाया गया है।
+इस प्रोग्राम के साथ, आप सिस्टम को लचीले ढंग से कॉन्फ़िगर और वैयक्तिकृत कर सकते हैं, प्रक्रियाओं को प्रबंधित कर सकते हैं और अपने पीसी के घटकों की विस्तृत जानकारी देख सकते हैं।
+इसमें Windows की त्वरित सेटिंग, सिस्टम घटकों की इंस्टॉलेशन का प्रबंधन और सिस्टम जंक हटाने की सुविधा भी उपलब्ध है।
+Windows 11 के डिज़ाइन के साथ पूर्ण एकीकरण के लिए **MicaWPF** पर आधारित कई थीम उपलब्ध हैं।
 
 <p align="center">
   <img src="previewimg/hi/1.png" width="32%"> <img src="previewimg/hi/2.png" width="32%"> <img src="previewimg/hi/3.png" width="32%">
@@ -158,7 +159,7 @@ MakuTweaker कई थीम प्रदान करता है। यह �
 * .NET 8.0 प्लेटफॉर्म पर आधारित।
 * समुदाय के लिए ओपन सोर्स कोड।
 * IDE में सही संचालन के लिए एडमिनिस्ट्रेटर अधिकारों की आवश्यकता है।
-* डिज़ाइनर को तत्वों को सही ढंग से दिखाने के लिए, संपादक में फ़ॉर्म खोलने से पहले प्रोजेक्ट को **बिल्д (Build)** करना आवश्यक है।
+* डिज़ाइनर में तत्वों को सही ढंग से दिखाने के लिए, संपादक में फ़ॉर्म खोलने से पहले प्रोजेक्ट को **बिल्ड (Build)** करना आवश्यक है।
 
 ### संस्करण सीमाएँ
 कानूनी कारणों से स्रोत कोड के इस संस्करण में "Windows Activation" पेज अनुपस्थित है।
@@ -167,11 +168,12 @@ MakuTweaker कई थीम प्रदान करता है। यह �
 <details>
 <summary><b>Tagalog (Filipino)</b></summary>
 
-## MakuTweaker [TL]
+## MakuTweakerF [TL]
 Ang pinaka-user-friendly at kapaki-pakinabang na tweaker para sa Windows.
 
-Gamit ang program na ito, maaari mong i-configure at i-personalize ang system, at tingnan ang impormasyon tungkol sa iyong PC.
-Ang disenyo ay binuo sa **MicaWPF** framework para sa ganap na integrasyon sa Windows 11 design.
+Gamit ang program na ito, maaari mong i-configure at i-personalize nang mas malaya ang system, pamahalaan ang mga proseso, at tingnan ang detalyadong impormasyon tungkol sa mga bahagi ng iyong PC.
+Maaari mo ring gawin ang mabilis na pag-set up ng Windows, pamahalaan ang pag-install ng mga system component, at alisin ang mga di-kailangang file ng system.
+May mga tema ng interface na nakabatay sa **MicaWPF** para sa ganap na integrasyon sa disenyo ng Windows 11.
 
 <p align="center">
   <img src="previewimg/tl/1.png" width="32%"> <img src="previewimg/tl/2.png" width="32%"> <img src="previewimg/tl/3.png" width="32%">
